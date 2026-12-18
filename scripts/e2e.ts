@@ -1,0 +1,53 @@
+import { spawnSync } from "node:child_process";
+
+const session = "fikri-porto-e2e";
+const bin = `${process.cwd()}/node_modules/.bin/agent-browser`;
+const run = (...args: string[]) => {
+  const result = spawnSync(bin, ["--session", session, ...args], {
+    encoding: "utf8",
+  });
+  if (result.status !== 0) {
+    throw new Error(
+      `${args.join(" ")} failed: ${result.stderr || result.stdout}`
+    );
+  }
+  return result.stdout;
+};
+
+try {
+  run("open", "http://127.0.0.1:3000/fikri-portfolio/");
+  run("wait", "--text", "Rasa");
+  let snapshot = run("snapshot", "-i");
+  if (
+    !(snapshot.includes("Rasa") && snapshot.includes("Dinas Lingkungan Hidup"))
+  ) {
+    throw new Error("Hero or featured content missing");
+  }
+  run("find", "role", "button", "click", "--name", "Motion");
+  run("wait", "--text", "eRISPRO");
+  snapshot = run("snapshot", "-i");
+  if (!snapshot.includes("eRISPRO")) {
+    throw new Error("Motion filter did not reveal the correct project");
+  }
+  run("find", "role", "button", "click", "--name", "Semua");
+  run("find", "role", "button", "click", "--name", "Drone Show");
+  run("wait", "--text", "1,5 juta views");
+  snapshot = run("snapshot", "-i");
+  if (
+    !(snapshot.includes("dialog") && snapshot.includes("Tutup detail proyek"))
+  ) {
+    throw new Error("Project detail dialog did not open");
+  }
+  run("find", "role", "button", "click", "--name", "Tutup detail proyek");
+  run("find", "role", "link", "click", "--name", "Tentang");
+  run("wait", "--url", "**/#about");
+  console.log(
+    "E2E passed: public route, project filter, project details, and section navigation."
+  );
+} finally {
+  try {
+    run("close");
+  } catch {
+    // Best-effort cleanup if browser startup failed.
+  }
+}
