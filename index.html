@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120e">
+  <meta name="description" content="Portfolio Nurul Iman Fikri Naufal — video, motion, fotografi, dan desain. Karya terpilih 2021–2026.">
+  <title>Fikri Naufal — Visual Work, In Motion</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --neutral-950: oklch(0.13 0.012 112);
+      --neutral-900: oklch(0.17 0.012 112);
+      --neutral-800: oklch(0.23 0.012 112);
+      --neutral-600: oklch(0.57 0.012 112);
+      --neutral-300: oklch(0.8 0.01 112);
+      --neutral-100: oklch(0.96 0.01 100);
+      --acid-400: oklch(0.91 0.19 105);
+      --blue-500: oklch(0.62 0.22 258);
+      --color-bg-page: var(--neutral-950);
+      --color-bg-surface: var(--neutral-900);
+      --color-bg-raised: var(--neutral-800);
+      --color-text-primary: var(--neutral-100);
+      --color-text-secondary: var(--neutral-300);
+      --color-text-muted: var(--neutral-600);
+      --color-accent: var(--acid-400);
+      --color-accent-contrast: var(--neutral-950);
+      --color-link: var(--acid-400);
+      --color-border: oklch(1 0 0 / 0.18);
+      --page-gutter: clamp(1rem, 3.2vw, 3rem);
+      --font-display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --radius-card: 0.35rem;
+      --ease-out: cubic-bezier(0.2, 0, 0, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-block-start: 5rem; }
+    body { margin: 0; background: var(--color-bg-page); color: var(--color-text-primary); font-family: var(--font-body); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    a { color: inherit; text-decoration-thickness: from-font; text-underline-position: from-font; }
+    button { color: inherit; font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+    ::selection { color: var(--color-accent-contrast); background: var(--color-accent); }
+    .shell { width: min(100%, 1920px); margin-inline: auto; padding-inline: var(--page-gutter); }
+    .eyebrow { margin: 0; color: var(--color-text-secondary); font-size: 0.7rem; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; }
+    .topbar { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; border-bottom: 1px solid var(--color-border); }
+    .brand { display: inline-flex; align-items: center; gap: 0.65rem; font-size: 0.8rem; font-weight: 700; text-decoration: none; letter-spacing: -0.02em; }
+    .brand-mark { display: grid; width: 27px; aspect-ratio: 1; place-items: center; border: 1px solid var(--color-text-primary); border-radius: 50%; font-size: 0.75rem; }
+    .nav { display: flex; align-items: center; gap: clamp(0.7rem, 2vw, 2rem); }
+    .nav a { color: var(--color-text-secondary); font-size: 0.72rem; text-decoration: none; transition: color 160ms var(--ease-out); }
+    .nav a:hover { color: var(--color-text-primary); }
+    .availability { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--color-accent); font-size: 0.68rem; letter-spacing: 0.02em; }
+    .availability::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .hero { min-height: min(800px, calc(100svh - 76px)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 37%); align-items: end; gap: 2rem; padding-block: clamp(5rem, 12vh, 9rem) 3.5rem; overflow: hidden; }
+    .hero-copy { position: relative; z-index: 2; align-self: center; padding-block: 3rem; }
+    .hero-index { display: flex; align-items: center; gap: 0.75rem; margin-bottom: clamp(2rem, 5vh, 4rem); }
+    .hero-index .rule { width: 2.2rem; height: 1px; background: var(--color-accent); }
+    .hero-index .eyebrow { color: var(--color-accent); }
+    h1 { max-width: 11ch; margin: 0; font-family: var(--font-display); font-size: clamp(4.2rem, 11.8vw, 11.5rem); line-height: 0.78; letter-spacing: -0.085em; font-weight: 700; text-transform: uppercase; text-wrap: balance; }
+    h1 span { display: block; }
+    h1 .outline { color: transparent; -webkit-text-stroke: 1px var(--color-text-secondary); }
+    .hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; margin-top: clamp(3rem, 7vh, 5rem); }
+    .hero-bottom p { max-width: 38ch; margin: 0; color: var(--color-text-secondary); font-size: clamp(0.95rem, 1.2vw, 1.08rem); line-height: 1.55; }
+    .hero-bottom strong { color: var(--color-text-primary); font-weight: 500; }
+    .hero-link { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.6rem; padding-block: 0.8rem; border-bottom: 1px solid var(--color-accent); color: var(--color-accent); font-size: 0.75rem; text-decoration: none; }
+    .hero-link span { transition: transform 180ms var(--ease-out); }
+    .hero-link:hover span { transform: translate(3px, -3px); }
+    .hero-art { position: relative; align-self: stretch; min-height: 450px; overflow: hidden; background: var(--color-bg-raised); border-radius: var(--radius-card); }
+    .hero-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 52% 45%; filter: saturate(0.82); }
+    .hero-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, oklch(0.13 0.012 112 / 0.82)); }
+    .hero-art-label { position: absolute; z-index: 1; inset-inline: 1.25rem; bottom: 1.2rem; display: flex; justify-content: space-between; gap: 1rem; align-items: end; }
+    .hero-art-label span:first-child { max-width: 16ch; font-size: 0.85rem; line-height: 1.25; }
+    .hero-art-label span:last-child { color: var(--color-accent); font-size: 0.68rem; white-space: nowrap; }
+    .coordinates { position: absolute; top: 2.2rem; right: var(--page-gutter); color: var(--color-text-muted); font-size: 0.67rem; text-align: end; line-height: 1.6; }
+    .ticker { overflow: hidden; background: var(--color-accent); color: var(--color-accent-contrast); }
+    .ticker-track { min-width: max-content; display: flex; align-items: center; gap: 1.5rem; padding-block: 0.8rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ticker-track span::after { content: "✳"; padding-inline-start: 1.5rem; }
+    .section { padding-block: clamp(5rem, 10vw, 10rem); border-bottom: 1px solid var(--color-border); }
+    .section-head { display: flex; justify-content: space-between; align-items: start; gap: 2rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+    .section-head h2 { max-width: 12ch; margin: 0; font-size: clamp(2.8rem, 6.8vw, 6rem); line-height: 0.9; letter-spacing: -0.07em; font-weight: 600; text-wrap: balance; }
+    .section-head .eyebrow { padding-top: 0.5rem; color: var(--color-accent); }
+    .intro { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 8vw, 9rem); align-items: end; }
+    .intro-statement { max-width: 15ch; margin: 0; font-size: clamp(2rem, 4vw, 4rem); line-height: 1.02; letter-spacing: -0.06em; font-weight: 500; }
+    .intro-statement em { color: var(--color-text-muted); font-style: normal; }
+    .intro-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-bottom: 0.3rem; }
+    .intro-meta p { margin: 0; color: var(--color-text-secondary); font-size: 0.9rem; line-height: 1.55; }
+    .intro-meta strong { display: block; margin-bottom: 0.55rem; color: var(--color-text-primary); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+    .featured-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(1.25rem, 3vw, 3rem); align-items: stretch; }
+    .feature-image { position: relative; min-height: 500px; overflow: hidden; background: var(--color-bg-raised); border-radius: var(--radius-card); }
+    .feature-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 500ms var(--ease-out); }
+    @media (hover: hover) { .feature-image:hover img { transform: scale(1.025); } }
+    .feature-image .image-tag { position: absolute; top: 1rem; left: 1rem; padding: 0.55rem 0.7rem; border: 1px solid oklch(1 0 0 / 0.38); background: oklch(0.13 0.012 112 / 0.6); color: var(--color-text-primary); font-size: 0.65rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .featured-copy { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.5rem, 4vw, 4rem); background: var(--color-accent); color: var(--color-accent-contrast); border-radius: var(--radius-card); }
+    .featured-copy .eyebrow { color: oklch(0.31 0.04 105); }
+    .featured-copy h3 { max-width: 9ch; margin: 2rem 0; font-size: clamp(3rem, 6vw, 6.4rem); line-height: 0.85; letter-spacing: -0.08em; font-weight: 600; }
+    .featured-copy p { max-width: 40ch; margin: 0; font-size: 1rem; line-height: 1.5; }
+    .featured-foot { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid oklch(0.13 0.012 112 / 0.28); }
+    .featured-foot span { font-size: 0.68rem; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.05em; }
+    .featured-foot button { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid oklch(0.13 0.012 112 / 0.45); background: transparent; color: inherit; cursor: pointer; font-size: 0.75rem; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+    .featured-foot button:hover { background: var(--color-accent-contrast); color: var(--color-accent); }
+    .work-section { background: var(--color-neutral-100, var(--neutral-100)); color: var(--neutral-950); padding-block: clamp(5rem, 9vw, 9rem); }
+    .work-section .eyebrow { color: oklch(0.43 0.12 258); }
+    .work-section .section-head { align-items: end; }
+    .work-section .section-head h2 { max-width: 10ch; }
+    .work-tools { display: flex; flex-direction: column; align-items: end; gap: 1.25rem; }
+    .filters { display: flex; flex-wrap: wrap; justify-content: end; gap: 0.5rem; }
+    .filter { min-height: 40px; padding: 0.55rem 0.8rem; border: 1px solid oklch(0.13 0.012 112 / 0.28); border-radius: 999px; background: transparent; color: oklch(0.32 0.012 112); font-size: 0.68rem; cursor: pointer; transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out); }
+    .filter[aria-pressed="true"] { border-color: var(--neutral-950); background: var(--neutral-950); color: var(--neutral-100); }
+    .filter:hover:not([aria-pressed="true"]) { border-color: var(--neutral-950); }
+    .reorder-toggle { min-height: 40px; padding: 0.5rem 0; border: 0; border-bottom: 1px solid currentColor; background: transparent; color: var(--neutral-950); font-size: 0.72rem; cursor: pointer; }
+    .project-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+    .project-card { --card-bg: var(--neutral-950); --card-fg: var(--neutral-100); grid-column: span 4; position: relative; display: flex; min-width: 0; min-height: 370px; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 1.25rem; background: var(--card-bg); color: var(--card-fg); border-radius: var(--radius-card); cursor: pointer; transition: transform 200ms var(--ease-out), background-color 180ms var(--ease-out); }
+    .project-card:nth-child(5n + 2) { --card-bg: oklch(0.84 0.14 65); --card-fg: var(--neutral-950); }
+    .project-card:nth-child(5n + 3) { --card-bg: oklch(0.72 0.12 250); --card-fg: var(--neutral-950); }
+    .project-card:nth-child(5n + 4) { --card-bg: oklch(0.28 0.01 112); }
+    .project-card:nth-child(5n) { --card-bg: oklch(0.94 0.04 105); --card-fg: var(--neutral-950); }
+    @media (hover: hover) { .project-card:hover { transform: translateY(-3px); } }
+    .project-card:focus-visible { outline-color: var(--blue-500); }
+    .project-card[hidden] { display: none; }
+    .project-card.feature-wide { grid-column: span 8; }
+    .project-card.feature-tall { min-height: 500px; grid-row: span 1; }
+    .card-top, .card-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+    .card-category, .card-year { font-size: 0.65rem; line-height: 1.35; letter-spacing: 0.06em; text-transform: uppercase; }
+    .card-year { text-align: end; opacity: 0.72; }
+    .card-title { position: relative; z-index: 1; max-width: 12ch; margin: auto 0; padding: 0; border: 0; background: transparent; color: inherit; text-align: start; font-size: clamp(2.3rem, 4.2vw, 4.6rem); line-height: 0.9; letter-spacing: -0.075em; font-weight: 600; text-wrap: balance; cursor: pointer; }
+    .project-card.feature-wide .card-title { max-width: 10ch; font-size: clamp(3rem, 6.8vw, 7rem); }
+    .card-bottom { align-items: end; padding-top: 1rem; border-top: 1px solid currentColor; }
+    .card-bottom span { max-width: 23ch; font-size: 0.75rem; line-height: 1.4; }
+    .card-arrow { display: grid; width: 35px; height: 35px; flex: 0 0 auto; place-items: center; border: 1px solid currentColor; border-radius: 50%; font-size: 1rem; }
+    .card-visual { position: absolute; inset: 22% 0 16%; width: 100%; height: 62%; object-fit: cover; opacity: 0.55; mix-blend-mode: multiply; }
+    .project-card.has-photo { --card-bg: oklch(0.42 0.08 36); --card-fg: white; }
+    .project-card.has-photo .card-visual { mix-blend-mode: normal; opacity: 0.76; }
+    .project-card.has-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, oklch(0.12 0.01 112 / 0.78)); }
+    .reorder-controls { display: none; gap: 0.4rem; }
+    .is-reordering .reorder-controls { display: flex; }
+    .move-button { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+    .move-button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .drag-handle { display: none; }
+    .is-reordering .project-card { cursor: grab; }
+    .is-reordering .project-card:active { cursor: grabbing; }
+    .order-note { min-height: 1.5rem; margin: 1.2rem 0 0; color: oklch(0.4 0.012 112); font-size: 0.75rem; }
+    .journal-list { border-top: 1px solid var(--color-border); }
+    .journal-row { display: grid; grid-template-columns: minmax(150px, 0.5fr) minmax(0, 1.5fr) minmax(110px, 0.55fr) 2rem; align-items: center; gap: 1rem; min-height: 90px; border-bottom: 1px solid var(--color-border); text-decoration: none; }
+    .journal-row span { color: var(--color-text-muted); font-size: 0.7rem; }
+    .journal-row strong { font-size: clamp(1rem, 2vw, 1.55rem); font-weight: 500; letter-spacing: -0.04em; }
+    .journal-row .journal-arrow { color: var(--color-accent); font-size: 1.1rem; text-align: end; }
+    .journal-row:hover strong { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.18em; }
+    .about-layout { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 7vw, 7rem); }
+    .about-title { align-self: start; position: sticky; top: 2rem; }
+    .about-title .eyebrow { color: var(--color-accent); }
+    .about-title h2 { max-width: 7ch; margin: 1.5rem 0; font-size: clamp(3rem, 6vw, 6rem); line-height: 0.85; letter-spacing: -0.08em; }
+    .about-copy > p { max-width: 58ch; margin: 0 0 2.5rem; color: var(--color-text-secondary); font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.45; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--color-border); }
+    .fact { min-height: 112px; padding: 1.1rem 1rem 1.1rem 0; border-bottom: 1px solid var(--color-border); }
+    .fact:nth-child(odd) { border-right: 1px solid var(--color-border); }
+    .fact:nth-child(even) { padding-inline-start: 1rem; }
+    .fact span { display: block; margin-bottom: 0.6rem; color: var(--color-text-muted); font-size: 0.65rem; letter-spacing: 0.07em; text-transform: uppercase; }
+    .fact strong { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+    .contact { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2rem; padding-block: clamp(5rem, 10vw, 10rem); }
+    .contact h2 { max-width: 10ch; margin: 1.5rem 0 0; font-size: clamp(4rem, 11vw, 11rem); line-height: 0.8; letter-spacing: -0.085em; }
+    .contact-action { display: flex; flex-direction: column; align-items: start; gap: 1.1rem; padding-bottom: 0.5rem; }
+    .contact-action a { display: inline-flex; min-height: 52px; align-items: center; gap: 1rem; padding: 0.8rem 1rem; background: var(--color-accent); color: var(--color-accent-contrast); font-size: 0.82rem; font-weight: 600; text-decoration: none; transition: background-color 150ms var(--ease-out); }
+    .contact-action a:hover { background: var(--neutral-100); }
+    .socials { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .socials a { color: var(--color-text-secondary); font-size: 0.72rem; }
+    footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.2rem; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 0.66rem; }
+    dialog { width: min(760px, calc(100% - 2rem)); max-height: min(85dvh, 900px); padding: 0; overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-bg-surface); color: var(--color-text-primary); overscroll-behavior: contain; }
+    dialog::backdrop { background: oklch(0.08 0.01 112 / 0.78); }
+    .dialog-inner { padding: clamp(1.25rem, 4vw, 3rem); }
+    .dialog-top { display: flex; justify-content: space-between; gap: 1rem; align-items: start; }
+    .dialog-close { width: 44px; height: 44px; flex: 0 0 auto; border: 1px solid var(--color-border); border-radius: 50%; background: transparent; cursor: pointer; }
+    .dialog-inner h2 { max-width: 14ch; margin: 2.5rem 0 1rem; font-size: clamp(2.5rem, 7vw, 5.4rem); line-height: 0.9; letter-spacing: -0.075em; }
+    .dialog-meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; padding-block: 1rem; border-block: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.75rem; }
+    .dialog-desc { max-width: 58ch; color: var(--color-text-secondary); font-size: 1rem; line-height: 1.6; }
+    .dialog-links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.5rem; }
+    .dialog-links a { display: inline-flex; min-height: 44px; align-items: center; padding: 0.65rem 0.8rem; border: 1px solid var(--color-border); font-size: 0.75rem; text-decoration: none; }
+    .dialog-links a:hover { border-color: var(--color-accent); color: var(--color-accent); }
+    .dialog-photo-list { display: grid; gap: 0.65rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+    .dialog-photo-list a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--color-border); color: var(--color-text-primary); font-size: 0.85rem; text-decoration: none; }
+    .dialog-photo-list a span { color: var(--color-text-muted); font-size: 0.7rem; white-space: nowrap; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(220px, 36%); }
+      .hero-art { min-height: 390px; }
+      .project-card { grid-column: span 6; min-height: 330px; }
+      .project-card.feature-wide { grid-column: span 6; }
+      .work-section .section-head { align-items: start; flex-direction: column; }
+      .work-tools { align-items: start; width: 100%; }
+      .filters { justify-content: start; }
+    }
+    @media (max-width: 620px) {
+      .topbar { height: 64px; }
+      .nav { gap: 1rem; }
+      .nav a { font-size: 0.68rem; }
+      .availability { display: none; }
+      .hero { min-height: unset; grid-template-columns: 1fr; gap: 2.2rem; padding-block: 5.5rem 2.5rem; }
+      .hero-copy { padding-block: 1rem; }
+      .hero-index { margin-bottom: 2.5rem; }
+      h1 { max-width: 9ch; font-size: clamp(4rem, 18vw, 7.2rem); }
+      .hero-bottom { align-items: start; flex-direction: column; margin-top: 2.5rem; }
+      .hero-art { min-height: 58vw; max-height: 390px; }
+      .coordinates { top: 1.2rem; }
+      .ticker-track { padding-block: 0.7rem; }
+      .section-head { flex-direction: column; }
+      .intro, .featured-grid, .about-layout { grid-template-columns: 1fr; }
+      .intro-meta { gap: 1.1rem; }
+      .feature-image { min-height: 64vw; }
+      .featured-copy { min-height: 400px; }
+      .project-grid { gap: 0.65rem; }
+      .project-card, .project-card.feature-wide { grid-column: span 12; min-height: 300px; padding: 1rem; }
+      .project-card.feature-tall { min-height: 360px; }
+      .project-card.feature-wide .card-title { font-size: clamp(3rem, 13vw, 5rem); }
+      .card-title { font-size: clamp(2.8rem, 12vw, 4.6rem); }
+      .journal-row { grid-template-columns: 4.5rem minmax(0, 1fr) 1.5rem; gap: 0.75rem; padding-block: 0.8rem; }
+      .journal-row span:nth-child(3) { display: none; }
+      .about-title { position: static; }
+      .contact { grid-template-columns: 1fr; }
+      .contact h2 { font-size: clamp(4rem, 17vw, 7rem); }
+      footer { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#home" aria-label="Fikri Naufal, ke halaman utama"><span class="brand-mark">F.</span><span>FIKRI NAUFAL</span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#work">Karya</a><a href="#about">Tentang</a><a href="#contact">Kontak</a>
+    </nav>
+    <span class="availability">Bandung · Open for work</span>
+  </header>
+
+  <main id="home">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="coordinates" aria-label="Arsip karya 2021 sampai 2026">06°54′ LS<br>107°36′ BT<br>ARCHIVE / 21—26</div>
+      <div class="hero-copy">
+        <div class="hero-index"><span class="rule"></span><p class="eyebrow">Visual work / 2021—2026</p></div>
+        <h1 id="hero-title"><span>Stories</span><span class="outline">in</span><span>motion.</span></h1>
+        <div class="hero-bottom">
+          <p><strong>Nurul Iman Fikri Naufal</strong><br>Kreator multidisiplin yang bergerak di antara video, motion, fotografi, dan desain.</p>
+          <a class="hero-link" href="#work">Jelajahi karya <span aria-hidden="true">↘</span></a>
+        </div>
+      </div>
+      <figure class="hero-art" aria-label="Dokumentasi visual proyek Dinas Lingkungan Hidup DKI Jakarta">
+        <img src="assets/dlh-feature.jpg" alt="Pemulung membawa keranjang di tempat pengelolaan sampah, bagian dari materi komunikasi DLH DKI Jakarta" fetchpriority="high">
+        <figcaption class="hero-art-label"><span>Dinas Lingkungan Hidup<br>DKI Jakarta</span><span>01 / 14</span></figcaption>
+      </figure>
+    </section>
+
+    <div class="ticker" aria-label="Bidang kreatif: Video, Motion, Foto, Desain">
+      <div class="ticker-track" aria-hidden="true"><span>Video</span><span>Motion</span><span>Photography</span><span>Design</span><span>Video</span><span>Motion</span><span>Photography</span><span>Design</span></div>
+    </div>
+
+    <section class="shell section" id="about" aria-labelledby="about-intro-title">
+      <div class="section-head"><p class="eyebrow">[ Praktik kreatif ]</p><span class="eyebrow">01 — 04</span></div>
+      <div class="intro">
+        <h2 class="intro-statement" id="about-intro-title">Mengubah ide jadi pengalaman visual <em>yang terasa.</em></h2>
+        <div class="intro-meta">
+          <p><strong>Ruang kerja</strong>Video & editing<br>Motion design<br>Fotografi & desain</p>
+          <p><strong>Latar</strong>Ilmu Komunikasi — Jurnalistik<br>UIN Sunan Gunung Djati Bandung<br>2019—2024 · IPK 3,29</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" aria-labelledby="featured-title">
+      <div class="section-head"><p class="eyebrow">[ Pilihan karya ]</p><span class="eyebrow">Dikerjakan bersama AJAG Studio</span></div>
+      <div class="featured-grid">
+        <div class="feature-image"><img src="assets/dlh-workers.jpg" alt="Dua pekerja memilah sampah, visual kampanye ekonomi sirkular DLH DKI Jakarta" loading="lazy"><span class="image-tag">Informasi publik · 2024—26</span></div>
+        <article class="featured-copy">
+          <p class="eyebrow">Social / Motion / Video</p>
+          <h3 id="featured-title">Sirkular<br>Jakarta.</h3>
+          <p>Serangkaian materi visual untuk membicarakan pengelolaan sampah dan polusi di Jakarta—dari desain media sosial sampai motion dan video.</p>
+          <div class="featured-foot"><span>Dinas Lingkungan Hidup<br>DKI Jakarta</span><button type="button" data-project="dlh">Lihat proyek <span aria-hidden="true">↗</span></button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="work-section" id="work" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="section-head">
+          <div><p class="eyebrow">[ Arsip pilihan ]</p><h2 id="work-title">Karya yang<br>dipilih.</h2></div>
+          <div class="work-tools">
+            <div class="filters" role="group" aria-label="Filter karya">
+              <button class="filter" type="button" aria-pressed="true" data-filter="all">Semua</button>
+              <button class="filter" type="button" aria-pressed="false" data-filter="video">Video</button>
+              <button class="filter" type="button" aria-pressed="false" data-filter="motion">Motion</button>
+              <button class="filter" type="button" aria-pressed="false" data-filter="design">Desain</button>
+              <button class="filter" type="button" aria-pressed="false" data-filter="photo">Foto</button>
+            </div>
+            <button class="reorder-toggle" type="button" id="reorder-toggle" aria-pressed="false">Atur urutan karya</button>
+          </div>
+        </div>
+        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+        <div class="project-grid" id="project-grid" aria-label="Daftar proyek portfolio"></div>
+        <p class="order-note" id="order-note" aria-live="polite">Urutan proyek dikurasi manual. Pilih “Atur urutan karya” untuk menyusun ulang di perangkat ini.</p>
+        <div class="journal-list" aria-label="Liputan foto jurnalistik Photo’s Speak">
+          <a class="journal-row" href="https://photosspeak.net/photo_single/pemakaman-di-tpu-cikadut-mengalami-peningkatan/" target="_blank" rel="noreferrer"><span>FOTO / 2021</span><strong>Pemakaman di TPU Cikadut Mengalami Peningkatan</strong><span>27 Jun 2021 · Photo’s Speak</span><span class="journal-arrow" aria-hidden="true">↗</span></a>
+          <a class="journal-row" href="https://photosspeak.net/photo_single/upacara-peringatan-hut-ibu-inggit-garnasih/" target="_blank" rel="noreferrer"><span>FOTO / 2022</span><strong>Upacara Peringatan HUT Ibu Inggit Garnasih</strong><span>17 Feb 2022 · Photo’s Speak</span><span class="journal-arrow" aria-hidden="true">↗</span></a>
+          <a class="journal-row" href="https://photosspeak.net/photo_single/pelaksanaan-forprov-jabar-ke-iv-di-sumedang/" target="_blank" rel="noreferrer"><span>FOTO / 2022</span><strong>Pelaksanaan FORPROV Jabar ke-IV di Sumedang</strong><span>11 Jun 2022 · Photo’s Speak</span><span class="journal-arrow" aria-hidden="true">↗</span></a>
+          <a class="journal-row" href="https://photosspeak.net/photo_single/progres-revitalisasi-stadion-sangkuriang-cimahi/" target="_blank" rel="noreferrer"><span>FOTO / 2022</span><strong>Progres Revitalisasi Stadion Sangkuriang Cimahi</strong><span>9 Nov 2022 · Photo’s Speak</span><span class="journal-arrow" aria-hidden="true">↗</span></a>
+          <a class="journal-row" href="https://photosspeak.net/photo_single/peringatan-hari-pahlawan-di-ereveld-pandu-2/" target="_blank" rel="noreferrer"><span>FOTO / 2022</span><strong>Peringatan Hari Pahlawan di Ereveld Pandu</strong><span>11 Nov 2022 · Photo’s Speak</span><span class="journal-arrow" aria-hidden="true">↗</span></a>
+          <a class="journal-row" href="https://photosspeak.net/photo_single/longsor-di-kawasan-cugenang/" target="_blank" rel="noreferrer"><span>FOTO / 2022</span><strong>Longsor di Kawasan Cugenang</strong><span>23 Nov 2022 · Photo’s Speak</span><span class="journal-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" aria-labelledby="about-title">
+      <div class="about-layout">
+        <div class="about-title"><p class="eyebrow">[ Tentang saya ]</p><h2 id="about-title">Bentuk.<br>Gerak.<br>Cerita.</h2></div>
+        <div class="about-copy">
+          <p>Saya Fikri, kreator multidisiplin berlatar jurnalistik. Saya mengerjakan produksi dan editing video, motion design, fotografi, serta desain visual untuk cerita publik, acara, dan brand.</p>
+          <div class="facts">
+            <div class="fact"><span>Basis</span><strong>Bandung, Indonesia</strong></div>
+            <div class="fact"><span>Pendidikan</span><strong>S1 Ilmu Komunikasi<br>UIN Sunan Gunung Djati</strong></div>
+            <div class="fact"><span>Fokus</span><strong>Visual storytelling</strong></div>
+            <div class="fact"><span>Kolaborasi</span><strong>Freelance · Studio · Tim kreatif</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell contact" id="contact" aria-labelledby="contact-title">
+      <div><p class="eyebrow">[ Punya cerita? ]</p><h2 id="contact-title">Mari<br>kerja.</h2></div>
+      <div class="contact-action"><span class="eyebrow">Temukan saya di</span><div class="socials"><a href="https://instagram.com/fikri_nfl" target="_blank" rel="noreferrer">Instagram</a><a href="https://behance.net/fikrinaufal" target="_blank" rel="noreferrer">Behance</a><a href="https://linkedin.com/in/nurul-iman-fikri-naufal" target="_blank" rel="noreferrer">LinkedIn</a></div></div>
+    </section>
+  </main>
+  <footer class="shell"><span>© <span id="year">2026</span> Fikri Naufal</span><span>Selected visual work / 2021—2026</span><a href="#home">Kembali ke atas ↑</a></footer>
+
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-top"><p class="eyebrow" id="dialog-category">Project</p><button class="dialog-close" type="button" aria-label="Tutup detail proyek">×</button></div>
+      <h2 id="dialog-title"></h2>
+      <div class="dialog-meta" id="dialog-meta"></div>
+      <p class="dialog-desc" id="dialog-desc"></p>
+      <div class="dialog-links" id="dialog-links"></div>
+      <ul class="dialog-photo-list" id="dialog-photos"></ul>
+    </div>
+  </dialog>
+
+  <script>
+    const projects = [
+      { id:"dlh", title:"Dinas Lingkungan Hidup DKI Jakarta", year:"2024—2026", tags:["video","motion","design"], category:"Studio · komunikasi publik", role:"Full-time Creative Designer · AJAG Studio / DLH DKI Jakarta", work:"Desain media sosial, motion design untuk Reels, dan editing video. Materi membahas polusi udara dan pengelolaan sampah.", featured:true, image:"assets/dlh-workers.jpg", links:[] },
+      { id:"pmdsu", title:"Program Magister Doktor Menuju Sarjana Unggul", short:"PMDSU", year:"2022—2026", tags:["video","motion","design","photo"], category:"Studio · pendidikan", role:"Social Media Team Officer · AJAG Studio / Kemendiktisaintek", work:"Desain media sosial, dokumentasi acara sebagai fotografer/videografer, editing video, dan motion design untuk Reels." },
+      { id:"erispro", title:"eRISPRO LPDP Dana Indonesiaraya", short:"eRISPRO", year:"2025—2026", tags:["motion","design"], category:"Studio · explainer", role:"Motion Graphic Explainer · AJAG Studio / LPDP", work:"Motion graphic design dan art direction." },
+      { id:"ala", title:"Academic Leader Awards", short:"Academic\nLeader Awards", year:"2024", tags:["motion","video"], category:"Studio · acara nasional", role:"AJAG Studio / Kemdiktisaintek", work:"Motion identity, event bumper, dan video nominasi untuk program apresiasi akademik nasional." },
+      { id:"pindad", title:"PT Pindad Safety Induction", short:"Pindad\nSafety", year:"2026", tags:["video","motion"], category:"Studio · explainer", role:"Video Editor · AJAG Studio", work:"Editing video explainer safety induction untuk komunikasi institusi dan publik." },
+      { id:"drone", title:"Drone Show Indo", short:"Drone\nShow", year:"2024", tags:["video"], category:"Dokumentasi · editing", role:"Videografer dan editor", work:"Shoot dokumentasi drone show dan editing. Publikasi mencapai 1,5 juta views dan 14,2 ribu likes menurut data pemilik portfolio.", links:[{label:"Lihat publikasi Instagram",url:"https://www.instagram.com/p/C8hOYViPp_g/"}] },
+      { id:"morelove", title:"More Love Pop Up", short:"More\nLove", year:"2026", tags:["video"], category:"Freelance · dokumentasi", role:"Freelance Documentation Videographer · EudamoniaClo", work:"Shoot video dokumentasi dan editing; hasil akhir berupa Reels recap.", links:[{label:"Lihat publikasi Instagram",url:"https://www.instagram.com/p/Df6YYb5BprK/"}] },
+      { id:"mahirtalk", title:"Mahir Banget — Talkshow & Seminar", short:"Mahir\nBanget", year:"2024", tags:["video"], category:"Dokumentasi acara", role:"Videografer dan editor", work:"Shooting dan editing video dokumentasi talkshow/seminar.", links:[{label:"Lihat publikasi Instagram",url:"https://www.instagram.com/p/DCTGjpqP8b0/"}] },
+      { id:"podcast", title:"Small Talk with Donald Lantu", short:"Small Talk", year:"2024", tags:["video"], category:"Podcast · Mahir Banget", role:"Shooting dan editing", work:"Produksi episode “Mahasiswa, Karier dan Kolaborasi Masa Depan”.", links:[{label:"Lihat publikasi Instagram",url:"https://www.instagram.com/p/DBYsceNS9PO/"}] },
+      { id:"sarvara", title:"Sarvara Coffee", short:"Sarvara\nCoffee", year:"2024", tags:["photo","design"], category:"Brand · konten", role:"Content Creator & Social Media Officer", work:"Fotografi produk, pembuatan konten visual, dan dokumentasi acara." },
+      { id:"photoscompany", title:"The Story About Photo’s Speak", short:"Photo’s\nSpeak", year:"2021", tags:["video"], category:"Company profile", role:"Video Director dan Assistant Editor", work:"Produksi video company profile Photo’s Speak." },
+      { id:"titiktemu", title:"Titik Temu", year:"2021", tags:["video"], category:"Short movie · internal", role:"Director, Editor, dan Director of Photography (DOP)", work:"Produksi film pendek internal Jurnalistik UIN Bandung." },
+      { id:"nyore", title:"More Really Valuable at Nyore di Udara", short:"Nyore di\nUdara", year:"2021", tags:["video","photo"], category:"Dokumentasi acara", role:"Documentation Crew", work:"Fotografi/videografi, editing video, dan promosi media." },
+      { id:"photosjournalism", title:"Liputan Foto Jurnalistik — Photo’s Speak", short:"Photo\nStories", year:"2021—2022", tags:["photo"], category:"Jurnalistik · 6 liputan", role:"Fotografer · kredit terbitan Photo’s Speak", work:"Enam liputan foto jurnalistik. Caption publik memberi kredit nama Nurul Iman Fikri Naufal/Nurul Iman Fikri/Fikri Naufal.", photos:[
+        {title:"Pemakaman di TPU Cikadut Mengalami Peningkatan",date:"27 Jun 2021 · Magang Photo’s Speak",url:"https://photosspeak.net/photo_single/pemakaman-di-tpu-cikadut-mengalami-peningkatan/"},
+        {title:"Upacara Peringatan HUT Ibu Inggit Garnasih",date:"17 Feb 2022",url:"https://photosspeak.net/photo_single/upacara-peringatan-hut-ibu-inggit-garnasih/"},
+        {title:"Pelaksanaan FORPROV Jabar ke-IV di Sumedang",date:"11 Jun 2022",url:"https://photosspeak.net/photo_single/pelaksanaan-forprov-jabar-ke-iv-di-sumedang/"},
+        {title:"Progres Revitalisasi Stadion Sangkuriang Cimahi",date:"9 Nov 2022",url:"https://photosspeak.net/photo_single/progres-revitalisasi-stadion-sangkuriang-cimahi/"},
+        {title:"Peringatan Hari Pahlawan di Ereveld Pandu",date:"11 Nov 2022",url:"https://photosspeak.net/photo_single/peringatan-hari-pahlawan-di-ereveld-pandu-2/"},
+        {title:"Longsor di Kawasan Cugenang",date:"23 Nov 2022",url:"https://photosspeak.net/photo_single/longsor-di-kawasan-cugenang/"}
+      ]}
+    ];
+    const grid = document.querySelector("#project-grid");
+    const dialog = document.querySelector("#project-dialog");
+    const status = document.querySelector("#filter-status");
+    let activeFilter = "all";
+    let reordering = false;
+    let draggedId = null;
+    const savedOrder = (() => { try { return JSON.parse(localStorage.getItem("fikri-project-order") || "null"); } catch { return null; } })();
+    if (Array.isArray(savedOrder)) projects.sort((a,b) => savedOrder.indexOf(a.id) - savedOrder.indexOf(b.id));
+
+    function renderProjects() {
+      grid.innerHTML = "";
+      projects.forEach((project, index) => {
+        const card = document.createElement("article");
+        card.className = "project-card" + (project.featured ? " feature-wide has-photo" : "") + (project.id === "pmdsu" || project.id === "photosjournalism" ? " feature-tall" : "");
+        card.dataset.id = project.id;
+        card.dataset.tags = project.tags.join(" ");
+        card.setAttribute("draggable", reordering ? "true" : "false");
+        card.hidden = activeFilter !== "all" && !project.tags.includes(activeFilter);
+        card.innerHTML = `<div class="card-top"><span class="card-category">${project.category}</span><span class="card-year">${project.year}</span></div>${project.image ? `<img class="card-visual" src="${project.image}" alt="" loading="lazy">` : ""}<h3><button type="button" class="card-title" aria-label="Lihat detail ${project.title}">${(project.short || project.title).replaceAll("\n","<br>")}</button></h3><div class="card-bottom"><span>${project.role}</span><span class="card-arrow" aria-hidden="true">↗</span><div class="reorder-controls"><button class="move-button" type="button" data-move="-1" aria-label="Pindahkan ${project.title} ke atas" ${index === 0 ? "disabled" : ""}>↑</button><button class="move-button" type="button" data-move="1" aria-label="Pindahkan ${project.title} ke bawah" ${index === projects.length - 1 ? "disabled" : ""}>↓</button></div></div>`;
+        card.addEventListener("click", event => { if (event.target.closest("button")) return; openProject(project); });
+        card.addEventListener("dragstart", event => { if (!reordering) { event.preventDefault(); return; } draggedId = project.id; event.dataTransfer.effectAllowed = "move"; event.dataTransfer.setData("text/plain", project.id); });
+        card.addEventListener("dragover", event => { if (reordering && draggedId && draggedId !== project.id) { event.preventDefault(); event.dataTransfer.dropEffect = "move"; } });
+        card.addEventListener("drop", event => { if (!reordering || !draggedId || draggedId === project.id) return; event.preventDefault(); moveProject(draggedId, project.id); draggedId = null; });
+        card.addEventListener("dragend", () => { draggedId = null; });
+        card.querySelectorAll("[data-move]").forEach(button => button.addEventListener("click", event => { event.stopPropagation(); const from = projects.findIndex(item => item.id === project.id); const to = from + Number(button.dataset.move); if (to >= 0 && to < projects.length) { [projects[from], projects[to]] = [projects[to], projects[from]]; saveOrder(); renderProjects(); grid.querySelector(`[data-id="${project.id}"] .move-button[data-move="${button.dataset.move}"]`)?.focus(); document.querySelector("#order-note").textContent = `Urutan disimpan di perangkat ini. “${project.title}” dipindahkan ${button.dataset.move === "-1" ? "ke atas" : "ke bawah"}.`; } }));
+        grid.append(card);
+      });
+    }
+    function saveOrder() { localStorage.setItem("fikri-project-order", JSON.stringify(projects.map(project => project.id))); }
+    function moveProject(fromId, toId) { const from = projects.findIndex(item => item.id === fromId); const to = projects.findIndex(item => item.id === toId); if (from < 0 || to < 0) return; const [item] = projects.splice(from,1); projects.splice(to,0,item); saveOrder(); renderProjects(); }
+    function openProject(project) {
+      document.querySelector("#dialog-category").textContent = `[ ${project.category} ]`;
+      document.querySelector("#dialog-title").textContent = project.title;
+      const meta = document.querySelector("#dialog-meta"); meta.innerHTML = "";
+      [project.year, project.role].forEach(value => { const span = document.createElement("span"); span.textContent = value; meta.append(span); });
+      document.querySelector("#dialog-desc").textContent = project.work;
+      const links = document.querySelector("#dialog-links"); links.innerHTML = "";
+      (project.links || []).forEach(link => { const anchor = document.createElement("a"); anchor.href = link.url; anchor.target = "_blank"; anchor.rel = "noreferrer"; anchor.textContent = link.label; links.append(anchor); });
+      const photos = document.querySelector("#dialog-photos"); photos.innerHTML = "";
+      (project.photos || []).forEach(photo => { const li = document.createElement("li"); const anchor = document.createElement("a"); anchor.href = photo.url; anchor.target = "_blank"; anchor.rel = "noreferrer"; anchor.innerHTML = `<strong>${photo.title}</strong><span>${photo.date} ↗</span>`; li.append(anchor); photos.append(li); });
+      dialog.showModal();
+    }
+    renderProjects();
+    document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => { activeFilter = button.dataset.filter; document.querySelectorAll(".filter").forEach(item => item.setAttribute("aria-pressed", String(item === button))); renderProjects(); document.querySelector(".journal-list").hidden = !["all","photo"].includes(activeFilter); const count = projects.filter(project => activeFilter === "all" || project.tags.includes(activeFilter)).length; status.textContent = `${count} proyek ditampilkan.`; }));
+    document.querySelector("#reorder-toggle").addEventListener("click", event => { reordering = !reordering; document.body.classList.toggle("is-reordering", reordering); event.currentTarget.setAttribute("aria-pressed", String(reordering)); event.currentTarget.textContent = reordering ? "Selesai mengatur" : "Atur urutan karya"; document.querySelector("#order-note").textContent = reordering ? "Seret kartu untuk mengurutkan, atau gunakan tombol panah pada tiap kartu. Urutan tersimpan di perangkat ini." : "Urutan proyek dikurasi manual dan tersimpan di perangkat ini."; renderProjects(); });
+    document.querySelector("#featured-title").closest("article").querySelector("button").addEventListener("click", () => openProject(projects.find(project => project.id === "dlh")));
+    document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+    document.querySelector("#year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
