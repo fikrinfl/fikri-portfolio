@@ -23,12 +23,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Prepare site
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Build static site
+        run: bun run build
+      - name: Prepare Pages artifact
         run: |
           mkdir -p _site
-          cp index.html _site/
+          cp -R dist/client/. _site/
           cp -R assets _site/assets
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
