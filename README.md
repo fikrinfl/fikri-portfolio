@@ -1,17 +1,24 @@
-# fikri-portfolio
+# Fikri Naufal — Portfolio
 
-A minimal TanStack Start app with one route and plain CSS.
+Portfolio website built with TanStack Start, React, TypeScript, Bun, and Ultracite/Biome. The page is statically prerendered and deployed to GitHub Pages at <https://fikrinfl.github.io/fikri-portfolio/>.
 
-```bash
+## Development
+
+```sh
 bun install
-bun --bun run dev
+bun run dev
 ```
 
-Edit `src/routes/index.tsx` to get started. Add route files under
-`src/routes`; TanStack Router updates `src/routeTree.gen.ts` for you.
+## Checks
 
-Build the production app with:
-
-```bash
-bun --bun run build
+```sh
+bun run check
+bun run build
+bun run e2e
 ```
+
+The E2E script uses the `agent-browser` CLI and a local Chromium install. Install the browser once with `bunx agent-browser install`.
+
+## Portfolio content
+
+Update project entries in `src/data/projects.ts` and page sections in `src/routes/index.tsx`. Put project images in `assets/`. The GitHub Actions workflow builds the static site and publishes it to Pages on every push to `main`.
