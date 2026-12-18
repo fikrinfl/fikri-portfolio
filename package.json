@@ -1,0 +1,35 @@
+{
+  "name": "fikri-portfolio",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "build": "vite build",
+    "check": "ultracite check",
+    "dev": "vite dev --port 3000",
+    "e2e": "bun run scripts/e2e.ts",
+    "fix": "ultracite fix",
+    "format": "ultracite format",
+    "lint": "ultracite lint",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "agent-browser": "^0.45.1",
+    "typescript": "^6.0.2",
+    "ultracite": "8.3.2",
+    "vite": "^8.0.0"
+  }
+}
