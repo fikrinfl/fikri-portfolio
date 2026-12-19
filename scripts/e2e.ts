@@ -2,6 +2,9 @@ import { spawnSync } from "node:child_process";
 
 const session = "fikri-porto-e2e";
 const bin = `${process.cwd()}/node_modules/.bin/agent-browser`;
+const baseUrl = new URL(
+  process.env.E2E_BASE_URL ?? "http://127.0.0.1:3000/fikri-portfolio/"
+);
 const run = (...args: string[]) => {
   const result = spawnSync(bin, ["--session", session, ...args], {
     encoding: "utf8",
@@ -15,7 +18,7 @@ const run = (...args: string[]) => {
 };
 
 try {
-  run("open", "http://127.0.0.1:3000/fikri-portfolio/");
+  run("open", baseUrl.toString());
   run("wait", "--text", "Rasa");
   let snapshot = run("snapshot", "-i");
   if (
@@ -38,10 +41,17 @@ try {
   ) {
     throw new Error("Project detail dialog did not open");
   }
+  const isModal = run(
+    "eval",
+    'document.querySelector(".project-dialog")?.matches(":modal")'
+  );
+  if (!isModal.includes("true")) {
+    throw new Error("Project details must open as a modal dialog");
+  }
   run("find", "role", "button", "click", "--name", "Tutup detail proyek");
   run("find", "role", "link", "click", "--name", "Tentang");
   run("wait", "--url", "**/#about");
-  run("open", "http://127.0.0.1:3000/fikri-portfolio/admin/");
+  run("open", new URL("admin/", baseUrl).toString());
   run("wait", "--text", "Hubungkan GitHub");
   snapshot = run("snapshot", "-i");
   if (
