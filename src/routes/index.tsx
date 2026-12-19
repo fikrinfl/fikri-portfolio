@@ -9,6 +9,8 @@ function Home() {
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<Project | null>(null);
   const handleClose = () => setSelected(null);
+  const featuredProject =
+    projects.find((project) => project.featured) ?? projects[0];
   const shown = useMemo(
     () =>
       projects.filter(
@@ -139,44 +141,38 @@ function Home() {
             <p className="eyebrow">[ Pilihan karya ]</p>
             <span className="eyebrow">Dikerjakan bersama AJAG Studio</span>
           </div>
-          <div className="featured-grid">
-            <div className="feature-image">
-              <img
-                alt="Dua pekerja memilah sampah, visual kampanye ekonomi sirkular DLH DKI Jakarta"
-                height={188}
-                loading="lazy"
-                src="assets/dlh-workers.jpg"
-                width={500}
-              />
-              <span className="image-tag">Informasi publik · 2024—26</span>
-            </div>
-            <article className="featured-copy">
-              <p className="eyebrow">Social / Motion / Video</p>
-              <h3 id="featured-title">
-                Sirkular
-                <br />
-                Jakarta.
-              </h3>
-              <p>
-                Serangkaian materi visual untuk membicarakan pengelolaan sampah
-                dan polusi di Jakarta—dari desain media sosial sampai motion dan
-                video.
-              </p>
-              <div className="featured-foot">
-                <span>
-                  Dinas Lingkungan Hidup
-                  <br />
-                  DKI Jakarta
+          {featuredProject && (
+            <div className="featured-grid">
+              <div className="feature-image">
+                <img
+                  alt={featuredProject.title}
+                  height={188}
+                  loading="lazy"
+                  src={featuredProject.image ?? "assets/dlh-workers.jpg"}
+                  width={500}
+                />
+                <span className="image-tag">
+                  {featuredProject.category} · {featuredProject.year}
                 </span>
-                <button
-                  onClick={() => setSelected(projects[0] ?? null)}
-                  type="button"
-                >
-                  Lihat proyek <span aria-hidden="true">↗</span>
-                </button>
               </div>
-            </article>
-          </div>
+              <article className="featured-copy">
+                <p className="eyebrow">{featuredProject.tags.join(" / ")}</p>
+                <h3 id="featured-title">
+                  {featuredProject.short ?? featuredProject.title}
+                </h3>
+                <p>{featuredProject.work}</p>
+                <div className="featured-foot">
+                  <span>{featuredProject.role}</span>
+                  <button
+                    onClick={() => setSelected(featuredProject)}
+                    type="button"
+                  >
+                    Lihat proyek <span aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          )}
         </section>
         <section
           aria-labelledby="work-title"
@@ -382,6 +378,7 @@ function Home() {
         <span>© {new Date().getFullYear()} Fikri Naufal</span>
         <span>Dikumpulkan pelan-pelan · Bandung</span>
         <a href="#home">Kembali ke atas ↑</a>
+        <a href="/fikri-portfolio/admin/">Kelola konten ↗</a>
       </footer>
       {selected && <ProjectDialog onClose={handleClose} project={selected} />}
     </>
