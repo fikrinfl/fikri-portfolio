@@ -134,3 +134,12 @@
 .admin-confirm h3 { margin: 8px 0; font-size: 1.1rem; }
 .admin-confirm p:not(.admin-step) { margin: 0; color: #666; font-size: 0.76rem; line-height: 1.5; }
 @media (max-width: 760px) { .admin-confirm { align-items: start; flex-direction: column; } }
+.project-dialog[open] {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  margin: auto;
+}
+.project-dialog::backdrop {
+  background: rgb(17 17 19 / 64%);
+}
