@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Project } from "../data/projects";
 import { projects } from "../data/projects";
+import { siteContent } from "../data/site-content";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -28,79 +29,80 @@ function Home() {
           href="#home"
         >
           <span className="brand-mark">F.</span>
-          <span>FIKRI NAUFAL</span>
+          <span>{siteContent.header.brand}</span>
         </a>
         <nav aria-label="Navigasi utama" className="nav">
-          <a href="#work">Karya</a>
-          <a href="#about">Tentang</a>
-          <a href="#contact">Kontak</a>
+          <a href="#work">{siteContent.header.nav.work}</a>
+          <a href="#about">{siteContent.header.nav.about}</a>
+          <a href="#contact">{siteContent.header.nav.contact}</a>
         </nav>
-        <span className="availability">Bandung · Open for work</span>
+        <span className="availability">{siteContent.header.availability}</span>
       </header>
       <main id="home">
         <section aria-labelledby="hero-title" className="shell hero">
           <p className="coordinates">
-            06°54′ LS
-            <br />
-            107°36′ BT
-            <br />
-            ARCHIVE / 21—26
+            {siteContent.hero.coordinates.map((coordinate) => (
+              <span key={coordinate}>
+                {coordinate}
+                <br />
+              </span>
+            ))}
+            {siteContent.hero.archive}
           </p>
           <div className="hero-copy">
             <div className="hero-index">
               <span className="rule" />
-              <p className="eyebrow">
-                Melihat · mencatat · membingkai / 2021—2026
-              </p>
+              <p className="eyebrow">{siteContent.hero.eyebrow}</p>
             </div>
             <h1 id="hero-title">
-              <span>Rasa</span>
-              <span className="outline">ingin</span>
-              <span>tahu.</span>
+              {siteContent.hero.title.map((line, index) => (
+                <span
+                  className={
+                    index === siteContent.hero.accentLine
+                      ? "outline"
+                      : undefined
+                  }
+                  key={`${line}-${index}`}
+                >
+                  {line}
+                </span>
+              ))}
             </h1>
             <div className="hero-bottom">
               <p>
-                <strong>Nurul Iman Fikri Naufal</strong>
+                <strong>{siteContent.hero.name}</strong>
                 <br />
-                Saya Fikri. Latar jurnalistik membuat saya bertanya dulu sebelum
-                memilih gambar: siapa yang ada di dalam cerita, dan detail apa
-                yang layak diingat.
+                {siteContent.hero.description}
               </p>
               <a className="hero-link" href="#work">
-                Jelajahi karya <span aria-hidden="true">↘</span>
+                {siteContent.hero.cta} <span aria-hidden="true">↘</span>
               </a>
             </div>
           </div>
           <figure className="hero-art">
             <img
-              alt="Dua pekerja memilah sampah dalam materi kampanye ekonomi sirkular DLH DKI Jakarta"
+              alt={siteContent.hero.imageAlt}
               fetchPriority="high"
               height={250}
-              src="assets/dlh-workers.jpg"
+              src={siteContent.hero.image}
               width={250}
             />
             <figcaption className="hero-art-label">
               <span>
-                Dinas Lingkungan Hidup
-                <br />
-                DKI Jakarta
+                {siteContent.hero.imageCaption.map((line) => (
+                  <span key={line}>
+                    {line}
+                    <br />
+                  </span>
+                ))}
               </span>
-              <span>01 / 14</span>
+              <span>{siteContent.hero.imageIndex}</span>
             </figcaption>
           </figure>
         </section>
         <div className="ticker">
           <div aria-hidden="true" className="ticker-track">
-            {[
-              "Video",
-              "Motion",
-              "Photography",
-              "Design",
-              "Video",
-              "Motion",
-              "Photography",
-              "Design",
-            ].map((item, index) => (
+            {siteContent.ticker.map((item, index) => (
               <span key={`${item}-${index}`}>{item}</span>
             ))}
           </div>
@@ -111,35 +113,39 @@ function Home() {
           id="about"
         >
           <div className="section-head">
-            <p className="eyebrow">[ Praktik kreatif ]</p>
-            <span className="eyebrow">01 — 04</span>
+            <p className="eyebrow">[ {siteContent.intro.eyebrow} ]</p>
+            <span className="eyebrow">{siteContent.intro.index}</span>
           </div>
           <div className="intro">
             <h2 className="intro-statement" id="about-intro-title">
-              Rasa ingin tahu datang <em>duluan.</em>
+              {siteContent.intro.title} <em>{siteContent.intro.accent}</em>
             </h2>
             <div className="intro-meta">
               <p>
-                <strong>Ruang kerja</strong>Video &amp; editing
-                <br />
-                Motion design
-                <br />
-                Fotografi &amp; desain
+                <strong>{siteContent.intro.practiceLabel}</strong>
+                {siteContent.intro.practice.map((line) => (
+                  <span className="content-line" key={line}>
+                    {line}
+                  </span>
+                ))}
               </p>
               <p>
-                <strong>Latar</strong>Ilmu Komunikasi — Jurnalistik
-                <br />
-                UIN Sunan Gunung Djati Bandung
-                <br />
-                2019—2024 · IPK 3,29
+                <strong>{siteContent.intro.backgroundLabel}</strong>
+                {siteContent.intro.background.map((line) => (
+                  <span className="content-line" key={line}>
+                    {line}
+                  </span>
+                ))}
               </p>
             </div>
           </div>
         </section>
         <section aria-labelledby="featured-title" className="shell section">
           <div className="section-head">
-            <p className="eyebrow">[ Pilihan karya ]</p>
-            <span className="eyebrow">Dikerjakan bersama AJAG Studio</span>
+            <p className="eyebrow">[ {siteContent.featured.eyebrow} ]</p>
+            <span className="eyebrow">
+              {siteContent.featured.collaboration}
+            </span>
           </div>
           {featuredProject && (
             <div className="featured-grid">
@@ -182,21 +188,24 @@ function Home() {
           <div className="shell">
             <div className="section-head">
               <div>
-                <p className="eyebrow">[ Potongan yang saya buat ]</p>
+                <p className="eyebrow">[ {siteContent.work.eyebrow} ]</p>
                 <h2 id="work-title">
-                  Yang tertinggal
-                  <br />
-                  di kepala.
+                  {siteContent.work.title.map((line, index) => (
+                    <span key={`${line}-${index}`}>
+                      {line}
+                      {index < siteContent.work.title.length - 1 && <br />}
+                    </span>
+                  ))}
                 </h2>
               </div>
               <div className="work-tools">
                 <fieldset aria-label="Filter karya" className="filters">
                   {[
-                    ["all", "Semua"],
-                    ["video", "Video"],
-                    ["motion", "Motion"],
-                    ["design", "Desain"],
-                    ["photo", "Foto"],
+                    ["all", siteContent.work.filters.all],
+                    ["video", siteContent.work.filters.video],
+                    ["motion", siteContent.work.filters.motion],
+                    ["design", siteContent.work.filters.design],
+                    ["photo", siteContent.work.filters.photo],
                   ].map(([value, label]) => (
                     <button
                       aria-pressed={filter === value}
@@ -260,11 +269,9 @@ function Home() {
                 </article>
               ))}
             </div>
-            <p className="order-note">
-              Pilih kartu untuk membaca cerita di balik tiap karya.
-            </p>
+            <p className="order-note">{siteContent.work.note}</p>
             <section
-              aria-label="Liputan foto jurnalistik Photo’s Speak"
+              aria-label={siteContent.work.journalHeading}
               className="journal-list"
             >
               {(
@@ -278,9 +285,11 @@ function Home() {
                   rel="noreferrer"
                   target="_blank"
                 >
-                  <span>FOTO / 2021–22</span>
+                  <span>{siteContent.work.journalPeriod}</span>
                   <strong>{photo.title}</strong>
-                  <span>{photo.date} · Photo’s Speak</span>
+                  <span>
+                    {photo.date} · {siteContent.work.journalCredit}
+                  </span>
                   <span aria-hidden="true" className="journal-arrow">
                     ↗
                   </span>
@@ -292,43 +301,31 @@ function Home() {
         <section aria-labelledby="about-title" className="shell section">
           <div className="about-layout">
             <div className="about-title">
-              <p className="eyebrow">[ Sedikit tentang cara saya melihat ]</p>
+              <p className="eyebrow">[ {siteContent.about.eyebrow} ]</p>
               <h2 id="about-title">
-                Lihat.
-                <br />
-                Rasa.
-                <br />
-                Cerita.
+                {siteContent.about.title.map((line, index) => (
+                  <span key={`${line}-${index}`}>
+                    {line}
+                    {index < siteContent.about.title.length - 1 && <br />}
+                  </span>
+                ))}
               </h2>
             </div>
             <div className="about-copy">
-              <p>
-                Saya terbiasa bertanya sebelum mengarahkan kamera: siapa yang
-                ada di dalam cerita, apa yang sedang berubah, dan detail apa
-                yang mudah terlewat. Dari situ saya menyusun gambar, gerak, dan
-                desain yang membantu cerita itu terasa dekat.
-              </p>
+              <p>{siteContent.about.description}</p>
               <div className="facts">
-                <div className="fact">
-                  <span>Basis</span>
-                  <strong>Bandung, Indonesia</strong>
-                </div>
-                <div className="fact">
-                  <span>Pendidikan</span>
-                  <strong>
-                    S1 Ilmu Komunikasi
-                    <br />
-                    UIN Sunan Gunung Djati
-                  </strong>
-                </div>
-                <div className="fact">
-                  <span>Fokus</span>
-                  <strong>Visual storytelling</strong>
-                </div>
-                <div className="fact">
-                  <span>Kolaborasi</span>
-                  <strong>Freelance · Studio · Tim kreatif</strong>
-                </div>
+                {siteContent.about.facts.map((fact) => (
+                  <div className="fact" key={fact.label}>
+                    <span>{fact.label}</span>
+                    <strong>
+                      {fact.lines.map((line, index) => (
+                        <span className="content-line" key={`${line}-${index}`}>
+                          {line}
+                        </span>
+                      ))}
+                    </strong>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -339,46 +336,40 @@ function Home() {
           id="contact"
         >
           <div>
-            <p className="eyebrow">[ Kalau ada cerita ]</p>
+            <p className="eyebrow">[ {siteContent.contact.eyebrow} ]</p>
             <h2 id="contact-title">
-              Sapa
-              <br />
-              saya.
+              {siteContent.contact.title.map((line, index) => (
+                <span key={`${line}-${index}`}>
+                  {line}
+                  {index < siteContent.contact.title.length - 1 && <br />}
+                </span>
+              ))}
             </h2>
           </div>
           <div className="contact-action">
-            <span className="eyebrow">Temukan saya di</span>
+            <span className="eyebrow">{siteContent.contact.socialLabel}</span>
             <div className="socials">
-              <a
-                href="https://instagram.com/fikri_nfl"
-                rel="noreferrer"
-                target="_blank"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://behance.net/fikrinaufal"
-                rel="noreferrer"
-                target="_blank"
-              >
-                Behance
-              </a>
-              <a
-                href="https://linkedin.com/in/nurul-iman-fikri-naufal"
-                rel="noreferrer"
-                target="_blank"
-              >
-                LinkedIn
-              </a>
+              {siteContent.contact.socials.map((social) => (
+                <a
+                  href={social.url}
+                  key={social.label}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  {social.label}
+                </a>
+              ))}
             </div>
           </div>
         </section>
       </main>
       <footer className="shell">
-        <span>© {new Date().getFullYear()} Fikri Naufal</span>
-        <span>Dikumpulkan pelan-pelan · Bandung</span>
-        <a href="#home">Kembali ke atas ↑</a>
-        <a href="/fikri-portfolio/admin/">Kelola konten ↗</a>
+        <span>
+          © {new Date().getFullYear()} {siteContent.footer.copyrightName}
+        </span>
+        <span>{siteContent.footer.note}</span>
+        <a href="#home">{siteContent.footer.topLink} ↑</a>
+        <a href="/fikri-portfolio/admin/">{siteContent.footer.adminLink} ↗</a>
       </footer>
       {selected && <ProjectDialog onClose={handleClose} project={selected} />}
     </>
