@@ -41,8 +41,19 @@ try {
   run("find", "role", "button", "click", "--name", "Tutup detail proyek");
   run("find", "role", "link", "click", "--name", "Tentang");
   run("wait", "--url", "**/#about");
+  run("open", "http://127.0.0.1:3000/fikri-portfolio/admin/");
+  run("wait", "--text", "Hubungkan GitHub");
+  snapshot = run("snapshot", "-i");
+  if (
+    !(
+      snapshot.includes("Buat token GitHub") &&
+      snapshot.includes("Fine-grained token")
+    )
+  ) {
+    throw new Error("Admin access instructions or token field missing");
+  }
   console.log(
-    "E2E passed: public route, project filter, project details, and section navigation."
+    "E2E passed: portfolio route, filtering, details, navigation, and admin login gate."
   );
 } finally {
   try {
