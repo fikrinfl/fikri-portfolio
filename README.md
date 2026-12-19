@@ -22,3 +22,7 @@ The E2E script uses the `agent-browser` CLI and a local Chromium install. Instal
 ## Portfolio content
 
 Update project entries in `src/data/projects.ts` and page sections in `src/routes/index.tsx`. Put project images in `assets/`. The GitHub Actions workflow builds the static site and publishes it to Pages on every push to `main`.
+
+## Dashboard konten
+
+Buka <https://fikrinfl.github.io/fikri-portfolio/admin/>. Buat fine-grained personal access token untuk repo ini dengan **Contents: Read and write**. Token hanya berlaku selama tab dashboard terbuka. Edit proyek, simpan ke draf, lalu pilih **Terbitkan perubahan** untuk mengirim commit dan menjalankan deploy Pages.
