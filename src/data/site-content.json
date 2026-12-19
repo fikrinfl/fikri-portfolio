@@ -23,11 +23,10 @@
     "name": "Nurul Iman Fikri Naufal",
     "description": "A curated collection of selected works spanning social media design, motion design, video editing, photography,\nand videography, developed through professional collaborations and personal creative practices.",
     "cta": "Jelajahi karya",
-    "image": "assets/dlh-workers.jpg",
-    "imageAlt": "Dua pekerja memilah sampah dalam materi kampanye ekonomi sirkular DLH DKI Jakarta",
+    "image": "",
+    "imageAlt": "",
     "imageCaption": [
-      "Dinas Lingkungan Hidup",
-      "DKI Jakarta"
+      ""
     ],
     "imageIndex": "01 / 14"
   },
@@ -44,8 +43,8 @@
   "intro": {
     "eyebrow": "Praktik kreatif",
     "index": "01 — 04",
-    "title": "Rasa ingin tahu datang",
-    "accent": "duluan.",
+    "title": "",
+    "accent": "",
     "practiceLabel": "Ruang kerja",
     "practice": [
       "Video & editing",
@@ -66,8 +65,7 @@
   "work": {
     "eyebrow": "Potongan yang saya buat",
     "title": [
-      "Yang tertinggal",
-      "di kepala."
+      ""
     ],
     "filters": {
       "all": "Semua",
@@ -84,9 +82,7 @@
   "about": {
     "eyebrow": "Sedikit tentang cara saya melihat",
     "title": [
-      "Lihat.",
-      "Rasa.",
-      "Cerita."
+      ""
     ],
     "description": "Saya terbiasa bertanya sebelum mengarahkan kamera: siapa yang ada di dalam cerita, apa yang sedang berubah, dan detail apa yang mudah terlewat. Dari situ saya menyusun gambar, gerak, dan desain yang membantu cerita itu terasa dekat.",
     "facts": [
