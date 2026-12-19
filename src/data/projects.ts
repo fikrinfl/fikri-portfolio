@@ -1,201 +1,29 @@
-export const projects = [
-  {
-    id: "dlh",
-    title: "Dinas Lingkungan Hidup DKI Jakarta",
-    year: "2024—2026",
-    tags: ["video", "motion", "design"],
-    category: "Studio · komunikasi publik",
-    role: "Full-time Creative Designer · AJAG Studio / DLH DKI Jakarta",
-    work: "Desain media sosial, motion design untuk Reels, dan editing video. Materi membahas polusi udara dan pengelolaan sampah.",
-    featured: true,
-    image: "assets/dlh-workers.jpg",
-    links: [],
-  },
-  {
-    id: "pmdsu",
-    title: "Program Magister Doktor Menuju Sarjana Unggul",
-    short: "PMDSU",
-    year: "2022—2026",
-    tags: ["video", "motion", "design", "photo"],
-    category: "Studio · pendidikan",
-    role: "Social Media Team Officer · AJAG Studio / Kemendiktisaintek",
-    work: "Desain media sosial, dokumentasi acara sebagai fotografer/videografer, editing video, dan motion design untuk Reels.",
-  },
-  {
-    id: "erispro",
-    title: "eRISPRO LPDP Dana Indonesiaraya",
-    short: "eRISPRO",
-    year: "2025—2026",
-    tags: ["motion", "design"],
-    category: "Studio · explainer",
-    role: "Motion Graphic Explainer · AJAG Studio / LPDP",
-    work: "Motion graphic design dan art direction.",
-  },
-  {
-    id: "ala",
-    title: "Academic Leader Awards",
-    short: "Academic\nLeader Awards",
-    year: "2024",
-    tags: ["motion", "video"],
-    category: "Studio · acara nasional",
-    role: "AJAG Studio / Kemdiktisaintek",
-    work: "Motion identity, event bumper, dan video nominasi untuk program apresiasi akademik nasional.",
-  },
-  {
-    id: "pindad",
-    title: "PT Pindad Safety Induction",
-    short: "Pindad\nSafety",
-    year: "2026",
-    tags: ["video", "motion"],
-    category: "Studio · explainer",
-    role: "Video Editor · AJAG Studio",
-    work: "Editing video explainer safety induction untuk komunikasi institusi dan publik.",
-  },
-  {
-    id: "drone",
-    title: "Drone Show Indo",
-    short: "Drone\nShow",
-    year: "2024",
-    tags: ["video"],
-    category: "Dokumentasi · editing",
-    role: "Videografer dan editor",
-    work: "Shoot dokumentasi drone show dan editing. Publikasi mencapai 1,5 juta views dan 14,2 ribu likes menurut data pemilik portfolio.",
-    links: [
-      {
-        label: "Lihat publikasi Instagram",
-        url: "https://www.instagram.com/p/C8hOYViPp_g/",
-      },
-    ],
-  },
-  {
-    id: "morelove",
-    title: "More Love Pop Up",
-    short: "More\nLove",
-    year: "2026",
-    tags: ["video"],
-    category: "Freelance · dokumentasi",
-    role: "Freelance Documentation Videographer · EudamoniaClo",
-    work: "Shoot video dokumentasi dan editing; hasil akhir berupa Reels recap.",
-    links: [
-      {
-        label: "Lihat publikasi Instagram",
-        url: "https://www.instagram.com/p/Df6YYb5BprK/",
-      },
-    ],
-  },
-  {
-    id: "mahirtalk",
-    title: "Mahir Banget — Talkshow & Seminar",
-    short: "Mahir\nBanget",
-    year: "2024",
-    tags: ["video"],
-    category: "Dokumentasi acara",
-    role: "Videografer dan editor",
-    work: "Shooting dan editing video dokumentasi talkshow/seminar.",
-    links: [
-      {
-        label: "Lihat publikasi Instagram",
-        url: "https://www.instagram.com/p/DCTGjpqP8b0/",
-      },
-    ],
-  },
-  {
-    id: "podcast",
-    title: "Small Talk with Donald Lantu",
-    short: "Small Talk",
-    year: "2024",
-    tags: ["video"],
-    category: "Podcast · Mahir Banget",
-    role: "Shooting dan editing",
-    work: "Produksi episode “Mahasiswa, Karier dan Kolaborasi Masa Depan”.",
-    links: [
-      {
-        label: "Lihat publikasi Instagram",
-        url: "https://www.instagram.com/p/DBYsceNS9PO/",
-      },
-    ],
-  },
-  {
-    id: "sarvara",
-    title: "Sarvara Coffee",
-    short: "Sarvara\nCoffee",
-    year: "2024",
-    tags: ["photo", "design"],
-    category: "Brand · konten",
-    role: "Content Creator & Social Media Officer",
-    work: "Fotografi produk, pembuatan konten visual, dan dokumentasi acara.",
-  },
-  {
-    id: "photoscompany",
-    title: "The Story About Photo’s Speak",
-    short: "Photo’s\nSpeak",
-    year: "2021",
-    tags: ["video"],
-    category: "Company profile",
-    role: "Video Director dan Assistant Editor",
-    work: "Produksi video company profile Photo’s Speak.",
-  },
-  {
-    id: "titiktemu",
-    title: "Titik Temu",
-    year: "2021",
-    tags: ["video"],
-    category: "Short movie · internal",
-    role: "Director, Editor, dan Director of Photography (DOP)",
-    work: "Produksi film pendek internal Jurnalistik UIN Bandung.",
-  },
-  {
-    id: "nyore",
-    title: "More Really Valuable at Nyore di Udara",
-    short: "Nyore di\nUdara",
-    year: "2021",
-    tags: ["video", "photo"],
-    category: "Dokumentasi acara",
-    role: "Documentation Crew",
-    work: "Fotografi/videografi, editing video, dan promosi media.",
-  },
-  {
-    id: "photosjournalism",
-    title: "Liputan Foto Jurnalistik — Photo’s Speak",
-    short: "Photo\nStories",
-    year: "2021—2022",
-    tags: ["photo"],
-    category: "Jurnalistik · 6 liputan",
-    role: "Fotografer · kredit terbitan Photo’s Speak",
-    work: "Enam liputan foto jurnalistik. Caption publik memberi kredit nama Nurul Iman Fikri Naufal/Nurul Iman Fikri/Fikri Naufal.",
-    photos: [
-      {
-        title: "Pemakaman di TPU Cikadut Mengalami Peningkatan",
-        date: "27 Jun 2021 · Magang Photo’s Speak",
-        url: "https://photosspeak.net/photo_single/pemakaman-di-tpu-cikadut-mengalami-peningkatan/",
-      },
-      {
-        title: "Upacara Peringatan HUT Ibu Inggit Garnasih",
-        date: "17 Feb 2022",
-        url: "https://photosspeak.net/photo_single/upacara-peringatan-hut-ibu-inggit-garnasih/",
-      },
-      {
-        title: "Pelaksanaan FORPROV Jabar ke-IV di Sumedang",
-        date: "11 Jun 2022",
-        url: "https://photosspeak.net/photo_single/pelaksanaan-forprov-jabar-ke-iv-di-sumedang/",
-      },
-      {
-        title: "Progres Revitalisasi Stadion Sangkuriang Cimahi",
-        date: "9 Nov 2022",
-        url: "https://photosspeak.net/photo_single/progres-revitalisasi-stadion-sangkuriang-cimahi/",
-      },
-      {
-        title: "Peringatan Hari Pahlawan di Ereveld Pandu",
-        date: "11 Nov 2022",
-        url: "https://photosspeak.net/photo_single/peringatan-hari-pahlawan-di-ereveld-pandu-2/",
-      },
-      {
-        title: "Longsor di Kawasan Cugenang",
-        date: "23 Nov 2022",
-        url: "https://photosspeak.net/photo_single/longsor-di-kawasan-cugenang/",
-      },
-    ],
-  },
-];
+import projectData from "./projects.json" with { type: "json" };
 
-export type Project = (typeof projects)[number];
+export interface ProjectLink {
+  label: string;
+  url: string;
+}
+
+export interface ProjectPhoto {
+  date: string;
+  title: string;
+  url: string;
+}
+
+export interface Project {
+  category: string;
+  featured?: boolean;
+  id: string;
+  image?: string;
+  links?: ProjectLink[];
+  photos?: ProjectPhoto[];
+  role: string;
+  short?: string;
+  tags: string[];
+  title: string;
+  work: string;
+  year: string;
+}
+
+export const projects: Project[] = projectData as Project[];
