@@ -9,17 +9,25 @@
     "availability": "Bandung · Open for work"
   },
   "hero": {
-    "coordinates": ["06°54′ LS", "107°36′ BT"],
+    "coordinates": [
+      "06°54′ LS",
+      "107°36′ BT"
+    ],
     "archive": "ARCHIVE / 21—26",
     "eyebrow": "Melihat · mencatat · membingkai / 2021—2026",
-    "title": ["Rasa", "ingin", "tahu."],
+    "title": [
+      "Fikri's Portfolio"
+    ],
     "accentLine": 1,
     "name": "Nurul Iman Fikri Naufal",
-    "description": "Saya Fikri. Latar jurnalistik membuat saya bertanya dulu sebelum memilih gambar: siapa yang ada di dalam cerita, dan detail apa yang layak diingat.",
+    "description": "A curated collection of selected works spanning social media design, motion design, video editing, photography,\nand videography, developed through professional collaborations and personal creative practices.",
     "cta": "Jelajahi karya",
     "image": "assets/dlh-workers.jpg",
     "imageAlt": "Dua pekerja memilah sampah dalam materi kampanye ekonomi sirkular DLH DKI Jakarta",
-    "imageCaption": ["Dinas Lingkungan Hidup", "DKI Jakarta"],
+    "imageCaption": [
+      "Dinas Lingkungan Hidup",
+      "DKI Jakarta"
+    ],
     "imageIndex": "01 / 14"
   },
   "ticker": [
@@ -38,7 +46,11 @@
     "title": "Rasa ingin tahu datang",
     "accent": "duluan.",
     "practiceLabel": "Ruang kerja",
-    "practice": ["Video & editing", "Motion design", "Fotografi & desain"],
+    "practice": [
+      "Video & editing",
+      "Motion design",
+      "Fotografi & desain"
+    ],
     "backgroundLabel": "Latar",
     "background": [
       "Ilmu Komunikasi — Jurnalistik",
@@ -52,7 +64,10 @@
   },
   "work": {
     "eyebrow": "Potongan yang saya buat",
-    "title": ["Yang tertinggal", "di kepala."],
+    "title": [
+      "Yang tertinggal",
+      "di kepala."
+    ],
     "filters": {
       "all": "Semua",
       "video": "Video",
@@ -67,25 +82,56 @@
   },
   "about": {
     "eyebrow": "Sedikit tentang cara saya melihat",
-    "title": ["Lihat.", "Rasa.", "Cerita."],
+    "title": [
+      "Lihat.",
+      "Rasa.",
+      "Cerita."
+    ],
     "description": "Saya terbiasa bertanya sebelum mengarahkan kamera: siapa yang ada di dalam cerita, apa yang sedang berubah, dan detail apa yang mudah terlewat. Dari situ saya menyusun gambar, gerak, dan desain yang membantu cerita itu terasa dekat.",
     "facts": [
-      { "label": "Basis", "lines": ["Bandung, Indonesia"] },
+      {
+        "label": "Basis",
+        "lines": [
+          "Bandung, Indonesia"
+        ]
+      },
       {
         "label": "Pendidikan",
-        "lines": ["S1 Ilmu Komunikasi", "UIN Sunan Gunung Djati"]
+        "lines": [
+          "S1 Ilmu Komunikasi",
+          "UIN Sunan Gunung Djati"
+        ]
       },
-      { "label": "Fokus", "lines": ["Visual storytelling"] },
-      { "label": "Kolaborasi", "lines": ["Freelance · Studio · Tim kreatif"] }
+      {
+        "label": "Fokus",
+        "lines": [
+          "Visual storytelling"
+        ]
+      },
+      {
+        "label": "Kolaborasi",
+        "lines": [
+          "Freelance · Studio · Tim kreatif"
+        ]
+      }
     ]
   },
   "contact": {
     "eyebrow": "Kalau ada cerita",
-    "title": ["Sapa", "saya."],
+    "title": [
+      "Sapa",
+      "saya."
+    ],
     "socialLabel": "Temukan saya di",
     "socials": [
-      { "label": "Instagram", "url": "https://instagram.com/fikri_nfl" },
-      { "label": "Behance", "url": "https://behance.net/fikrinaufal" },
+      {
+        "label": "Instagram",
+        "url": "https://instagram.com/fikri_nfl"
+      },
+      {
+        "label": "Behance",
+        "url": "https://behance.net/fikrinaufal"
+      },
       {
         "label": "LinkedIn",
         "url": "https://linkedin.com/in/nurul-iman-fikri-naufal"
