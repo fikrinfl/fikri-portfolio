@@ -1,12 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import {
+  DashboardTabContent,
+  PageContentDashboardPanel,
+  ProjectDashboardPanel,
+} from "../components/dashboard-panels";
+import type { ProjectForm } from "../data/project-form";
 import type { Project } from "../data/projects";
+import type { SiteContent } from "../data/site-content";
+import { siteContent as defaultSiteContent } from "../data/site-content";
 
 export const Route = createFileRoute("/admin")({ component: Admin });
 
 const apiRoot = "https://api.github.com";
 const repoPath = "repos/fikrinfl/fikri-portfolio";
 const dataPath = "src/data/projects.json";
+const pageContentPath = "src/data/site-content.json";
 const tokenUrl = "https://github.com/settings/personal-access-tokens/new";
 
 const emptyProject: Project = {
@@ -21,24 +30,22 @@ const emptyProject: Project = {
   photos: [],
 };
 
-interface ProjectForm {
-  category: string;
-  featured: boolean;
-  id: string;
-  image: string;
-  links: string;
-  photos: string;
-  role: string;
-  short: string;
-  tags: string;
-  title: string;
-  work: string;
-  year: string;
-}
-
 interface GithubFile {
   content: string;
   sha: string;
+}
+
+interface PublishJsonInput {
+  branch?: string;
+  content: unknown;
+  message: string;
+  path: string;
+  setBusy: React.Dispatch<React.SetStateAction<boolean>>;
+  setCommitUrl: React.Dispatch<React.SetStateAction<string>>;
+  setError: React.Dispatch<React.SetStateAction<string>>;
+  setNotice: React.Dispatch<React.SetStateAction<string>>;
+  successMessage: string;
+  token: string;
 }
 
 function messageFromError(error: unknown) {
@@ -95,6 +102,217 @@ function encodeContent(content: string) {
     binary += String.fromCharCode(byte);
   }
   return btoa(binary);
+}
+
+async function publishJson({
+  branch = "main",
+  content,
+  message,
+  path,
+  successMessage,
+  token,
+  setBusy,
+  setCommitUrl,
+  setError,
+  setNotice,
+}: PublishJsonInput) {
+  setBusy(true);
+  setError("");
+  setNotice("");
+  setCommitUrl("");
+  try {
+    const current = await githubRequest<GithubFile>(
+      `${repoPath}/contents/${path}?ref=${branch}`,
+      token
+    );
+    const response = await githubRequest<{ commit: { html_url: string } }>(
+      `${repoPath}/contents/${path}`,
+      token,
+      {
+        method: "PUT",
+        body: JSON.stringify({
+          message,
+          content: encodeContent(`${JSON.stringify(content, null, 2)}\n`),
+          sha: current.sha,
+          branch,
+        }),
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+    setCommitUrl(response.commit.html_url);
+    setNotice(successMessage);
+  } catch (cause) {
+    setError(messageFromError(cause));
+  } finally {
+    setBusy(false);
+  }
+}
+
+function mergeSiteContent<K extends keyof SiteContent>(
+  current: SiteContent | null,
+  section: K,
+  values: Partial<SiteContent[K]>
+) {
+  if (!current) {
+    return current;
+  }
+  return {
+    ...current,
+    [section]: { ...current[section], ...values },
+  };
+}
+
+interface DashboardSetters {
+  setBusy: React.Dispatch<React.SetStateAction<boolean>>;
+  setError: React.Dispatch<React.SetStateAction<string>>;
+  setNotice: React.Dispatch<React.SetStateAction<string>>;
+  setPageContent: React.Dispatch<React.SetStateAction<SiteContent | null>>;
+  setProjects: React.Dispatch<React.SetStateAction<Project[]>>;
+  setToken: React.Dispatch<React.SetStateAction<string>>;
+  setTokenInput: React.Dispatch<React.SetStateAction<string>>;
+}
+
+async function loadDashboard(accessToken: string) {
+  const [projectFile, contentFile] = await Promise.all([
+    githubRequest<GithubFile>(
+      `${repoPath}/contents/${dataPath}?ref=main`,
+      accessToken
+    ),
+    githubRequest<GithubFile>(
+      `${repoPath}/contents/${pageContentPath}?ref=main`,
+      accessToken
+    ),
+  ]);
+  return {
+    projects: JSON.parse(decodeContent(projectFile.content)) as Project[],
+    pageContent: JSON.parse(decodeContent(contentFile.content)) as SiteContent,
+  };
+}
+
+async function connectDashboard(
+  event: React.FormEvent<HTMLFormElement>,
+  tokenInput: string,
+  setters: DashboardSetters
+) {
+  event.preventDefault();
+  const candidate = tokenInput.trim();
+  if (!candidate) {
+    return;
+  }
+  setters.setBusy(true);
+  setters.setError("");
+  setters.setNotice("");
+  try {
+    const loaded = await loadDashboard(candidate);
+    setters.setToken(candidate);
+    setters.setProjects(loaded.projects);
+    setters.setPageContent(loaded.pageContent);
+    setters.setNotice(
+      `${loaded.projects.length} proyek dan konten section berhasil dimuat dari repo.`
+    );
+    setters.setTokenInput("");
+  } catch (cause) {
+    setters.setError(messageFromError(cause));
+  } finally {
+    setters.setBusy(false);
+  }
+}
+
+async function reloadDashboard(token: string, setters: DashboardSetters) {
+  setters.setBusy(true);
+  setters.setError("");
+  try {
+    const loaded = await loadDashboard(token);
+    setters.setProjects(loaded.projects);
+    setters.setPageContent(loaded.pageContent);
+    setters.setNotice(
+      "Proyek dan konten halaman terbaru dari repo sudah dimuat."
+    );
+  } catch (cause) {
+    setters.setError(messageFromError(cause));
+  } finally {
+    setters.setBusy(false);
+  }
+}
+
+function useProjectDraft(
+  setError: React.Dispatch<React.SetStateAction<string>>,
+  setNotice: React.Dispatch<React.SetStateAction<string>>
+) {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [form, setForm] = useState<ProjectForm | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [deleteCandidate, setDeleteCandidate] = useState<Project | null>(null);
+
+  const openCreate = () => {
+    setEditingId(null);
+    setForm(formFor());
+    setError("");
+  };
+
+  const openEdit = (project: Project) => {
+    setEditingId(project.id);
+    setForm(formFor(project));
+    setError("");
+  };
+
+  const saveForm = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!form) {
+      return;
+    }
+    setError("");
+    try {
+      const project = projectFromForm(form);
+      if (
+        editingId &&
+        projects.some((item) => item.id === project.id && item.id !== editingId)
+      ) {
+        throw new Error("ID tersebut sudah dipakai proyek lain.");
+      }
+      setProjects((current) =>
+        editingId
+          ? current.map((item) => (item.id === editingId ? project : item))
+          : [project, ...current]
+      );
+      setForm(null);
+      setEditingId(null);
+      setNotice(
+        editingId
+          ? "Proyek diperbarui di draf."
+          : "Proyek baru ditambahkan ke draf."
+      );
+    } catch (cause) {
+      setError(messageFromError(cause));
+    }
+  };
+
+  const deleteProject = () => {
+    if (!deleteCandidate) {
+      return;
+    }
+    setProjects((current) =>
+      current.filter((item) => item.id !== deleteCandidate.id)
+    );
+    setNotice(
+      `“${deleteCandidate.title}” dihapus dari draf. Klik Terbitkan perubahan untuk menyimpan ke repo.`
+    );
+    setDeleteCandidate(null);
+  };
+
+  return {
+    deleteCandidate,
+    deleteProject,
+    editingId,
+    form,
+    openCreate,
+    openEdit,
+    projects,
+    saveForm,
+    setDeleteCandidate,
+    setForm,
+    setProjects,
+  };
 }
 
 function formFor(project?: Project): ProjectForm {
@@ -170,157 +388,85 @@ function projectFromForm(form: ProjectForm): Project {
 function Admin() {
   const [tokenInput, setTokenInput] = useState("");
   const [token, setToken] = useState("");
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [form, setForm] = useState<ProjectForm | null>(null);
-  const [editingId, setEditingId] = useState<string | null>(null);
+  const [pageContent, setPageContent] = useState<SiteContent | null>(null);
+  const [activeTab, setActiveTab] = useState<"projects" | "sections">(
+    "projects"
+  );
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [commitUrl, setCommitUrl] = useState("");
-  const [deleteCandidate, setDeleteCandidate] = useState<Project | null>(null);
-
-  const loadProjects = async (accessToken: string) => {
-    const file = await githubRequest<GithubFile>(
-      `${repoPath}/contents/${dataPath}?ref=main`,
-      accessToken
-    );
-    return {
-      projects: JSON.parse(decodeContent(file.content)) as Project[],
-      sha: file.sha,
-    };
+  const projectDraft = useProjectDraft(setError, setNotice);
+  const {
+    deleteCandidate,
+    deleteProject,
+    editingId,
+    form,
+    openCreate,
+    openEdit,
+    projects,
+    saveForm,
+    setDeleteCandidate,
+    setForm,
+    setProjects,
+  } = projectDraft;
+  const dashboardSetters = {
+    setBusy,
+    setError,
+    setNotice,
+    setPageContent,
+    setProjects,
+    setToken,
+    setTokenInput,
   };
+  const connectGithub = (event: React.FormEvent<HTMLFormElement>) =>
+    connectDashboard(event, tokenInput, dashboardSetters);
+  const reloadProjects = () => reloadDashboard(token, dashboardSetters);
 
-  const connectGithub = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const candidate = tokenInput.trim();
-    if (!candidate) {
+  const publishProjects = () =>
+    publishJson({
+      content: projects,
+      message: "Update portfolio projects from dashboard",
+      path: dataPath,
+      successMessage:
+        "Perubahan tersimpan. GitHub Pages akan memperbarui portofolio setelah build selesai.",
+      token,
+      setBusy,
+      setCommitUrl,
+      setError,
+      setNotice,
+    });
+
+  const publishPageContent = () => {
+    if (!pageContent) {
       return;
     }
-    setBusy(true);
-    setError("");
-    setNotice("");
-    try {
-      const loaded = await loadProjects(candidate);
-      setToken(candidate);
-      setProjects(loaded.projects);
-      setNotice(`${loaded.projects.length} proyek berhasil dimuat dari repo.`);
-      setTokenInput("");
-    } catch (cause) {
-      setError(messageFromError(cause));
-    } finally {
-      setBusy(false);
-    }
+    return publishJson({
+      content: pageContent,
+      message: "Update portfolio page sections from dashboard",
+      path: pageContentPath,
+      successMessage:
+        "Konten halaman tersimpan. GitHub Pages akan memperbarui semua section setelah build selesai.",
+      token,
+      setBusy,
+      setCommitUrl,
+      setError,
+      setNotice,
+    });
   };
 
-  const reloadProjects = async () => {
-    setBusy(true);
-    setError("");
-    try {
-      const loaded = await loadProjects(token);
-      setProjects(loaded.projects);
-      setNotice("Data terbaru dari repo sudah dimuat.");
-    } catch (cause) {
-      setError(messageFromError(cause));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const publishProjects = async () => {
-    setBusy(true);
-    setError("");
-    setNotice("");
-    setCommitUrl("");
-    try {
-      const current = await githubRequest<GithubFile>(
-        `${repoPath}/contents/${dataPath}?ref=main`,
-        token
-      );
-      const response = await githubRequest<{ commit: { html_url: string } }>(
-        `${repoPath}/contents/${dataPath}`,
-        token,
-        {
-          method: "PUT",
-          body: JSON.stringify({
-            message: "Update portfolio projects from dashboard",
-            content: encodeContent(`${JSON.stringify(projects, null, 2)}\n`),
-            sha: current.sha,
-            branch: "main",
-          }),
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-      setCommitUrl(response.commit.html_url);
-      setNotice(
-        "Perubahan tersimpan. GitHub Pages akan memperbarui portofolio setelah build selesai."
-      );
-    } catch (cause) {
-      setError(messageFromError(cause));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const openCreate = () => {
-    setEditingId(null);
-    setForm(formFor());
-    setError("");
-  };
-
-  const openEdit = (project: Project) => {
-    setEditingId(project.id);
-    setForm(formFor(project));
-    setError("");
-  };
-
-  const saveForm = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!form) {
-      return;
-    }
-    setError("");
-    try {
-      const project = projectFromForm(form);
-      if (
-        editingId &&
-        projects.some((item) => item.id === project.id && item.id !== editingId)
-      ) {
-        throw new Error("ID tersebut sudah dipakai proyek lain.");
-      }
-      setProjects((current) =>
-        editingId
-          ? current.map((item) => (item.id === editingId ? project : item))
-          : [project, ...current]
-      );
-      setForm(null);
-      setEditingId(null);
-      setNotice(
-        editingId
-          ? "Proyek diperbarui di draf."
-          : "Proyek baru ditambahkan ke draf."
-      );
-    } catch (cause) {
-      setError(messageFromError(cause));
-    }
-  };
-
-  const deleteProject = () => {
-    if (!deleteCandidate) {
-      return;
-    }
-    setProjects((current) =>
-      current.filter((item) => item.id !== deleteCandidate.id)
-    );
-    setNotice(
-      `“${deleteCandidate.title}” dihapus dari draf. Klik Terbitkan perubahan untuk menyimpan ke repo.`
-    );
-    setDeleteCandidate(null);
+  const patchContent = <K extends keyof SiteContent>(
+    section: K,
+    values: Partial<SiteContent[K]>
+  ) => {
+    setPageContent((current) => mergeSiteContent(current, section, values));
   };
 
   const disconnect = () => {
     setToken("");
     setTokenInput("");
     setProjects([]);
+    setPageContent(null);
     setForm(null);
     setNotice("Token sudah dihapus dari sesi tab ini.");
     setError("");
@@ -345,54 +491,44 @@ function Admin() {
           <h1>
             Kelola
             <br />
-            <em>karya.</em>
+            <em>portofolio.</em>
           </h1>
           <p className="admin-intro">
-            Tambah, ubah, dan hapus proyek. Saat diterbitkan, data masuk ke
-            GitHub dan situs publik dibangun ulang otomatis.
+            Ubah isi setiap bagian halaman utama dan kelola daftar proyek. Saat
+            diterbitkan, perubahan masuk ke GitHub dan situs publik dibangun
+            ulang otomatis.
           </p>
         </div>
 
         {token ? (
-          <section aria-labelledby="projects-title" className="admin-editor">
-            <div className="admin-toolbar">
-              <div>
-                <p className="admin-step">02 / ISI PORTFOLIO</p>
-                <h2 id="projects-title">{projects.length} proyek</h2>
-              </div>
-              <div className="admin-actions">
-                <button
-                  className="admin-secondary"
-                  disabled={busy}
-                  onClick={reloadProjects}
-                  type="button"
-                >
-                  Muat ulang
-                </button>
-                <button
-                  className="admin-secondary"
-                  onClick={openCreate}
-                  type="button"
-                >
-                  + Tambah proyek
-                </button>
-                <button
-                  className="admin-primary"
-                  disabled={busy}
-                  onClick={publishProjects}
-                  type="button"
-                >
-                  {busy ? "Menyimpan…" : "Terbitkan perubahan"}
-                </button>
-                <button
-                  aria-label="Putuskan koneksi GitHub"
-                  className="admin-disconnect"
-                  onClick={disconnect}
-                  type="button"
-                >
-                  Keluar
-                </button>
-              </div>
+          <>
+            <div
+              aria-label="Jenis konten"
+              className="admin-content-tabs"
+              role="tablist"
+            >
+              <button
+                aria-selected={activeTab === "projects"}
+                className={
+                  activeTab === "projects" ? "admin-tab active" : "admin-tab"
+                }
+                onClick={() => setActiveTab("projects")}
+                role="tab"
+                type="button"
+              >
+                Proyek
+              </button>
+              <button
+                aria-selected={activeTab === "sections"}
+                className={
+                  activeTab === "sections" ? "admin-tab active" : "admin-tab"
+                }
+                onClick={() => setActiveTab("sections")}
+                role="tab"
+                type="button"
+              >
+                Section halaman
+              </button>
             </div>
 
             {notice && (
@@ -411,234 +547,39 @@ function Admin() {
               </p>
             )}
 
-            {form && (
-              <form className="project-form" onSubmit={saveForm}>
-                <div className="form-heading">
-                  <div>
-                    <p className="admin-step">
-                      {editingId ? "UBAH PROYEK" : "PROYEK BARU"}
-                    </p>
-                    <h3>
-                      {editingId ? "Edit detail karya" : "Tambahkan karya"}
-                    </h3>
-                  </div>
-                  <button
-                    aria-label="Tutup formulir"
-                    className="admin-disconnect"
-                    onClick={() => setForm(null)}
-                    type="button"
-                  >
-                    ×
-                  </button>
-                </div>
-                <div className="form-grid">
-                  <label>
-                    Judul
-                    <input
-                      autoFocus
-                      onChange={(event) =>
-                        setForm({ ...form, title: event.target.value })
-                      }
-                      required
-                      value={form.title}
-                    />
-                  </label>
-                  <label>
-                    Nama pendek di kartu
-                    <input
-                      onChange={(event) =>
-                        setForm({ ...form, short: event.target.value })
-                      }
-                      placeholder="Opsional"
-                      value={form.short}
-                    />
-                  </label>
-                  <label>
-                    Tahun
-                    <input
-                      onChange={(event) =>
-                        setForm({ ...form, year: event.target.value })
-                      }
-                      value={form.year}
-                    />
-                  </label>
-                  <label>
-                    Kategori
-                    <input
-                      onChange={(event) =>
-                        setForm({ ...form, category: event.target.value })
-                      }
-                      required
-                      value={form.category}
-                    />
-                  </label>
-                  <label className="form-span">
-                    Peran / kredit
-                    <input
-                      onChange={(event) =>
-                        setForm({ ...form, role: event.target.value })
-                      }
-                      required
-                      value={form.role}
-                    />
-                  </label>
-                  <label className="form-span">
-                    Cerita proyek
-                    <textarea
-                      onChange={(event) =>
-                        setForm({ ...form, work: event.target.value })
-                      }
-                      required
-                      rows={4}
-                      value={form.work}
-                    />
-                  </label>
-                  <label>
-                    Tag — pisahkan dengan koma
-                    <input
-                      onChange={(event) =>
-                        setForm({ ...form, tags: event.target.value })
-                      }
-                      placeholder="video, motion, design, photo"
-                      value={form.tags}
-                    />
-                  </label>
-                  <label>
-                    Path gambar
-                    <input
-                      onChange={(event) =>
-                        setForm({ ...form, image: event.target.value })
-                      }
-                      placeholder="assets/nama-file.jpg"
-                      value={form.image}
-                    />
-                  </label>
-                  <label className="form-span">
-                    Tautan — JSON array
-                    <textarea
-                      onChange={(event) =>
-                        setForm({ ...form, links: event.target.value })
-                      }
-                      rows={4}
-                      value={form.links}
-                    />
-                  </label>
-                  <label className="form-span">
-                    Liputan foto — JSON array
-                    <textarea
-                      onChange={(event) =>
-                        setForm({ ...form, photos: event.target.value })
-                      }
-                      rows={5}
-                      value={form.photos}
-                    />
-                  </label>
-                  <label className="form-check">
-                    <input
-                      checked={form.featured}
-                      onChange={(event) =>
-                        setForm({ ...form, featured: event.target.checked })
-                      }
-                      type="checkbox"
-                    />{" "}
-                    Tandai sebagai pilihan
-                  </label>
-                </div>
-                <div className="form-footer">
-                  <button
-                    className="admin-secondary"
-                    onClick={() => setForm(null)}
-                    type="button"
-                  >
-                    Batal
-                  </button>
-                  <button className="admin-primary" type="submit">
-                    Simpan ke draf
-                  </button>
-                </div>
-              </form>
-            )}
-
-            {deleteCandidate && (
-              <div
-                aria-describedby="delete-description"
-                aria-labelledby="delete-title"
-                className="admin-confirm"
-                role="alertdialog"
-              >
-                <div>
-                  <p className="admin-step">KONFIRMASI HAPUS</p>
-                  <h3 id="delete-title">Hapus “{deleteCandidate.title}”?</h3>
-                  <p id="delete-description">
-                    Proyek dihapus dari draf dashboard. Perubahan baru masuk
-                    repo setelah diterbitkan.
-                  </p>
-                </div>
-                <div className="admin-project-actions">
-                  <button
-                    className="admin-secondary"
-                    onClick={() => setDeleteCandidate(null)}
-                    type="button"
-                  >
-                    Batal
-                  </button>
-                  <button
-                    className="admin-delete"
-                    onClick={deleteProject}
-                    type="button"
-                  >
-                    Hapus proyek
-                  </button>
-                </div>
-              </div>
-            )}
-            <div className="admin-project-list">
-              {projects.map((project, index) => (
-                <article className="admin-project" key={project.id}>
-                  <span className="admin-project-index">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <div className="admin-project-copy">
-                    <p>
-                      {project.category} · {project.year}
-                    </p>
-                    <h3>{project.title}</h3>
-                    <span>{project.role}</span>
-                  </div>
-                  <div className="admin-project-actions">
-                    <button
-                      className="admin-secondary"
-                      onClick={() => openEdit(project)}
-                      type="button"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      className="admin-delete"
-                      onClick={() => setDeleteCandidate(project)}
-                      type="button"
-                    >
-                      Hapus
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="admin-publish-bottom">
-              <p>
-                Simpan ke draf terlebih dulu, lalu terbitkan untuk mengirim
-                semua perubahan ke repo.
-              </p>
-              <button
-                className="admin-primary"
-                disabled={busy}
-                onClick={publishProjects}
-                type="button"
-              >
-                Terbitkan perubahan
-              </button>
-            </div>
-          </section>
+            <DashboardTabContent
+              activeTab={activeTab}
+              projects={
+                <ProjectDashboardPanel
+                  busy={busy}
+                  deleteCandidate={deleteCandidate}
+                  editingId={editingId}
+                  form={form}
+                  onCancelDelete={() => setDeleteCandidate(null)}
+                  onCreate={openCreate}
+                  onDelete={deleteProject}
+                  onDisconnect={disconnect}
+                  onEdit={openEdit}
+                  onPublish={publishProjects}
+                  onReload={reloadProjects}
+                  onSave={saveForm}
+                  onSetDeleteCandidate={setDeleteCandidate}
+                  onSetForm={setForm}
+                  projects={projects}
+                />
+              }
+              sections={
+                <PageContentDashboardPanel
+                  busy={busy}
+                  content={pageContent ?? defaultSiteContent}
+                  onChange={patchContent}
+                  onDisconnect={disconnect}
+                  onPublish={publishPageContent}
+                  onReload={reloadProjects}
+                />
+              }
+            />
+          </>
         ) : (
           <section aria-labelledby="connect-title" className="admin-connect">
             <p className="admin-step">01 / AKSES REPO</p>
@@ -684,7 +625,7 @@ function Admin() {
       </div>
       <footer className="admin-footer">
         <a href="/fikri-portfolio/">← Kembali ke portofolio</a>
-        <span>DATA PROYEK / FIKRI NAUFAL</span>
+        <span>KONTEN PORTOFOLIO / FIKRI NAUFAL</span>
       </footer>
     </main>
   );
