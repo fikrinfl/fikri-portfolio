@@ -1,0 +1,101 @@
+{
+  "header": {
+    "brand": "FIKRI NAUFAL",
+    "nav": {
+      "work": "Karya",
+      "about": "Tentang",
+      "contact": "Kontak"
+    },
+    "availability": "Bandung · Open for work"
+  },
+  "hero": {
+    "coordinates": ["06°54′ LS", "107°36′ BT"],
+    "archive": "ARCHIVE / 21—26",
+    "eyebrow": "Melihat · mencatat · membingkai / 2021—2026",
+    "title": ["Rasa", "ingin", "tahu."],
+    "accentLine": 1,
+    "name": "Nurul Iman Fikri Naufal",
+    "description": "Saya Fikri. Latar jurnalistik membuat saya bertanya dulu sebelum memilih gambar: siapa yang ada di dalam cerita, dan detail apa yang layak diingat.",
+    "cta": "Jelajahi karya",
+    "image": "assets/dlh-workers.jpg",
+    "imageAlt": "Dua pekerja memilah sampah dalam materi kampanye ekonomi sirkular DLH DKI Jakarta",
+    "imageCaption": ["Dinas Lingkungan Hidup", "DKI Jakarta"],
+    "imageIndex": "01 / 14"
+  },
+  "ticker": [
+    "Video",
+    "Motion",
+    "Photography",
+    "Design",
+    "Video",
+    "Motion",
+    "Photography",
+    "Design"
+  ],
+  "intro": {
+    "eyebrow": "Praktik kreatif",
+    "index": "01 — 04",
+    "title": "Rasa ingin tahu datang",
+    "accent": "duluan.",
+    "practiceLabel": "Ruang kerja",
+    "practice": ["Video & editing", "Motion design", "Fotografi & desain"],
+    "backgroundLabel": "Latar",
+    "background": [
+      "Ilmu Komunikasi — Jurnalistik",
+      "UIN Sunan Gunung Djati Bandung",
+      "2019—2024 · IPK 3,29"
+    ]
+  },
+  "featured": {
+    "eyebrow": "Pilihan karya",
+    "collaboration": "Dikerjakan bersama AJAG Studio"
+  },
+  "work": {
+    "eyebrow": "Potongan yang saya buat",
+    "title": ["Yang tertinggal", "di kepala."],
+    "filters": {
+      "all": "Semua",
+      "video": "Video",
+      "motion": "Motion",
+      "design": "Desain",
+      "photo": "Foto"
+    },
+    "note": "Pilih kartu untuk membaca cerita di balik tiap karya.",
+    "journalHeading": "Liputan foto jurnalistik Photo’s Speak",
+    "journalPeriod": "FOTO / 2021–22",
+    "journalCredit": "Photo’s Speak"
+  },
+  "about": {
+    "eyebrow": "Sedikit tentang cara saya melihat",
+    "title": ["Lihat.", "Rasa.", "Cerita."],
+    "description": "Saya terbiasa bertanya sebelum mengarahkan kamera: siapa yang ada di dalam cerita, apa yang sedang berubah, dan detail apa yang mudah terlewat. Dari situ saya menyusun gambar, gerak, dan desain yang membantu cerita itu terasa dekat.",
+    "facts": [
+      { "label": "Basis", "lines": ["Bandung, Indonesia"] },
+      {
+        "label": "Pendidikan",
+        "lines": ["S1 Ilmu Komunikasi", "UIN Sunan Gunung Djati"]
+      },
+      { "label": "Fokus", "lines": ["Visual storytelling"] },
+      { "label": "Kolaborasi", "lines": ["Freelance · Studio · Tim kreatif"] }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Kalau ada cerita",
+    "title": ["Sapa", "saya."],
+    "socialLabel": "Temukan saya di",
+    "socials": [
+      { "label": "Instagram", "url": "https://instagram.com/fikri_nfl" },
+      { "label": "Behance", "url": "https://behance.net/fikrinaufal" },
+      {
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/nurul-iman-fikri-naufal"
+      }
+    ]
+  },
+  "footer": {
+    "copyrightName": "Fikri Naufal",
+    "note": "Dikumpulkan pelan-pelan · Bandung",
+    "topLink": "Kembali ke atas",
+    "adminLink": "Kelola konten"
+  }
+}
