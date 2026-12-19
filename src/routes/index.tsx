@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Project } from "../data/projects";
 import { projects } from "../data/projects";
 
@@ -8,7 +8,7 @@ export const Route = createFileRoute("/")({ component: Home });
 function Home() {
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<Project | null>(null);
-  const handleClose = () => setSelected(null);
+  const handleClose = useCallback(() => setSelected(null), []);
   const featuredProject =
     projects.find((project) => project.featured) ?? projects[0];
   const shown = useMemo(
@@ -392,21 +392,43 @@ function ProjectDialog({
   project: Project;
   onClose: () => void;
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) {
+      return;
+    }
+
+    const handleNativeClose = () => onClose();
+    dialog.addEventListener("close", handleNativeClose);
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    return () => {
+      dialog.removeEventListener("close", handleNativeClose);
+      if (dialog.open) {
+        dialog.close();
+      }
+    };
+  }, [onClose]);
+
   return (
     <dialog
       aria-labelledby="dialog-title"
       className="project-dialog"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
-          onClose();
+          dialogRef.current?.close();
         }
       }}
       onKeyDown={(event) => {
         if (event.key === "Escape") {
-          onClose();
+          dialogRef.current?.close();
         }
       }}
-      open
+      ref={dialogRef}
     >
       <div className="dialog-inner">
         <div className="dialog-top">
@@ -414,7 +436,7 @@ function ProjectDialog({
           <button
             aria-label="Tutup detail proyek"
             className="dialog-close"
-            onClick={onClose}
+            onClick={() => dialogRef.current?.close()}
             type="button"
           >
             ×
