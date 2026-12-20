@@ -1,76 +1,107 @@
 {
   "header": {
-    "brand": "FIKRI NAUFAL",
+    "brand": "1312",
     "nav": {
-      "work": "Karya",
-      "about": "Tentang",
-      "contact": "Kontak"
+      "work": "About",
+      "about": "Works",
+      "contact": "Connect"
     },
-    "availability": "Bandung · Terbuka untuk kolaborasi"
+    "availability": "OPEN TO WORK"
   },
   "hero": {
-    "cta": "Lihat karya saya",
-    "description": "Saya Fikri, kreator visual di Bandung. Bekerja di video, motion, desain, dan fotografi, dengan latar jurnalistik.",
-    "eyebrow": "Video, motion, fotografi & desain",
-    "title": ["FIKRI NAUFAL"],
-    "period": "Portfolio · 2021—2026",
+    "cta": "",
+    "description": "A curated collection of selected works spanning social media design, motion design, video editing, photography,\nand videography, developed through professional collaborations and personal creative practices.",
+    "eyebrow": "Portfolio",
+    "title": [
+      "Fikri's Portfolio"
+    ],
+    "period": " 2021—2026",
     "image": "assets/dlh-campaign-board.png",
     "imageAlt": "Rangkaian desain media sosial DLH DKI Jakarta tentang polusi udara dan pengelolaan sampah",
-    "imageCaption": ["DLH DKI Jakarta", "Desain · Motion · Video", "2024—2026"]
+    "imageCaption": [
+      "DLH DKI Jakarta",
+      "Desain · Motion · Video",
+      "2024—2026"
+    ]
   },
   "intro": {
-    "accent": "Saya mengerjakan gambar diam dan bergerak.",
-    "eyebrow": "Bidang kerja",
-    "practice": ["Video & editing", "Motion design", "Fotografi & desain"],
-    "title": "Dari komunikasi publik hingga dokumentasi acara."
+    "accent": "developed through professional collaborations and personal creative practices.",
+    "eyebrow": "Workspace",
+    "practice": [
+      "Photography & Videography",
+      "Motion Design",
+      "Social Media"
+    ],
+    "title": "A curated collection of selected works spanning social media design, motion design, video editing, photography,\nand videography,"
   },
   "featured": {
     "eyebrow": "Pilihan proyek",
     "collaboration": "Dikerjakan bersama AJAG Studio",
-    "title": ["Dinas", "Lingkungan", "Hidup."],
+    "title": [
+      "Dinas",
+      "Lingkungan",
+      "Hidup."
+    ],
     "subtitle": "DKI Jakarta",
     "detailsLabel": "Lihat detail proyek"
   },
   "work": {
     "filters": {
-      "all": "Semua",
+      "all": "All",
       "video": "Video",
       "motion": "Motion",
-      "design": "Desain",
-      "photo": "Foto"
+      "design": "Design",
+      "photo": "Photo"
     },
-    "note": "Pilih judul karya untuk melihat detail, peran saya, dan tautan proyek.",
-    "title": ["Indeks karya."],
-    "subtitle": "Video, motion, desain, fotografi.",
-    "detailsLabel": "Lihat detail"
+    "note": "",
+    "title": [
+      "My Works."
+    ],
+    "subtitle": "2021-2026",
+    "detailsLabel": "Details"
   },
   "about": {
     "eyebrow": "Tentang saya",
-    "title": ["Fikri,", "lebih dekat."],
-    "description": "Nama lengkap saya Nurul Iman Fikri Naufal. Saya lulusan Jurnalistik UIN Sunan Gunung Djati Bandung. Praktik saya mencakup desain media sosial, motion, produksi video, dan fotografi—baik bersama studio maupun dalam proyek freelance.",
+    "title": [
+      "Hallo!"
+    ],
+    "description": "I am a multidisciplinary creative exploring the intersection of design, communication, and visual storytelling. With a background in Communication and experience spanning graphic design, motion design, video production, and photography, his practice focuses on transforming ideas into meaningful visual experiences through creative exploration and purposeful design.",
     "facts": [
       {
-        "label": "Basis",
-        "lines": ["Bandung, Indonesia"]
+        "label": "Based",
+        "lines": [
+          "Bandung, Indonesia"
+        ]
       },
       {
-        "label": "Pendidikan",
-        "lines": ["S1 Ilmu Komunikasi", "UIN Sunan Gunung Djati"]
+        "label": "Education",
+        "lines": [
+          "S1 Ilmu Komunikasi",
+          "UIN Sunan Gunung Djati"
+        ]
       },
       {
-        "label": "Fokus",
-        "lines": ["Visual storytelling"]
+        "label": "Works Occupation",
+        "lines": [
+          "Photography & Videography",
+          "Motion Design",
+          "Social Media"
+        ]
       },
       {
-        "label": "Kolaborasi",
-        "lines": ["Freelance · Studio · Tim kreatif"]
+        "label": "Open to Work",
+        "lines": [
+          "Freelance or Creative Agency"
+        ]
       }
     ]
   },
   "contact": {
-    "eyebrow": "Untuk proyek dan kolaborasi",
-    "title": ["Ada proyek?", "Mari ngobrol."],
-    "socialLabel": "Hubungi lewat media sosial",
+    "eyebrow": "Always open for collaborations.",
+    "title": [
+      "Let's Connect!"
+    ],
+    "socialLabel": "Find me on Social Media",
     "socials": [
       {
         "label": "Instagram",
@@ -88,37 +119,39 @@
   },
   "footer": {
     "copyrightName": "Fikri Naufal",
-    "note": "Dikumpulkan pelan-pelan · Bandung",
-    "topLink": "Kembali ke atas",
-    "adminLink": "Kelola konten"
+    "note": "",
+    "topLink": "Back to Top",
+    "adminLink": "Manage Content"
   },
   "journal": {
-    "credit": "Photo’s Speak",
+    "credit": "Photojournalistic",
     "period": "2021—2022",
-    "title": ["Dari", "lapangan."],
-    "description": "Enam liputan foto jurnalistik. Dari Bandung, Sumedang, hingga Cugenang.",
+    "title": [
+      ""
+    ],
+    "description": "Six photojournalism coverages. From Bandung, Sumedang, to Cugenang.",
     "linkLabel": "Baca di Photo’s Speak"
   },
   "appearance": {
     "header": {
-      "background": "#101110",
-      "heading": "#f0f0e9",
+      "background": "#1500FF",
+      "heading": "#ffffff",
       "text": "#d0d1c8",
       "muted": "#a8aaa2",
-      "accent": "#e3f35b"
+      "accent": "#1500FF"
     },
     "hero": {
       "background": "#101110",
       "heading": "#f0f0e9",
       "text": "#d0d1c8",
       "muted": "#a8aaa2",
-      "accent": "#e3f35b"
+      "accent": "#FFFFFF"
     },
     "intro": {
       "background": "#101110",
-      "heading": "#f0f0e9",
-      "text": "#f0f0e9",
-      "muted": "#92968b",
+      "heading": "#1500FF",
+      "text": "#ffffff",
+      "muted": "#ffffff",
       "accent": "#e3f35b"
     },
     "featured": {
@@ -129,39 +162,39 @@
       "accent": "#e3f35b"
     },
     "work": {
-      "background": "#e7e9df",
-      "heading": "#171b15",
-      "text": "#171b15",
-      "muted": "#535c4c",
-      "accent": "#344a21"
+      "background": "#1500FF",
+      "heading": "#ffffff",
+      "text": "#ffffff",
+      "muted": "#ffffff",
+      "accent": "#ffffff"
     },
     "journal": {
       "background": "#101110",
       "heading": "#f0f0e9",
       "text": "#f0f0e9",
       "muted": "#a8aaa2",
-      "accent": "#e3f35b"
+      "accent": "#ffffff"
     },
     "about": {
-      "background": "#e3f35b",
-      "heading": "#19200d",
-      "text": "#19200d",
-      "muted": "#465017",
-      "accent": "#19200d"
+      "background": "#1500FF",
+      "heading": "#ffffff",
+      "text": "#ffffff",
+      "muted": "#ffffff",
+      "accent": "#ffffff"
     },
     "contact": {
       "background": "#101110",
-      "heading": "#f0f0e9",
+      "heading": "#1500FF",
       "text": "#f0f0e9",
       "muted": "#a8aaa2",
-      "accent": "#e3f35b"
+      "accent": "#1500FF"
     },
     "footer": {
       "background": "#101110",
       "heading": "#f0f0e9",
       "text": "#f0f0e9",
       "muted": "#a8aaa2",
-      "accent": "#e3f35b"
+      "accent": "#1500FF"
     }
   }
 }
