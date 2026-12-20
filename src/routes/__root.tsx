@@ -7,13 +7,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { name: "theme-color", content: "#1500FF" },
+      { name: "theme-color", content: "#101110" },
       {
         name: "description",
         content:
           "Portfolio Nurul Iman Fikri Naufal — video, motion, fotografi, dan desain. Karya terpilih 2021–2026.",
       },
-      { title: "Fikri — Melihat, Mencatat, Membingkai" },
+      { title: "Fikri Naufal — Video, Motion, Desain & Fotografi" },
     ],
     links: [
       {

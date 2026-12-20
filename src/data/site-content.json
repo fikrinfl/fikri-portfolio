@@ -6,28 +6,20 @@
       "about": "Tentang",
       "contact": "Kontak"
     },
-    "availability": "Bandung · Open for work"
+    "availability": "Bandung · Terbuka untuk kolaborasi"
   },
   "hero": {
-    "coordinates": [
-      "06°54′ LS",
-      "107°36′ BT"
-    ],
+    "coordinates": ["06°54′ LS", "107°36′ BT"],
     "archive": "ARCHIVE / 21—26",
-    "eyebrow": "Melihat · mencatat · membingkai / 2021—2026",
-    "title": [
-      "Fikri's ",
-      "Portfolio"
-    ],
+    "eyebrow": "Video, motion, fotografi & desain",
+    "title": ["Cerita", "dalam", "gambar."],
     "accentLine": 1,
     "name": "Nurul Iman Fikri Naufal",
-    "description": "A curated collection of selected works spanning social media design, motion design, video editing, photography,\nand videography, developed through professional collaborations and personal creative practices.",
-    "cta": "Jelajahi karya",
-    "image": "",
-    "imageAlt": "",
-    "imageCaption": [
-      ""
-    ],
+    "description": "Saya Fikri, kreator visual di Bandung. Bekerja di video, motion, desain, dan fotografi, dengan latar jurnalistik.",
+    "cta": "Lihat karya saya",
+    "image": "assets/dlh-workers.jpg",
+    "imageAlt": "Dua pekerja memilah sampah dalam materi kampanye ekonomi sirkular DLH DKI Jakarta",
+    "imageCaption": ["Dinas Lingkungan Hidup", "DKI Jakarta"],
     "imageIndex": "01 / 14"
   },
   "ticker": [
@@ -41,16 +33,12 @@
     "Design"
   ],
   "intro": {
-    "eyebrow": "Praktik kreatif",
+    "eyebrow": "Bidang kerja",
     "index": "01 — 04",
-    "title": "",
-    "accent": "",
+    "title": "Dari komunikasi publik hingga dokumentasi acara.",
+    "accent": "Saya mengerjakan gambar diam dan bergerak.",
     "practiceLabel": "Ruang kerja",
-    "practice": [
-      "Video & editing",
-      "Motion design",
-      "Fotografi & desain"
-    ],
+    "practice": ["Video & editing", "Motion design", "Fotografi & desain"],
     "backgroundLabel": "Latar",
     "background": [
       "Ilmu Komunikasi — Jurnalistik",
@@ -59,14 +47,12 @@
     ]
   },
   "featured": {
-    "eyebrow": "Pilihan karya",
+    "eyebrow": "Pilihan proyek",
     "collaboration": "Dikerjakan bersama AJAG Studio"
   },
   "work": {
-    "eyebrow": "Potongan yang saya buat",
-    "title": [
-      ""
-    ],
+    "eyebrow": "Karya terpilih",
+    "title": ["Indeks karya."],
     "filters": {
       "all": "Semua",
       "video": "Video",
@@ -74,52 +60,38 @@
       "design": "Desain",
       "photo": "Foto"
     },
-    "note": "Pilih kartu untuk membaca cerita di balik tiap karya.",
+    "note": "Pilih judul karya untuk melihat detail, peran saya, dan tautan proyek.",
     "journalHeading": "Liputan foto jurnalistik Photo’s Speak",
     "journalPeriod": "FOTO / 2021–22",
     "journalCredit": "Photo’s Speak"
   },
   "about": {
-    "eyebrow": "Sedikit tentang cara saya melihat",
-    "title": [
-      ""
-    ],
-    "description": "Saya terbiasa bertanya sebelum mengarahkan kamera: siapa yang ada di dalam cerita, apa yang sedang berubah, dan detail apa yang mudah terlewat. Dari situ saya menyusun gambar, gerak, dan desain yang membantu cerita itu terasa dekat.",
+    "eyebrow": "Tentang saya",
+    "title": ["Fikri,", "lebih dekat."],
+    "description": "Nama lengkap saya Nurul Iman Fikri Naufal. Saya lulusan Jurnalistik UIN Sunan Gunung Djati Bandung. Praktik saya mencakup desain media sosial, motion, produksi video, dan fotografi—baik bersama studio maupun dalam proyek freelance.",
     "facts": [
       {
         "label": "Basis",
-        "lines": [
-          "Bandung, Indonesia"
-        ]
+        "lines": ["Bandung, Indonesia"]
       },
       {
         "label": "Pendidikan",
-        "lines": [
-          "S1 Ilmu Komunikasi",
-          "UIN Sunan Gunung Djati"
-        ]
+        "lines": ["S1 Ilmu Komunikasi", "UIN Sunan Gunung Djati"]
       },
       {
         "label": "Fokus",
-        "lines": [
-          "Visual storytelling"
-        ]
+        "lines": ["Visual storytelling"]
       },
       {
         "label": "Kolaborasi",
-        "lines": [
-          "Freelance · Studio · Tim kreatif"
-        ]
+        "lines": ["Freelance · Studio · Tim kreatif"]
       }
     ]
   },
   "contact": {
-    "eyebrow": "Kalau ada cerita",
-    "title": [
-      "Sapa",
-      "saya."
-    ],
-    "socialLabel": "Temukan saya di",
+    "eyebrow": "Untuk proyek dan kolaborasi",
+    "title": ["Ada proyek?", "Mari ngobrol."],
+    "socialLabel": "Hubungi lewat media sosial",
     "socials": [
       {
         "label": "Instagram",
