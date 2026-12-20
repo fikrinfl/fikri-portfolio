@@ -13,7 +13,8 @@
     "fix": "ultracite fix",
     "format": "ultracite format",
     "lint": "ultracite lint",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "serve:admin": "bun run server/serve-admin.ts"
   },
   "dependencies": {
     "@tanstack/react-router": "1.171.0",

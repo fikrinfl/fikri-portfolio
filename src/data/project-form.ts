@@ -1,10 +1,12 @@
+import type { ProjectLink, ProjectPhoto } from "./projects";
+
 export interface ProjectForm {
   category: string;
   featured: boolean;
   id: string;
   image: string;
-  links: string;
-  photos: string;
+  links: ProjectLink[];
+  photos: ProjectPhoto[];
   role: string;
   short: string;
   tags: string;

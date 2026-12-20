@@ -1,49 +1,85 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { Project } from "../data/projects";
-import { projects } from "../data/projects";
-import { siteContent } from "../data/site-content";
+import { projects as defaultProjects } from "../data/projects";
+import type { PreviewDraft } from "../data/preview";
+import { previewMessage, previewReady } from "../data/preview";
+import type { SectionId, SiteContent } from "../data/site-content";
+import {
+  contrastInk,
+  siteContent as defaultSiteContent,
+} from "../data/site-content";
 
 export const Route = createFileRoute("/")({ component: Home });
 
-// Red and green encode inward displacement at the horizontal and vertical edges.
-const navbarRefractionMap = `data:image/svg+xml,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
-    <defs>
-      <linearGradient id="horizontal">
-        <stop offset="0" stop-color="#ff0000"/>
-        <stop offset=".012" stop-color="#b00000"/>
-        <stop offset=".035" stop-color="#800000"/>
-        <stop offset=".965" stop-color="#800000"/>
-        <stop offset=".988" stop-color="#500000"/>
-        <stop offset="1" stop-color="#000000"/>
-      </linearGradient>
-      <linearGradient id="vertical" x2="0" y2="1">
-        <stop offset="0" stop-color="#00ff00"/>
-        <stop offset=".06" stop-color="#00b000"/>
-        <stop offset=".18" stop-color="#008000"/>
-        <stop offset=".82" stop-color="#008000"/>
-        <stop offset=".94" stop-color="#005000"/>
-        <stop offset="1" stop-color="#000000"/>
-      </linearGradient>
-    </defs>
-    <rect width="100" height="100" fill="url(#horizontal)"/>
-    <rect width="100" height="100" fill="url(#vertical)" style="mix-blend-mode:screen"/>
-  </svg>`
-)}`;
+function sectionStyle(content: SiteContent, section: SectionId): CSSProperties {
+  const palette = content.appearance[section];
+  return {
+    "--section-background": palette.background,
+    "--section-heading": palette.heading,
+    "--section-text": palette.text,
+    "--section-muted": palette.muted,
+    "--section-accent": palette.accent,
+    "--section-accent-ink": contrastInk(palette.accent),
+  } as CSSProperties;
+}
 
 function Home() {
+  const [previewDraft, setPreviewDraft] = useState<PreviewDraft | null>(null);
+  const siteContent = previewDraft?.content ?? defaultSiteContent;
+  const projects = previewDraft?.projects ?? defaultProjects;
+  const previewSection = previewDraft?.section;
+
+  useEffect(() => {
+    if (
+      window.parent === window ||
+      !new URLSearchParams(window.location.search).has("editor-preview")
+    )
+      return;
+    const receive = (event: MessageEvent) => {
+      if (
+        event.origin === window.location.origin &&
+        event.source === window.parent &&
+        event.data?.type === previewMessage
+      ) {
+        setPreviewDraft(event.data.draft as PreviewDraft);
+      }
+    };
+    window.addEventListener("message", receive);
+    window.parent.postMessage({ type: previewReady }, window.location.origin);
+    return () => window.removeEventListener("message", receive);
+  }, []);
+
+  useEffect(() => {
+    if (!previewSection) return;
+    if (previewSection === "header" || previewSection === "hero") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    document
+      .querySelector(`[data-section="${previewSection}"]`)
+      ?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, [previewSection]);
+
   const [filter, setFilter] = useState("all");
   const [selected, setSelected] = useState<Project | null>(null);
   const handleClose = useCallback(() => setSelected(null), []);
-  const featuredProject =
-    projects.find((project) => project.featured) ?? projects[0];
   const shown = useMemo(
     () =>
       projects.filter(
-        (project) => filter === "all" || project.tags.includes(filter)
+        (project) =>
+          project.id !== "dlh" &&
+          (filter === "all" || project.tags.includes(filter))
       ),
-    [filter]
+    [filter, projects]
   );
 
   const journal = projects.find((project) => project.id === "photosjournalism");
@@ -52,41 +88,14 @@ function Home() {
       <a className="skip-link" href="#work">
         Langsung ke karya
       </a>
-      <header className="topbar">
-        <svg
-          aria-hidden="true"
-          className="navbar-filter"
-          focusable="false"
-          height="0"
-          width="0"
-        >
-          <defs>
-            <filter
-              colorInterpolationFilters="sRGB"
-              height="100%"
-              id="navbar-refraction"
-              width="100%"
-              x="0%"
-              y="0%"
-            >
-              <feImage
-                href={navbarRefractionMap}
-                preserveAspectRatio="none"
-                result="edgeMap"
-              />
-              <feDisplacementMap
-                in="SourceGraphic"
-                in2="edgeMap"
-                scale="14"
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
-          </defs>
-        </svg>
+      <header
+        className="topbar"
+        data-section="header"
+        style={sectionStyle(siteContent, "header")}
+      >
         <nav aria-label="Navigasi utama" className="nav">
           <a
-            aria-label="Fikri Naufal, halaman utama"
+            aria-label={`${siteContent.header.brand}, halaman utama`}
             className="brand"
             href="#home"
           >
@@ -107,108 +116,60 @@ function Home() {
         </nav>
       </header>
       <main id="home">
-        <section aria-labelledby="hero-title" className="shell opening">
-          <div className="opening-top">
-            <p>{siteContent.hero.eyebrow}</p>
-            <p>Portfolio · 2021—2026</p>
-          </div>
-          <h1 id="hero-title">{siteContent.header.brand}</h1>
-          <div className="opening-bottom">
-            <p>{siteContent.hero.description}</p>
-            <a className="text-link" href="#work">
-              {siteContent.hero.cta}
-            </a>
-          </div>
-          {featuredProject && (
-            <button
-              aria-label="Lihat proyek Dinas Lingkungan Hidup DKI Jakarta"
-              className="opening-work"
-              onClick={() => setSelected(featuredProject)}
-              type="button"
-            >
-              <div className="campaign-crop">
-                <img
-                  alt="Rangkaian desain media sosial DLH DKI Jakarta tentang polusi udara dan pengelolaan sampah"
-                  fetchPriority="high"
-                  height="1080"
-                  src="assets/dlh-campaign-board.png"
-                  width="1920"
-                />
-              </div>
-              <span className="opening-work-caption">
-                <span>DLH DKI Jakarta</span>
-                <span>Desain · Motion · Video</span>
-                <span>2024—2026</span>
-              </span>
-            </button>
-          )}
-        </section>
-        <section aria-labelledby="practice-title" className="shell practice">
-          <p className="section-label">{siteContent.intro.eyebrow}</p>
-          <div>
-            <h2 id="practice-title">
-              {siteContent.intro.title} <span>{siteContent.intro.accent}</span>
-            </h2>
-            <p className="practice-note">
-              {siteContent.intro.practice.join(" / ")}
-            </p>
+        <section
+          aria-labelledby="hero-title"
+          className="site-section"
+          data-section="hero"
+          style={sectionStyle(siteContent, "hero")}
+        >
+          <div className="shell opening">
+            <div className="opening-top">
+              <p>{siteContent.hero.eyebrow}</p>
+              <p>{siteContent.hero.period}</p>
+            </div>
+            <h1 id="hero-title">
+              {siteContent.hero.title.map((line, index) => (
+                <span key={index}>{line}</span>
+              ))}
+            </h1>
+            <div className="opening-bottom">
+              <p>{siteContent.hero.description}</p>
+              <a className="text-link" href="#work">
+                {siteContent.hero.cta}
+              </a>
+            </div>
           </div>
         </section>
-        {featuredProject && (
-          <section
-            aria-labelledby="featured-title"
-            className="shell selected-work"
-          >
-            <div className="section-heading">
-              <h2 id="featured-title">{siteContent.featured.eyebrow}</h2>
-              <p>{siteContent.featured.collaboration}</p>
+        <section
+          aria-labelledby="practice-title"
+          className="site-section"
+          data-section="intro"
+          style={sectionStyle(siteContent, "intro")}
+        >
+          <div className="shell practice">
+            <p className="section-label">{siteContent.intro.eyebrow}</p>
+            <div>
+              <h2 id="practice-title">
+                {siteContent.intro.title}{" "}
+                <span>{siteContent.intro.accent}</span>
+              </h2>
+              <p className="practice-note">
+                {siteContent.intro.practice.join(" / ")}
+              </p>
             </div>
-            <div className="feature-layout">
-              <div className="feature-title">
-                <p className="section-label">
-                  {featuredProject.category} / {featuredProject.year}
-                </p>
-                <h3>
-                  Dinas
-                  <br />
-                  Lingkungan
-                  <br />
-                  Hidup.
-                </h3>
-                <p>DKI Jakarta</p>
-              </div>
-              <div className="feature-poster">
-                <img
-                  alt={siteContent.hero.imageAlt}
-                  height="250"
-                  loading="lazy"
-                  src={featuredProject.image}
-                  width="250"
-                />
-              </div>
-              <div className="feature-description">
-                <p>{featuredProject.work}</p>
-                <p className="project-credit">{featuredProject.role}</p>
-                <button
-                  className="text-link"
-                  onClick={() => setSelected(featuredProject)}
-                  type="button"
-                >
-                  Lihat detail proyek
-                </button>
-              </div>
-            </div>
-          </section>
-        )}
+          </div>
+        </section>
         <section
           aria-labelledby="work-title"
-          className="work-section"
+          className="site-section work-section"
+          data-section="work"
+          style={sectionStyle(siteContent, "work")}
           id="work"
         >
           <div className="shell">
             <div className="section-heading archive-heading">
               <h2 id="work-title">{siteContent.work.title.join(" ")}</h2>
-              <p>Video, motion, desain, fotografi.</p>
+              <p>{siteContent.work.subtitle}</p>
             </div>
             <fieldset aria-label="Filter karya" className="filters">
               {["all", "video", "motion", "design", "photo"].map((value) => (
@@ -240,7 +201,8 @@ function Home() {
                     <span className="project-category">{project.category}</span>
                     <span className="project-year">{project.year}</span>
                     <span className="project-detail">
-                      Lihat detail<span aria-hidden="true"> +</span>
+                      {siteContent.work.detailsLabel}
+                      <span aria-hidden="true"> +</span>
                     </span>
                   </button>
                   <p className="project-credit">{project.role}</p>
@@ -250,40 +212,48 @@ function Home() {
             <p className="order-note">{siteContent.work.note}</p>
           </div>
         </section>
-        <section aria-labelledby="journal-title" className="shell journalism">
-          <div className="journal-intro">
-            <p className="section-label">
-              {siteContent.work.journalCredit} · 2021—2022
-            </p>
-            <h2 id="journal-title">
-              Dari
-              <br />
-              lapangan.
-            </h2>
-            <p>
-              Enam liputan foto jurnalistik. Dari Bandung, Sumedang, hingga
-              Cugenang.
-            </p>
-          </div>
-          <div className="journal-list">
-            {journal?.photos?.map((photo) => (
-              <a
-                className="journal-row"
-                href={photo.url}
-                key={photo.url}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <span>{photo.date}</span>
-                <strong>{photo.title}</strong>
-                <span className="journal-source">Baca di Photo’s Speak ↗</span>
-              </a>
-            ))}
+        <section
+          aria-labelledby="journal-title"
+          className="site-section"
+          data-section="journal"
+          style={sectionStyle(siteContent, "journal")}
+        >
+          <div className="shell journalism">
+            <div className="journal-intro">
+              <p className="section-label">
+                {siteContent.journal.credit} · {siteContent.journal.period}
+              </p>
+              <h2 id="journal-title">
+                {siteContent.journal.title.map((line, index) => (
+                  <span key={index}>{line}</span>
+                ))}
+              </h2>
+              <p>{siteContent.journal.description}</p>
+            </div>
+            <div className="journal-list">
+              {journal?.photos?.map((photo) => (
+                <a
+                  className="journal-row"
+                  href={photo.url}
+                  key={photo.url}
+                  rel="noreferrer"
+                  target="_blank"
+                >
+                  <span>{photo.date}</span>
+                  <strong>{photo.title}</strong>
+                  <span className="journal-source">
+                    {siteContent.journal.linkLabel} ↗
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
         <section
           aria-labelledby="about-title"
-          className="about-section"
+          className="site-section about-section"
+          data-section="about"
+          style={sectionStyle(siteContent, "about")}
           id="about"
         >
           <div className="shell about-layout">
@@ -310,35 +280,52 @@ function Home() {
         </section>
         <section
           aria-labelledby="contact-title"
-          className="shell contact"
+          className="site-section"
+          data-section="contact"
+          style={sectionStyle(siteContent, "contact")}
           id="contact"
         >
-          <p className="section-label">{siteContent.contact.eyebrow}</p>
-          <h2 id="contact-title">{siteContent.contact.title.join(" ")}</h2>
-          <div className="contact-bottom">
-            <p>{siteContent.contact.socialLabel}</p>
-            <div className="socials">
-              {siteContent.contact.socials.map((social) => (
-                <a
-                  href={social.url}
-                  key={social.label}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  {social.label} ↗
-                </a>
-              ))}
+          <div className="shell contact">
+            <p className="section-label">{siteContent.contact.eyebrow}</p>
+            <h2 id="contact-title">{siteContent.contact.title.join(" ")}</h2>
+            <div className="contact-bottom">
+              <p>{siteContent.contact.socialLabel}</p>
+              <div className="socials">
+                {siteContent.contact.socials.map((social) => (
+                  <a
+                    href={social.url}
+                    key={social.label}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    {social.label} ↗
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </section>
       </main>
-      <footer className="shell portfolio-footer">
-        <span>
-          © {new Date().getFullYear()} {siteContent.footer.copyrightName}
-        </span>
-        <span>{siteContent.footer.note}</span>
-        <a href="#home">{siteContent.footer.topLink}</a>
-        <a href="/fikri-portfolio/admin/">{siteContent.footer.adminLink}</a>
+      <footer
+        className="site-section"
+        data-section="footer"
+        style={sectionStyle(siteContent, "footer")}
+      >
+        <div className="shell portfolio-footer">
+          <span>
+            © {new Date().getFullYear()} {siteContent.footer.copyrightName}
+          </span>
+          <span>{siteContent.footer.note}</span>
+          <a href="#home">{siteContent.footer.topLink}</a>
+          <a
+            href={
+              import.meta.env.VITE_ADMIN_URL ||
+              `${import.meta.env.BASE_URL}admin/`
+            }
+          >
+            {siteContent.footer.adminLink}
+          </a>
+        </div>
       </footer>
       {selected && <ProjectDialog onClose={handleClose} project={selected} />}
     </div>

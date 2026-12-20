@@ -9,50 +9,29 @@
     "availability": "Bandung · Terbuka untuk kolaborasi"
   },
   "hero": {
-    "coordinates": ["06°54′ LS", "107°36′ BT"],
-    "archive": "ARCHIVE / 21—26",
-    "eyebrow": "Video, motion, fotografi & desain",
-    "title": ["Cerita", "dalam", "gambar."],
-    "accentLine": 1,
-    "name": "Nurul Iman Fikri Naufal",
-    "description": "Saya Fikri, kreator visual di Bandung. Bekerja di video, motion, desain, dan fotografi, dengan latar jurnalistik.",
     "cta": "Lihat karya saya",
-    "image": "assets/dlh-workers.jpg",
-    "imageAlt": "Dua pekerja memilah sampah dalam materi kampanye ekonomi sirkular DLH DKI Jakarta",
-    "imageCaption": ["Dinas Lingkungan Hidup", "DKI Jakarta"],
-    "imageIndex": "01 / 14"
+    "description": "Saya Fikri, kreator visual di Bandung. Bekerja di video, motion, desain, dan fotografi, dengan latar jurnalistik.",
+    "eyebrow": "Video, motion, fotografi & desain",
+    "title": ["FIKRI NAUFAL"],
+    "period": "Portfolio · 2021—2026",
+    "image": "assets/dlh-campaign-board.png",
+    "imageAlt": "Rangkaian desain media sosial DLH DKI Jakarta tentang polusi udara dan pengelolaan sampah",
+    "imageCaption": ["DLH DKI Jakarta", "Desain · Motion · Video", "2024—2026"]
   },
-  "ticker": [
-    "Video",
-    "Motion",
-    "Photography",
-    "Design",
-    "Video",
-    "Motion",
-    "Photography",
-    "Design"
-  ],
   "intro": {
-    "eyebrow": "Bidang kerja",
-    "index": "01 — 04",
-    "title": "Dari komunikasi publik hingga dokumentasi acara.",
     "accent": "Saya mengerjakan gambar diam dan bergerak.",
-    "practiceLabel": "Ruang kerja",
+    "eyebrow": "Bidang kerja",
     "practice": ["Video & editing", "Motion design", "Fotografi & desain"],
-    "backgroundLabel": "Latar",
-    "background": [
-      "Ilmu Komunikasi — Jurnalistik",
-      "UIN Sunan Gunung Djati Bandung",
-      "2019—2024 · IPK 3,29"
-    ]
+    "title": "Dari komunikasi publik hingga dokumentasi acara."
   },
   "featured": {
     "eyebrow": "Pilihan proyek",
-    "collaboration": "Dikerjakan bersama AJAG Studio"
+    "collaboration": "Dikerjakan bersama AJAG Studio",
+    "title": ["Dinas", "Lingkungan", "Hidup."],
+    "subtitle": "DKI Jakarta",
+    "detailsLabel": "Lihat detail proyek"
   },
   "work": {
-    "eyebrow": "Karya terpilih",
-    "title": ["Indeks karya."],
     "filters": {
       "all": "Semua",
       "video": "Video",
@@ -61,9 +40,9 @@
       "photo": "Foto"
     },
     "note": "Pilih judul karya untuk melihat detail, peran saya, dan tautan proyek.",
-    "journalHeading": "Liputan foto jurnalistik Photo’s Speak",
-    "journalPeriod": "FOTO / 2021–22",
-    "journalCredit": "Photo’s Speak"
+    "title": ["Indeks karya."],
+    "subtitle": "Video, motion, desain, fotografi.",
+    "detailsLabel": "Lihat detail"
   },
   "about": {
     "eyebrow": "Tentang saya",
@@ -112,5 +91,77 @@
     "note": "Dikumpulkan pelan-pelan · Bandung",
     "topLink": "Kembali ke atas",
     "adminLink": "Kelola konten"
+  },
+  "journal": {
+    "credit": "Photo’s Speak",
+    "period": "2021—2022",
+    "title": ["Dari", "lapangan."],
+    "description": "Enam liputan foto jurnalistik. Dari Bandung, Sumedang, hingga Cugenang.",
+    "linkLabel": "Baca di Photo’s Speak"
+  },
+  "appearance": {
+    "header": {
+      "background": "#101110",
+      "heading": "#f0f0e9",
+      "text": "#d0d1c8",
+      "muted": "#a8aaa2",
+      "accent": "#e3f35b"
+    },
+    "hero": {
+      "background": "#101110",
+      "heading": "#f0f0e9",
+      "text": "#d0d1c8",
+      "muted": "#a8aaa2",
+      "accent": "#e3f35b"
+    },
+    "intro": {
+      "background": "#101110",
+      "heading": "#f0f0e9",
+      "text": "#f0f0e9",
+      "muted": "#92968b",
+      "accent": "#e3f35b"
+    },
+    "featured": {
+      "background": "#101110",
+      "heading": "#f0f0e9",
+      "text": "#f0f0e9",
+      "muted": "#a8aaa2",
+      "accent": "#e3f35b"
+    },
+    "work": {
+      "background": "#e7e9df",
+      "heading": "#171b15",
+      "text": "#171b15",
+      "muted": "#535c4c",
+      "accent": "#344a21"
+    },
+    "journal": {
+      "background": "#101110",
+      "heading": "#f0f0e9",
+      "text": "#f0f0e9",
+      "muted": "#a8aaa2",
+      "accent": "#e3f35b"
+    },
+    "about": {
+      "background": "#e3f35b",
+      "heading": "#19200d",
+      "text": "#19200d",
+      "muted": "#465017",
+      "accent": "#19200d"
+    },
+    "contact": {
+      "background": "#101110",
+      "heading": "#f0f0e9",
+      "text": "#f0f0e9",
+      "muted": "#a8aaa2",
+      "accent": "#e3f35b"
+    },
+    "footer": {
+      "background": "#101110",
+      "heading": "#f0f0e9",
+      "text": "#f0f0e9",
+      "muted": "#a8aaa2",
+      "accent": "#e3f35b"
+    }
   }
 }

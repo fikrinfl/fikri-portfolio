@@ -1,22 +1,27 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
-  DashboardTabContent,
   PageContentDashboardPanel,
   ProjectDashboardPanel,
 } from "../components/dashboard-panels";
+import type { AdminUser, ContentKind } from "../data/admin-api";
+import {
+  getAdminSession,
+  loadAdminContent,
+  loginUrl,
+  publishAdminContent,
+  signOutAdmin,
+} from "../data/admin-api";
 import type { ProjectForm } from "../data/project-form";
 import type { Project } from "../data/projects";
+import { projects as defaultProjects } from "../data/projects";
 import type { SiteContent } from "../data/site-content";
-import { siteContent as defaultSiteContent } from "../data/site-content";
+import {
+  normalizeSiteContent,
+  siteContent as defaultSiteContent,
+} from "../data/site-content";
 
 export const Route = createFileRoute("/admin")({ component: Admin });
-
-const apiRoot = "https://api.github.com";
-const repoPath = "repos/fikrinfl/fikri-portfolio";
-const dataPath = "src/data/projects.json";
-const pageContentPath = "src/data/site-content.json";
-const tokenUrl = "https://github.com/settings/personal-access-tokens/new";
 
 const emptyProject: Project = {
   id: "",
@@ -29,210 +34,12 @@ const emptyProject: Project = {
   links: [],
   photos: [],
 };
-
-interface GithubFile {
-  content: string;
-  sha: string;
-}
-
-interface PublishJsonInput {
-  branch?: string;
-  content: unknown;
-  message: string;
-  path: string;
-  setBusy: React.Dispatch<React.SetStateAction<boolean>>;
-  setCommitUrl: React.Dispatch<React.SetStateAction<string>>;
-  setError: React.Dispatch<React.SetStateAction<string>>;
-  setNotice: React.Dispatch<React.SetStateAction<string>>;
-  successMessage: string;
-  token: string;
-}
-
+const previewStorage = "portfolio-editor-preview-v1";
+const emptyRevisions = { projects: "", sections: "" };
 function messageFromError(error: unknown) {
   return error instanceof Error
     ? error.message
     : "Terjadi kesalahan. Coba lagi.";
-}
-
-async function githubRequest<T>(
-  path: string,
-  token: string,
-  init?: RequestInit
-): Promise<T> {
-  const response = await fetch(`${apiRoot}/${path}`, {
-    ...init,
-    headers: {
-      Accept: "application/vnd.github+json",
-      Authorization: `Bearer ${token}`,
-      "X-GitHub-Api-Version": "2022-11-28",
-      ...init?.headers,
-    },
-  });
-  const result = (await response.json()) as T & { message?: string };
-  if (!response.ok) {
-    if (response.status === 401 || response.status === 403) {
-      throw new Error(
-        "Token tidak valid atau izin Contents belum Read and write."
-      );
-    }
-    if (response.status === 409 || response.status === 422) {
-      throw new Error(
-        "Data repo berubah atau commit bentrok. Muat ulang data lalu coba lagi."
-      );
-    }
-    throw new Error(
-      result.message || `GitHub API merespons ${response.status}.`
-    );
-  }
-  return result;
-}
-
-function decodeContent(content: string) {
-  const bytes = Uint8Array.from(
-    atob(content.replaceAll("\n", "")),
-    (character) => character.charCodeAt(0)
-  );
-  return new TextDecoder().decode(bytes);
-}
-
-function encodeContent(content: string) {
-  const bytes = new TextEncoder().encode(content);
-  let binary = "";
-  for (const byte of bytes) {
-    binary += String.fromCharCode(byte);
-  }
-  return btoa(binary);
-}
-
-async function publishJson({
-  branch = "main",
-  content,
-  message,
-  path,
-  successMessage,
-  token,
-  setBusy,
-  setCommitUrl,
-  setError,
-  setNotice,
-}: PublishJsonInput) {
-  setBusy(true);
-  setError("");
-  setNotice("");
-  setCommitUrl("");
-  try {
-    const current = await githubRequest<GithubFile>(
-      `${repoPath}/contents/${path}?ref=${branch}`,
-      token
-    );
-    const response = await githubRequest<{ commit: { html_url: string } }>(
-      `${repoPath}/contents/${path}`,
-      token,
-      {
-        method: "PUT",
-        body: JSON.stringify({
-          message,
-          content: encodeContent(`${JSON.stringify(content, null, 2)}\n`),
-          sha: current.sha,
-          branch,
-        }),
-        headers: { "Content-Type": "application/json" },
-      }
-    );
-    setCommitUrl(response.commit.html_url);
-    setNotice(successMessage);
-  } catch (cause) {
-    setError(messageFromError(cause));
-  } finally {
-    setBusy(false);
-  }
-}
-
-function mergeSiteContent<K extends keyof SiteContent>(
-  current: SiteContent | null,
-  section: K,
-  values: Partial<SiteContent[K]>
-) {
-  if (!current) {
-    return current;
-  }
-  return {
-    ...current,
-    [section]: { ...current[section], ...values },
-  };
-}
-
-interface DashboardSetters {
-  setBusy: React.Dispatch<React.SetStateAction<boolean>>;
-  setError: React.Dispatch<React.SetStateAction<string>>;
-  setNotice: React.Dispatch<React.SetStateAction<string>>;
-  setPageContent: React.Dispatch<React.SetStateAction<SiteContent | null>>;
-  setProjects: React.Dispatch<React.SetStateAction<Project[]>>;
-  setToken: React.Dispatch<React.SetStateAction<string>>;
-  setTokenInput: React.Dispatch<React.SetStateAction<string>>;
-}
-
-async function loadDashboard(accessToken: string) {
-  const [projectFile, contentFile] = await Promise.all([
-    githubRequest<GithubFile>(
-      `${repoPath}/contents/${dataPath}?ref=main`,
-      accessToken
-    ),
-    githubRequest<GithubFile>(
-      `${repoPath}/contents/${pageContentPath}?ref=main`,
-      accessToken
-    ),
-  ]);
-  return {
-    projects: JSON.parse(decodeContent(projectFile.content)) as Project[],
-    pageContent: JSON.parse(decodeContent(contentFile.content)) as SiteContent,
-  };
-}
-
-async function connectDashboard(
-  event: React.FormEvent<HTMLFormElement>,
-  tokenInput: string,
-  setters: DashboardSetters
-) {
-  event.preventDefault();
-  const candidate = tokenInput.trim();
-  if (!candidate) {
-    return;
-  }
-  setters.setBusy(true);
-  setters.setError("");
-  setters.setNotice("");
-  try {
-    const loaded = await loadDashboard(candidate);
-    setters.setToken(candidate);
-    setters.setProjects(loaded.projects);
-    setters.setPageContent(loaded.pageContent);
-    setters.setNotice(
-      `${loaded.projects.length} proyek dan konten section berhasil dimuat dari repo.`
-    );
-    setters.setTokenInput("");
-  } catch (cause) {
-    setters.setError(messageFromError(cause));
-  } finally {
-    setters.setBusy(false);
-  }
-}
-
-async function reloadDashboard(token: string, setters: DashboardSetters) {
-  setters.setBusy(true);
-  setters.setError("");
-  try {
-    const loaded = await loadDashboard(token);
-    setters.setProjects(loaded.projects);
-    setters.setPageContent(loaded.pageContent);
-    setters.setNotice(
-      "Proyek dan konten halaman terbaru dari repo sudah dimuat."
-    );
-  } catch (cause) {
-    setters.setError(messageFromError(cause));
-  } finally {
-    setters.setBusy(false);
-  }
 }
 
 function useProjectDraft(
@@ -265,16 +72,20 @@ function useProjectDraft(
     try {
       const project = projectFromForm(form);
       if (
-        editingId &&
         projects.some((item) => item.id === project.id && item.id !== editingId)
       ) {
         throw new Error("ID tersebut sudah dipakai proyek lain.");
       }
-      setProjects((current) =>
-        editingId
+      setProjects((current) => {
+        const list = editingId
           ? current.map((item) => (item.id === editingId ? project : item))
-          : [project, ...current]
-      );
+          : [project, ...current];
+        return project.featured
+          ? list.map((item) =>
+              item.id === project.id ? item : { ...item, featured: false }
+            )
+          : list;
+      });
       setForm(null);
       setEditingId(null);
       setNotice(
@@ -300,7 +111,19 @@ function useProjectDraft(
     setDeleteCandidate(null);
   };
 
+  const moveProject = (id: string, direction: -1 | 1) => {
+    setProjects((current) => {
+      const index = current.findIndex((item) => item.id === id);
+      const target = index + direction;
+      if (index < 0 || target < 0 || target >= current.length) return current;
+      const list = [...current];
+      [list[index], list[target]] = [list[target], list[index]];
+      return list;
+    });
+    setNotice("Urutan proyek diperbarui di draf.");
+  };
   return {
+    moveProject,
     deleteCandidate,
     deleteProject,
     editingId,
@@ -328,8 +151,8 @@ function formFor(project?: Project): ProjectForm {
     work: source.work,
     image: source.image ?? "",
     featured: source.featured ?? false,
-    links: JSON.stringify(source.links ?? [], null, 2),
-    photos: JSON.stringify(source.photos ?? [], null, 2),
+    links: (source.links ?? []).map((link) => ({ ...link })),
+    photos: (source.photos ?? []).map((photo) => ({ ...photo })),
   };
 }
 
@@ -353,19 +176,29 @@ function projectFromForm(form: ProjectForm): Project {
   ) {
     throw new Error("Lengkapi judul, kategori, peran, dan cerita proyek.");
   }
-  let links: Project["links"];
-  let photos: Project["photos"];
-  try {
-    links = JSON.parse(form.links || "[]") as Project["links"];
-    photos = JSON.parse(form.photos || "[]") as Project["photos"];
-    if (!(Array.isArray(links) && Array.isArray(photos))) {
-      throw new Error("Nilainya bukan array JSON.");
+  const validUrl = (value: string) => {
+    try {
+      const url = new URL(value);
+      return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+      return false;
     }
-  } catch (cause) {
-    throw new Error("Tautan dan liputan harus berupa JSON array yang valid.", {
-      cause,
-    });
-  }
+  };
+  const links = form.links.filter(
+    (link) => link.label.trim() || link.url.trim()
+  );
+  const photos = form.photos.filter(
+    (photo) => photo.title.trim() || photo.date.trim() || photo.url.trim()
+  );
+  if (links.some((link) => !link.label.trim() || !validUrl(link.url)))
+    throw new Error("Lengkapi nama dan URL setiap tautan proyek.");
+  if (
+    photos.some(
+      (photo) =>
+        !photo.title.trim() || !photo.date.trim() || !validUrl(photo.url)
+    )
+  )
+    throw new Error("Lengkapi judul, tanggal dan URL setiap liputan.");
   return {
     id,
     title: form.title.trim(),
@@ -386,18 +219,23 @@ function projectFromForm(form: ProjectForm): Project {
 }
 
 function Admin() {
-  const [tokenInput, setTokenInput] = useState("");
-  const [token, setToken] = useState("");
-  const [pageContent, setPageContent] = useState<SiteContent | null>(null);
+  const [mode, setMode] = useState<
+    "loading" | "login" | "preview" | "connected"
+  >("loading");
+  const [configured, setConfigured] = useState(false);
+  const [user, setUser] = useState<AdminUser | null>(null);
+  const [pageContent, setPageContent] =
+    useState<SiteContent>(defaultSiteContent);
+  const [revisions, setRevisions] = useState(emptyRevisions);
   const [activeTab, setActiveTab] = useState<"projects" | "sections">(
-    "projects"
+    "sections"
   );
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [commitUrl, setCommitUrl] = useState("");
-  const projectDraft = useProjectDraft(setError, setNotice);
   const {
+    moveProject,
     deleteCandidate,
     deleteProject,
     editingId,
@@ -409,224 +247,353 @@ function Admin() {
     setDeleteCandidate,
     setForm,
     setProjects,
-  } = projectDraft;
-  const dashboardSetters = {
-    setBusy,
-    setError,
-    setNotice,
-    setPageContent,
-    setProjects,
-    setToken,
-    setTokenInput,
+  } = useProjectDraft(setError, setNotice);
+  const preview = mode === "preview";
+
+  const loadLocalDraft = () => {
+    let draft: { content: SiteContent; projects: Project[] } | null = null;
+    try {
+      draft = JSON.parse(sessionStorage.getItem(previewStorage) ?? "null");
+    } catch {
+      /* Use the bundled content if storage is unavailable. */
+    }
+    setProjects(draft?.projects ?? defaultProjects);
+    setPageContent(normalizeSiteContent(draft?.content ?? defaultSiteContent));
+    setError("");
+    setNotice("");
+    setCommitUrl("");
   };
-  const connectGithub = (event: React.FormEvent<HTMLFormElement>) =>
-    connectDashboard(event, tokenInput, dashboardSetters);
-  const reloadProjects = () => reloadDashboard(token, dashboardSetters);
 
-  const publishProjects = () =>
-    publishJson({
-      content: projects,
-      message: "Update portfolio projects from dashboard",
-      path: dataPath,
-      successMessage:
-        "Perubahan tersimpan. GitHub Pages akan memperbarui portofolio setelah build selesai.",
-      token,
-      setBusy,
-      setCommitUrl,
-      setError,
-      setNotice,
-    });
-
-  const publishPageContent = () => {
-    if (!pageContent) {
+  useEffect(() => {
+    let active = true;
+    const params = new URLSearchParams(window.location.search);
+    if (import.meta.env.DEV && params.get("preview") === "1") {
+      loadLocalDraft();
+      setMode("preview");
       return;
     }
-    return publishJson({
-      content: pageContent,
-      message: "Update portfolio page sections from dashboard",
-      path: pageContentPath,
-      successMessage:
-        "Konten halaman tersimpan. GitHub Pages akan memperbarui semua section setelah build selesai.",
-      token,
-      setBusy,
-      setCommitUrl,
-      setError,
-      setNotice,
-    });
+    const loginError = params.get("auth");
+    if (loginError === "denied")
+      setError("Akun GitHub ini tidak memiliki akses dashboard.");
+    else if (loginError === "invalid")
+      setError("Login GitHub belum berhasil. Coba masuk kembali.");
+    else if (loginError === "setup")
+      setError("GitHub App belum dikonfigurasi.");
+    getAdminSession()
+      .then(async (session) => {
+        if (!active) return;
+        setConfigured(session.configured);
+        if (!session.user) {
+          setMode("login");
+          return;
+        }
+        const data = await loadAdminContent();
+        if (!active) return;
+        setUser(session.user);
+        setProjects(data.projects);
+        setPageContent(normalizeSiteContent(data.content));
+        setRevisions(data.revisions);
+        setMode("connected");
+      })
+      .catch(() => {
+        if (!active) return;
+        setMode("login");
+        setConfigured(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const enterPreview = () => {
+    if (!import.meta.env.DEV) return;
+    const url = new URL(window.location.href);
+    url.search = "?preview=1";
+    window.history.replaceState(null, "", url);
+    loadLocalDraft();
+    setActiveTab("sections");
+    setMode("preview");
   };
 
+  const reload = async () => {
+    setError("");
+    setNotice("");
+    setCommitUrl("");
+    if (preview) {
+      loadLocalDraft();
+      setNotice("Draf lokal dimuat kembali.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const data = await loadAdminContent();
+      setProjects(data.projects);
+      setPageContent(normalizeSiteContent(data.content));
+      setRevisions(data.revisions);
+      setNotice("Konten terbaru dimuat dari GitHub.");
+    } catch (cause) {
+      setError(messageFromError(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const publish = async (kind: ContentKind) => {
+    setError("");
+    setNotice("");
+    setCommitUrl("");
+    if (preview) {
+      try {
+        sessionStorage.setItem(
+          previewStorage,
+          JSON.stringify({ content: pageContent, projects })
+        );
+        setNotice(
+          "Draf tersimpan di tab ini. Website publik belum diperbarui."
+        );
+      } catch {
+        setError("Draf tidak dapat disimpan di browser ini.");
+      }
+      return;
+    }
+    if (mode !== "connected") return;
+    setBusy(true);
+    try {
+      const saved = await publishAdminContent(
+        kind,
+        kind === "projects" ? projects : pageContent,
+        revisions[kind]
+      );
+      setRevisions((current) => ({ ...current, [kind]: saved.sha }));
+      setCommitUrl(saved.url);
+      setNotice(
+        "Konten diterbitkan ke GitHub. Website akan diperbarui setelah build selesai."
+      );
+    } catch (cause) {
+      setError(messageFromError(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
   const patchContent = <K extends keyof SiteContent>(
     section: K,
     values: Partial<SiteContent[K]>
-  ) => {
-    setPageContent((current) => mergeSiteContent(current, section, values));
-  };
+  ) =>
+    setPageContent((current) => ({
+      ...current,
+      [section]: { ...current[section], ...values },
+    }));
 
-  const disconnect = () => {
-    setToken("");
-    setTokenInput("");
+  const disconnect = async () => {
+    if (!preview) {
+      try {
+        await signOutAdmin();
+      } catch (cause) {
+        setError(messageFromError(cause));
+        return;
+      }
+    }
+    const url = new URL(window.location.href);
+    url.search = "";
+    window.history.replaceState(null, "", url);
+    setUser(null);
+    setMode("login");
     setProjects([]);
-    setPageContent(null);
+    setPageContent(defaultSiteContent);
     setForm(null);
-    setNotice("Token sudah dihapus dari sesi tab ini.");
+    setNotice("");
     setError("");
   };
 
+  const editing = preview || mode === "connected";
   return (
-    <main className="admin-page">
-      <header className="admin-header">
-        <a className="admin-brand" href="/fikri-portfolio/">
-          F. <span>FIKRI NAUFAL</span>
-        </a>
-        <span className="admin-kicker">PORTFOLIO CONTENT / CMS</span>
-        {token && (
-          <span className="admin-account">
-            Repo terhubung · fikrinfl/fikri-portfolio
-          </span>
-        )}
-      </header>
-      <div className="admin-content">
-        <div className="admin-heading">
-          <p className="eyebrow">[ Dashboard pribadi ]</p>
-          <h1>
-            Kelola
-            <br />
-            <em>portofolio.</em>
-          </h1>
-          <p className="admin-intro">
-            Ubah isi setiap bagian halaman utama dan kelola daftar proyek. Saat
-            diterbitkan, perubahan masuk ke GitHub dan situs publik dibangun
-            ulang otomatis.
-          </p>
+    <main
+      className={`admin-page admin-studio ${editing ? "admin-is-editing" : ""}`}
+    >
+      <header className="studio-header">
+        <div className="studio-identity">
+          <a href={import.meta.env.BASE_URL} className="studio-brand">
+            FIKRI NAUFAL
+          </a>
+          <span className="studio-divider" />
+          <span>Dashboard</span>
         </div>
-
-        {token ? (
-          <>
-            <div
-              aria-label="Jenis konten"
-              className="admin-content-tabs"
-              role="tablist"
+        <div className="studio-header-actions">
+          {preview && (
+            <span className="studio-preview-status">
+              <span /> Preview lokal
+            </span>
+          )}
+          {user && (
+            <span className="studio-account">
+              <img alt="" src={user.avatar} width="26" height="26" /> @
+              {user.login}
+            </span>
+          )}
+          {editing && (
+            <button
+              type="button"
+              className="admin-secondary"
+              onClick={disconnect}
             >
-              <button
-                aria-selected={activeTab === "projects"}
-                className={
-                  activeTab === "projects" ? "admin-tab active" : "admin-tab"
-                }
-                onClick={() => setActiveTab("projects")}
-                role="tab"
-                type="button"
-              >
-                Proyek
-              </button>
-              <button
-                aria-selected={activeTab === "sections"}
-                className={
-                  activeTab === "sections" ? "admin-tab active" : "admin-tab"
-                }
-                onClick={() => setActiveTab("sections")}
-                role="tab"
-                type="button"
-              >
-                Section halaman
-              </button>
+              Keluar
+            </button>
+          )}
+          <a className="studio-site-link" href={import.meta.env.BASE_URL}>
+            Lihat website ↗
+          </a>
+        </div>
+      </header>
+      {editing ? (
+        <div className="studio-main">
+          <div className="studio-heading">
+            <div>
+              <p className="studio-breadcrumb">PORTFOLIO / EDITOR</p>
+              <h1>Kelola portfolio.</h1>
+              <p>Atur isi dan tampilan setiap section.</p>
             </div>
-
+            <button
+              className="admin-primary studio-save"
+              type="button"
+              onClick={() => void publish(activeTab)}
+              disabled={busy}
+            >
+              {busy
+                ? "Menyimpan…"
+                : preview
+                  ? "Simpan draf"
+                  : "Terbitkan perubahan"}
+            </button>
+          </div>
+          <div className="studio-tabs" aria-label="Jenis konten">
+            <button
+              aria-pressed={activeTab === "sections"}
+              className={activeTab === "sections" ? "active" : ""}
+              onClick={() => setActiveTab("sections")}
+              type="button"
+            >
+              Section halaman
+            </button>
+            <button
+              aria-pressed={activeTab === "projects"}
+              className={activeTab === "projects" ? "active" : ""}
+              onClick={() => setActiveTab("projects")}
+              type="button"
+            >
+              Proyek <span>{projects.length}</span>
+            </button>
+          </div>
+          <div aria-live="polite">
             {notice && (
-              <p className="admin-notice" role="status">
+              <p className="admin-notice">
                 {notice}{" "}
                 {commitUrl && (
-                  <a href={commitUrl} rel="noreferrer" target="_blank">
+                  <a href={commitUrl} target="_blank" rel="noreferrer">
                     Lihat commit ↗
                   </a>
                 )}
               </p>
+            )}
+          </div>
+          {error && (
+            <p className="admin-error" role="alert">
+              {error}
+            </p>
+          )}
+          {activeTab === "sections" ? (
+            <PageContentDashboardPanel
+              content={pageContent}
+              projects={projects}
+              onChange={patchContent}
+              onReload={reload}
+            />
+          ) : (
+            <ProjectDashboardPanel
+              content={pageContent}
+              onMove={moveProject}
+              busy={busy}
+              preview={preview}
+              deleteCandidate={deleteCandidate}
+              editingId={editingId}
+              form={form}
+              onCancelDelete={() => setDeleteCandidate(null)}
+              onCreate={openCreate}
+              onDelete={deleteProject}
+              onDisconnect={disconnect}
+              onEdit={openEdit}
+              onPublish={() => void publish("projects")}
+              onReload={reload}
+              onSave={saveForm}
+              onSetDeleteCandidate={setDeleteCandidate}
+              onSetForm={setForm}
+              projects={projects}
+            />
+          )}
+        </div>
+      ) : (
+        <div className="studio-login-wrap">
+          <section className="studio-login" aria-labelledby="connect-title">
+            <p className="studio-breadcrumb">DASHBOARD PRIBADI</p>
+            <h1 id="connect-title">
+              Masuk ke
+              <br />
+              editor.
+            </h1>
+            <p>
+              Hubungkan akun GitHub kamu untuk mengelola konten dan menerbitkan
+              perubahan portfolio.
+            </p>
+            {mode === "loading" ? (
+              <p>Sedang memeriksa sesi...</p>
+            ) : (
+              <>
+                <a className="studio-github-login" href={loginUrl}>
+                  <svg
+                    aria-hidden="true"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.51-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.67.08-.67 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.26-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06V22c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z" />
+                  </svg>
+                  Masuk dengan GitHub <span aria-hidden="true">↗</span>
+                </a>
+                {!configured && (
+                  <p className="studio-setup-note">
+                    Login GitHub akan aktif setelah GitHub App dikonfigurasi.
+                  </p>
+                )}
+                {import.meta.env.DEV && (
+                  <button
+                    className="admin-secondary studio-preview-enter"
+                    onClick={enterPreview}
+                    type="button"
+                  >
+                    Buka preview editor lokal
+                  </button>
+                )}
+              </>
             )}
             {error && (
               <p className="admin-error" role="alert">
                 {error}
               </p>
             )}
-
-            <DashboardTabContent
-              activeTab={activeTab}
-              projects={
-                <ProjectDashboardPanel
-                  busy={busy}
-                  deleteCandidate={deleteCandidate}
-                  editingId={editingId}
-                  form={form}
-                  onCancelDelete={() => setDeleteCandidate(null)}
-                  onCreate={openCreate}
-                  onDelete={deleteProject}
-                  onDisconnect={disconnect}
-                  onEdit={openEdit}
-                  onPublish={publishProjects}
-                  onReload={reloadProjects}
-                  onSave={saveForm}
-                  onSetDeleteCandidate={setDeleteCandidate}
-                  onSetForm={setForm}
-                  projects={projects}
-                />
-              }
-              sections={
-                <PageContentDashboardPanel
-                  busy={busy}
-                  content={pageContent ?? defaultSiteContent}
-                  onChange={patchContent}
-                  onDisconnect={disconnect}
-                  onPublish={publishPageContent}
-                  onReload={reloadProjects}
-                />
-              }
-            />
-          </>
-        ) : (
-          <section aria-labelledby="connect-title" className="admin-connect">
-            <p className="admin-step">01 / AKSES REPO</p>
-            <h2 id="connect-title">Hubungkan GitHub</h2>
-            <p>
-              Buat fine-grained personal access token untuk repo{" "}
-              <strong>fikrinfl/fikri-portfolio</strong> dengan izin{" "}
-              <strong>Contents: Read and write</strong>. Token hanya dipakai di
-              tab ini dan dikirim langsung ke api.github.com.
-            </p>
-            <a
-              className="admin-token-link"
-              href={tokenUrl}
-              rel="noreferrer"
-              target="_blank"
-            >
-              Buat token GitHub ↗
-            </a>
-            <form className="admin-login-form" onSubmit={connectGithub}>
-              <label htmlFor="github-token">Fine-grained token</label>
-              <input
-                autoComplete="off"
-                id="github-token"
-                onChange={(event) => setTokenInput(event.target.value)}
-                placeholder="github_pat_…"
-                type="password"
-                value={tokenInput}
-              />
-              <button
-                className="admin-primary"
-                disabled={busy || !tokenInput.trim()}
-                type="submit"
-              >
-                {busy ? "Menghubungkan…" : "Hubungkan repo"}
-              </button>
-            </form>
-            <p className="admin-security">
-              Token tidak ditulis ke localStorage, cookie, atau source code.
-              Menutup tab atau memuat ulang halaman akan memutus sesi.
+            <p className="studio-login-foot">
+              Akses terbatas untuk pemilik portfolio.
             </p>
           </section>
-        )}
-      </div>
-      <footer className="admin-footer">
-        <a href="/fikri-portfolio/">← Kembali ke portofolio</a>
-        <span>KONTEN PORTOFOLIO / FIKRI NAUFAL</span>
-      </footer>
+          <div className="studio-login-art" aria-hidden="true">
+            <span>
+              FIKRI
+              <br />
+              NAUFAL<span>.</span>
+            </span>
+            <p>PORTFOLIO EDITOR</p>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
