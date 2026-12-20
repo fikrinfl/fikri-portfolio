@@ -6,11 +6,9 @@ import {
 } from "../components/dashboard-panels";
 import type { AdminUser, ContentKind } from "../data/admin-api";
 import {
-  getAdminSession,
+  authenticateAdmin,
   loadAdminContent,
-  loginUrl,
   publishAdminContent,
-  signOutAdmin,
 } from "../data/admin-api";
 import type { ProjectForm } from "../data/project-form";
 import type { Project } from "../data/projects";
@@ -222,7 +220,8 @@ function Admin() {
   const [mode, setMode] = useState<
     "loading" | "login" | "preview" | "connected"
   >("loading");
-  const [configured, setConfigured] = useState(false);
+  const [token, setToken] = useState("");
+  const [tokenInput, setTokenInput] = useState("");
   const [user, setUser] = useState<AdminUser | null>(null);
   const [pageContent, setPageContent] =
     useState<SiteContent>(defaultSiteContent);
@@ -265,45 +264,37 @@ function Admin() {
   };
 
   useEffect(() => {
-    let active = true;
     const params = new URLSearchParams(window.location.search);
     if (import.meta.env.DEV && params.get("preview") === "1") {
       loadLocalDraft();
       setMode("preview");
-      return;
+    } else {
+      setMode("login");
     }
-    const loginError = params.get("auth");
-    if (loginError === "denied")
-      setError("Akun GitHub ini tidak memiliki akses dashboard.");
-    else if (loginError === "invalid")
-      setError("Login GitHub belum berhasil. Coba masuk kembali.");
-    else if (loginError === "setup")
-      setError("GitHub App belum dikonfigurasi.");
-    getAdminSession()
-      .then(async (session) => {
-        if (!active) return;
-        setConfigured(session.configured);
-        if (!session.user) {
-          setMode("login");
-          return;
-        }
-        const data = await loadAdminContent();
-        if (!active) return;
-        setUser(session.user);
-        setProjects(data.projects);
-        setPageContent(normalizeSiteContent(data.content));
-        setRevisions(data.revisions);
-        setMode("connected");
-      })
-      .catch(() => {
-        if (!active) return;
-        setMode("login");
-        setConfigured(false);
-      });
-    return () => {
-      active = false;
-    };
   }, []);
+
+  const connect = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const candidate = tokenInput.trim();
+    if (!candidate || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const account = await authenticateAdmin(candidate);
+      const data = await loadAdminContent(candidate);
+      setToken(candidate);
+      setTokenInput("");
+      setUser(account);
+      setProjects(data.projects);
+      setPageContent(normalizeSiteContent(data.content));
+      setRevisions(data.revisions);
+      setMode("connected");
+    } catch (cause) {
+      setError(messageFromError(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const enterPreview = () => {
     if (!import.meta.env.DEV) return;
@@ -326,7 +317,7 @@ function Admin() {
     }
     setBusy(true);
     try {
-      const data = await loadAdminContent();
+      const data = await loadAdminContent(token);
       setProjects(data.projects);
       setPageContent(normalizeSiteContent(data.content));
       setRevisions(data.revisions);
@@ -360,6 +351,7 @@ function Admin() {
     setBusy(true);
     try {
       const saved = await publishAdminContent(
+        token,
         kind,
         kind === "projects" ? projects : pageContent,
         revisions[kind]
@@ -385,14 +377,8 @@ function Admin() {
     }));
 
   const disconnect = async () => {
-    if (!preview) {
-      try {
-        await signOutAdmin();
-      } catch (cause) {
-        setError(messageFromError(cause));
-        return;
-      }
-    }
+    setToken("");
+    setTokenInput("");
     const url = new URL(window.location.href);
     url.search = "";
     window.history.replaceState(null, "", url);
@@ -547,23 +533,39 @@ function Admin() {
               <p>Sedang memeriksa sesi...</p>
             ) : (
               <>
-                <a className="studio-github-login" href={loginUrl}>
-                  <svg
-                    aria-hidden="true"
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
+                <form className="admin-login-form" onSubmit={connect}>
+                  <label htmlFor="github-token">
+                    Fine-grained token GitHub
+                  </label>
+                  <input
+                    id="github-token"
+                    type="password"
+                    autoComplete="off"
+                    value={tokenInput}
+                    onChange={(event) => setTokenInput(event.target.value)}
+                    required
+                  />
+                  <button
+                    className="studio-github-login"
+                    type="submit"
+                    disabled={busy || !tokenInput.trim()}
                   >
-                    <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.67-3.75-1.32-3.75-1.32-.51-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.67.08-.67 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.26-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06V22c0 .3.2.64.76.53A11.1 11.1 0 0 0 12 .9Z" />
-                  </svg>
-                  Masuk dengan GitHub <span aria-hidden="true">↗</span>
+                    {busy ? "Memeriksa token..." : "Masuk dengan token"}
+                  </button>
+                </form>
+                <a
+                  className="admin-token-link"
+                  href="https://github.com/settings/personal-access-tokens/new"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Buat token GitHub
                 </a>
-                {!configured && (
-                  <p className="studio-setup-note">
-                    Login GitHub akan aktif setelah GitHub App dikonfigurasi.
-                  </p>
-                )}
+                <p className="studio-setup-note">
+                  Gunakan token akun fikrinfl dengan akses repository
+                  fikrinfl/fikri-portfolio dan Contents: Read and write. Token
+                  yang masih berlaku bisa dipakai kembali.
+                </p>
                 {import.meta.env.DEV && (
                   <button
                     className="admin-secondary studio-preview-enter"

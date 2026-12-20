@@ -27,8 +27,6 @@ Update project entries in `src/data/projects.ts` and page sections in `src/route
 
 Untuk preview lokal, jalankan `bun run dev`, lalu buka `http://127.0.0.1:3000/fikri-portfolio/admin/?preview=1`. Mode ini menggunakan konten lokal, memperlihatkan perubahan secara langsung, dan menyimpan draf hanya di sessionStorage browser. Tombol Simpan draf tidak menghubungi GitHub.
 
-### Login GitHub
+### Login menggunakan token GitHub
 
-Dashboard menggunakan GitHub App dengan user access token. Buat GitHub App pribadi, berikan izin repository **Contents: Read and write**, dan install hanya pada `fikrinfl/fikri-portfolio`. Callback lokal: `http://127.0.0.1:3000/fikri-portfolio/api/admin/callback`. Isi `GITHUB_APP_CLIENT_ID` dan `GITHUB_APP_CLIENT_SECRET` dalam `.env.local`, lalu restart dev server. Rahasia aplikasi tetap berada di server. Login dibatasi untuk akun GitHub pemilik repository (`fikrinfl`).
-
-Website publik di GitHub Pages hanya dapat menyajikan file statis. Sebelum dashboard dipublikasikan, tempatkan dashboard dan API pada origin yang sama. Server pendamping dapat dijalankan menggunakan `bun run build` dan `bun run serve:admin` bersama konfigurasi rahasia, `ADMIN_ORIGIN`, dan `ADMIN_HOST` / `PORT` dari hosting yang dipilih. Set kode callback sesuai origin tersebut. Isi `VITE_ADMIN_URL` dengan URL dashboard baru pada build portfolio publik. Session server bersifat sementara dan login dapat diulang melalui GitHub.
+Buka dashboard pada website publik dan masukkan fine-grained personal access token akun `fikrinfl`, dengan akses ke repository `fikrinfl/fikri-portfolio` dan izin **Contents: Read and write**. Token yang masih berlaku bisa dipakai kembali. Dashboard mengakses GitHub API langsung dan token hanya disimpan selama sesi halaman. Publikasi memicu deployment GitHub Pages.
