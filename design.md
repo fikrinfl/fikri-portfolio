@@ -23,9 +23,9 @@ Font, lisensi dan aset berada di [public/assets](public/assets/). [Token](replic
 ## Karya dan navigasi
 
 - [Beranda](src/routes/index.tsx) menampilkan delapan proyek pertama yang sesuai dengan filter. Photo & Video menggabungkan tag photo dan video.
-- Work archive dan View all projects membuka [Work Archive](src/routes/myworks.tsx) di `/fikri-portfolio/myworks/`. Semua 14 proyek mengikuti urutan [inventaris](src/data/projects.json).
+- My Work dan More Projects membuka [Work Archive](src/routes/myworks.tsx) di `/fikri-portfolio/myworks/`. Semua 14 proyek mengikuti urutan [inventaris](src/data/projects.json).
 - Kartu dan baris membuka [dialog yang sama](src/components/projects.tsx). Detail mencakup kategori, periode, peran, pekerjaan dan tautan yang tersedia. Enam liputan Photo’s Speak berada di satu entri.
-- Bidang `image` menerima jalur seperti `assets/nama-file.jpg` untuk gambar di `public/assets/`. DLH memakai foto sampul dan potongan papan kampanye. Tiga belas entri lain memakai sampul tipografi sampai gambar karya tersedia.
+- Bidang `image` menerima jalur seperti `assets/nama-file.jpg` untuk gambar di `public/assets/`. DLH memakai sampul tipografi dan menampilkan potongan papan kampanye di modal. Tiga belas entri lain memakai sampul tipografi sampai gambar karya tersedia.
 - Experience mengambil empat proyek yang ditunjuk di artboard. Pendidikan dan teks utama berasal dari [konten situs](src/data/site-content.json). Nomor, surel dan alamat mengikuti artboard. [Resume satu halaman](public/assets/Fikri-Naufal.pdf) disusun dari Figma dan inventaris, lalu disimpan sebagai PDF statis.
 
 ## Pemeriksaan
@@ -38,6 +38,6 @@ Pada lebar hingga 1024 px, foto memenuhi lebar dan tinggi layar di belakang navb
 
 ## Showcase karya
 
-The public portfolio uses first-person English copy. Selected projects displays eight equal-height cards. Titles, years and roles appear inside the card on hover or keyboard focus. The caption moves up 6 px and sharpens over 280 ms. Touch devices show captions by default. The DLH card uses a type cover and opens the original campaign board.
+The portfolio retains the original copy with grammar corrections and English project descriptions. The showcase displays up to eight equal-height cards. Titles, years and roles appear inside the card on hover or keyboard focus. The inset rounded caption uses translucent liquid glass with an 18 px backdrop blur, saturation, a light border and a soft shadow. Each card has a drop shadow. The caption moves up 6 px and sharpens over 280 ms. Touch devices show captions by default. The DLH card uses a type cover and opens the original campaign board.
 
-Inactive filters soften until hovered or focused. The showcase heading, blue View all projects button and Hire me panel stay sharp. The hero and introduction retain a soft blur that clears on hover. The contact panel shares the showcase shadow and includes the footer below the social links. Experience and education dates stay on one line with a 20 px mobile column gap.
+Inactive filters soften until hovered or focused. The showcase heading, blue More Projects button and Hire me panel stay sharp. The hero and introduction retain a soft blur that clears on hover. The Hire Me panel has a visible drop shadow, rounded corners, space below the panel and the footer below the social links. Experience and education dates stay on one line with a 20 px mobile column gap.

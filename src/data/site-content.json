@@ -2,15 +2,15 @@
   "header": {
     "brand": "Fikri Naufal",
     "nav": {
-      "work": "Work archive",
+      "work": "My Work",
       "about": "About",
-      "contact": "Hire me"
+      "contact": "Hire Me!"
     },
     "availability": "Based in Bandung · Open to collaborations"
   },
   "hero": {
-    "cta": "View all projects",
-    "description": "I’m a designer, photographer and video editor based in Bandung. I make social campaigns, motion graphics and short films.",
+    "cta": "More Projects",
+    "description": "A curated collection of selected works spanning social media design, motion design, video editing, photography, and videography, developed through professional collaborations and personal creative practices.",
     "eyebrow": "Portfolio.",
     "title": ["Fikri Naufal"],
     "period": "Portfolio · 2021—2026",
@@ -19,10 +19,10 @@
     "imageCaption": ["DLH Jakarta", "Design · Motion · Video", "2024—2026"]
   },
   "intro": {
-    "accent": "I studied journalism in Bandung, where I learned to tell stories through photographs. Today I work with studios, public agencies and independent brands. Sometimes that means explaining air pollution through animation. Other times it means capturing a live show in a single evening.",
+    "accent": "I’m a multidisciplinary creative exploring the intersection of design, communication, and visual storytelling. With a background in communication and experience spanning graphic design, motion design, video production, and photography, my practice focuses on transforming ideas into meaningful visual experiences through creative exploration and purposeful design.",
     "eyebrow": "Practice",
     "practice": ["Video & editing", "Motion design", "Photography & design"],
-    "title": "I’m Nurul Iman Fikri Naufal."
+    "title": "My name is Nurul Iman Fikri Naufal."
   },
   "featured": {
     "eyebrow": "Selected work",
@@ -33,14 +33,14 @@
   },
   "work": {
     "filters": {
-      "all": "All work",
+      "all": "All Work",
       "design": "Design",
-      "video": "Photo & video",
+      "video": "Photo & Video",
       "motion": "Motion"
     },
     "note": "Select a project to explore my role and the team’s work.",
-    "title": ["Selected projects"],
-    "subtitle": "Work archive",
+    "title": ["A treasure trove of ideas,", "inspiration & references"],
+    "subtitle": "Work Archive",
     "detailsLabel": "View details"
   },
   "about": {
@@ -50,16 +50,13 @@
     "facts": [
       {
         "label": "2019–2024",
-        "lines": [
-          "UIN Sunan Gunung Djati Bandung",
-          "Communication studies · Journalism"
-        ]
+        "lines": ["UIN Sunan Gunung Djati Bandung", "Communication and Journalism"]
       }
     ]
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": ["Hire me"],
+    "title": ["Hire Me!"],
     "socialLabel": "Find me online",
     "socials": [
       {

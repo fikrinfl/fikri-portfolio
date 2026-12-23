@@ -271,6 +271,7 @@
   overflow: hidden;
   border-radius: var(--round);
   grid-column: span 5;
+  box-shadow: 0 5px 22px #17112f20;
 }
 .project-grid .project-open:where(:nth-child(4n + 2), :nth-child(4n + 3)) {
   grid-column: span 7;
@@ -403,8 +404,11 @@
   row-gap: 2em;
   padding: 4vw 7.2vw 2.5vw;
   font-size: max(17px, 1.41vw);
-  box-shadow: var(--shadow-panel);
-  border-radius: var(--round) var(--round) 0 0;
+  box-shadow:
+    0 8px 35px #00000030,
+    var(--shadow-panel);
+  margin-bottom: clamp(24px, 4vw, 70px);
+  border-radius: var(--round);
 }
 .contact h2 {
   font-size: 6.22vw;
@@ -827,7 +831,9 @@ html:has(dialog[open]) {
   .portfolio :is(.description, .intro p) {
     --softness: 0.055em;
   }
-  .portfolio .project-grid .project-open:is(:hover, :focus-visible) {
+  .portfolio
+    .project-grid
+    .project-open:is(:hover, :focus-visible):not(:active) {
     transform: scale(1.025);
   }
   .portfolio
@@ -874,9 +880,20 @@ html:has(dialog[open]) {
 }
 .card-info {
   position: absolute;
-  inset: auto 0 0;
-  padding: clamp(14px, 1.35vw, 28px);
-  background: rgb(255 255 255 / 95%);
+  inset: auto 12px 12px;
+  padding: clamp(12px, 1.35vw, 24px);
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    rgb(255 255 255 / 82%),
+    rgb(255 255 255 / 50%)
+  );
+  border: 1px solid #ffffffb8;
+  box-shadow:
+    0 6px 22px #17204028,
+    inset 0 1px 1px #ffffffdf;
+  /* biome-ignore lint/suspicious/useBaseline: The translucent surface works without backdrop blur. */
+  backdrop-filter: blur(18px) saturate(145%);
   color: var(--color-accent);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -896,6 +913,6 @@ html:has(dialog[open]) {
 }
 @media (hover: none), (pointer: coarse) {
   .project-grid .poster {
-    padding-bottom: 100px;
+    padding-bottom: 140px;
   }
 }

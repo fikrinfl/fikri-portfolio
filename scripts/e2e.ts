@@ -24,7 +24,7 @@ try {
   if (
     !(
       snapshot.includes("Fikri Naufal") &&
-      snapshot.includes("Jakarta Environment Agency")
+      snapshot.includes("Dinas Lingkungan Hidup")
     )
   ) {
     throw new Error("Hero or featured content missing");
@@ -35,11 +35,13 @@ try {
   if (!snapshot.includes("eRISPRO") || snapshot.includes("Drone Show Indo")) {
     throw new Error("Motion filter did not reveal the correct project");
   }
-  run("find", "role", "button", "click", "--name", "All work");
+  run("find", "role", "button", "click", "--name", "All Work");
   run("find", "role", "button", "click", "--name", "Drone Show Indo");
   run("wait", "--text", "1.5 million views");
   snapshot = run("snapshot");
-  if (!(snapshot.includes("dialog") && snapshot.includes("Close project"))) {
+  if (
+    !(snapshot.includes("dialog") && snapshot.includes("Tutup detail proyek"))
+  ) {
     throw new Error("Project detail dialog did not open");
   }
   const isModal = run(
@@ -49,11 +51,11 @@ try {
   if (!isModal.includes("true")) {
     throw new Error("Project details must open as a modal dialog");
   }
-  run("find", "role", "button", "click", "--name", "Close project");
-  run("find", "role", "link", "click", "--name", "View all projects");
-  run("wait", "--text", "Work archive");
-  run("wait", "--text", "Photojournalism for");
-  run("find", "role", "link", "click", "--name", "Hire me");
+  run("find", "role", "button", "click", "--name", "Tutup detail proyek");
+  run("find", "role", "link", "click", "--name", "More Projects");
+  run("wait", "--text", "Work Archive");
+  run("wait", "--text", "Liputan Foto Jurnalistik");
+  run("find", "role", "link", "click", "--name", "Hire Me!");
   run("wait", "--url", "**/#contact");
   run("open", new URL("admin/", baseUrl).toString());
   run("wait", "--text", "Buat token GitHub");

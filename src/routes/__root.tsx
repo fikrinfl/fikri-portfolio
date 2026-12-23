@@ -11,9 +11,9 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Explore Fikri Naufal’s design, motion graphics, photography and video projects from 2021 to 2026.",
+          "Portfolio Nurul Iman Fikri Naufal — video, motion, fotografi, dan desain. Karya terpilih 2021–2026.",
       },
-      { title: "Fikri Naufal — Design, Motion, Photography & Video" },
+      { title: "Fikri Naufal — Video, Motion, Desain & Fotografi" },
     ],
     links: [
       {
@@ -28,7 +28,7 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="id">
       <head>
         <HeadContent />
       </head>

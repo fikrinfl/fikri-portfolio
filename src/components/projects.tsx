@@ -71,9 +71,7 @@ export function Projects({
           ? "1 project shown"
           : `${shown.length} projects shown`}
       </p>
-      {!shown.length && (
-        <p>No projects match this filter. Choose another category.</p>
-      )}
+      {!shown.length && <p>No projects in this category.</p>}
       <div className={archive ? "project-list" : "project-grid"}>
         {shown.map((project, index) => (
           <button
@@ -159,7 +157,7 @@ function ProjectDialog({
         <div className="dialog-top">
           <p className="eyebrow">[ {project.category} ]</p>
           <button
-            aria-label="Close project"
+            aria-label="Tutup detail proyek"
             className="dialog-close"
             onClick={() => dialogRef.current?.close()}
             type="button"

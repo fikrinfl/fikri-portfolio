@@ -180,7 +180,7 @@ export function Home() {
             download
             href={asset("assets/Fikri-Naufal.pdf")}
           >
-            Download résumé
+            Download Resume
           </a>
           <footer data-section="footer">
             <span>
