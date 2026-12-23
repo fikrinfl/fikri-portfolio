@@ -180,24 +180,24 @@ export function Home() {
             download
             href={asset("assets/Fikri-Naufal.pdf")}
           >
-            Download Resume
+            Download résumé
           </a>
+          <footer data-section="footer">
+            <span>
+              © {new Date().getFullYear()} {footer.copyrightName}
+            </span>
+            <a href="#home">{footer.topLink}</a>
+            <a
+              href={
+                import.meta.env.VITE_ADMIN_URL ||
+                `${import.meta.env.BASE_URL}admin/`
+              }
+            >
+              {footer.adminLink}
+            </a>
+          </footer>
         </section>
       </main>
-      <footer {...section("footer")}>
-        <span>
-          © {new Date().getFullYear()} {footer.copyrightName}
-        </span>
-        <a href="#home">{footer.topLink}</a>
-        <a
-          href={
-            import.meta.env.VITE_ADMIN_URL ||
-            `${import.meta.env.BASE_URL}admin/`
-          }
-        >
-          {footer.adminLink}
-        </a>
-      </footer>
     </div>
   );
 }

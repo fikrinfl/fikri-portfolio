@@ -26,7 +26,7 @@ export function Header({
       { threshold: 0.12 }
     );
     for (const heading of document.querySelectorAll(
-      ".intro p,.work-panel h2,.history h2,.contact h2,.more"
+      ".intro p,.history h2"
     )) {
       observer.observe(heading);
     }

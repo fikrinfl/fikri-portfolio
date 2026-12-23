@@ -2,15 +2,15 @@
   "header": {
     "brand": "Fikri Naufal",
     "nav": {
-      "work": "My Works",
+      "work": "Work archive",
       "about": "About",
-      "contact": "Hire Me!"
+      "contact": "Hire me"
     },
     "availability": "Based in Bandung · Open to collaborations"
   },
   "hero": {
-    "cta": "More Projects",
-    "description": "A curated collection of selected works spanning social media design, motion design, video editing, photography, and videography, developed through professional collaborations and personal creative practices.",
+    "cta": "View all projects",
+    "description": "I’m a designer, photographer and video editor based in Bandung. I make social campaigns, motion graphics and short films.",
     "eyebrow": "Portfolio.",
     "title": ["Fikri Naufal"],
     "period": "Portfolio · 2021—2026",
@@ -19,10 +19,10 @@
     "imageCaption": ["DLH Jakarta", "Design · Motion · Video", "2024—2026"]
   },
   "intro": {
-    "accent": "A multidisciplinary creative exploring the intersection of design, communication, and visual storytelling. With a background in Communication and experience spanning graphic design, motion design, video production, and photography, his practice focuses on transforming ideas into meaningful visual experiences through creative exploration and purposeful design.",
+    "accent": "I studied journalism in Bandung, where I learned to tell stories through photographs. Today I work with studios, public agencies and independent brands. Sometimes that means explaining air pollution through animation. Other times it means capturing a live show in a single evening.",
     "eyebrow": "Practice",
     "practice": ["Video & editing", "Motion design", "Photography & design"],
-    "title": "My name is Nurul Iman Fikri Naufal."
+    "title": "I’m Nurul Iman Fikri Naufal."
   },
   "featured": {
     "eyebrow": "Selected work",
@@ -33,30 +33,33 @@
   },
   "work": {
     "filters": {
-      "all": "All Work",
-      "design": "Designer",
-      "video": "Photo & Video",
+      "all": "All work",
+      "design": "Design",
+      "video": "Photo & video",
       "motion": "Motion"
     },
     "note": "Select a project to explore my role and the team’s work.",
-    "title": ["A treasure trove of ideas,", "inspiration & references"],
-    "subtitle": "Work Archive",
+    "title": ["Selected projects"],
+    "subtitle": "Work archive",
     "detailsLabel": "View details"
   },
   "about": {
-    "eyebrow": "Experiences",
+    "eyebrow": "Experience",
     "title": ["Fikri,", "in focus."],
     "description": "I’m Nurul Iman Fikri Naufal, a journalism graduate from UIN Sunan Gunung Djati Bandung. My practice spans social media design, motion, video production, and photography, across studio and freelance projects.",
     "facts": [
       {
         "label": "2019–2024",
-        "lines": ["UIN Sunan Gunung Djati Bandung", "Communication Journalism"]
+        "lines": [
+          "UIN Sunan Gunung Djati Bandung",
+          "Communication studies · Journalism"
+        ]
       }
     ]
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": ["Hire Me!"],
+    "title": ["Hire me"],
     "socialLabel": "Find me online",
     "socials": [
       {

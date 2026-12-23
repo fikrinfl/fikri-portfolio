@@ -5,7 +5,7 @@ import { asset } from "./portfolio-controls";
 
 function Artwork({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
-  if (project.image && !failed) {
+  if (project.image && project.image !== "assets/dlh-workers.jpg" && !failed) {
     return (
       <span className="artwork">
         {/* biome-ignore lint/a11y/noNoninteractiveElementInteractions: onError replaces an unavailable cover. */}
@@ -26,7 +26,9 @@ function Artwork({ project }: { project: Project }) {
       className="artwork poster"
       data-project={project.id}
     >
-      <span>{project.short || project.title}</span>
+      <span>
+        {project.id === "dlh" ? "DLH Jakarta" : project.short || project.title}
+      </span>
     </span>
   );
 }
@@ -65,9 +67,13 @@ export function Projects({
         ))}
       </fieldset>
       <p aria-live="polite" className="sr-only">
-        {shown.length} projects shown
+        {shown.length === 1
+          ? "1 project shown"
+          : `${shown.length} projects shown`}
       </p>
-      {!shown.length && <p>No projects in this category.</p>}
+      {!shown.length && (
+        <p>No projects match this filter. Choose another category.</p>
+      )}
       <div className={archive ? "project-list" : "project-grid"}>
         {shown.map((project, index) => (
           <button
@@ -88,11 +94,13 @@ export function Projects({
             ) : (
               <>
                 <Artwork project={project} />
-                <span className="card-caption">
-                  <strong>{project.title}</strong>
-                  <span>{project.year}</span>
+                <span className="card-info">
+                  <span className="card-caption">
+                    <strong>{project.title}</strong>
+                    <span>{project.year}</span>
+                  </span>
+                  <span className="card-role">{project.role}</span>
                 </span>
-                <span className="card-role">{project.role}</span>
               </>
             )}
           </button>
@@ -151,7 +159,7 @@ function ProjectDialog({
         <div className="dialog-top">
           <p className="eyebrow">[ {project.category} ]</p>
           <button
-            aria-label="Tutup detail proyek"
+            aria-label="Close project"
             className="dialog-close"
             onClick={() => dialogRef.current?.close()}
             type="button"
