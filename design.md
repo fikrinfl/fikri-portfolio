@@ -16,7 +16,7 @@ Navigasi mengecil menjadi kapsul setelah pengunjung menggulir 68 px. Showcase me
 | Hero desktop | Rasio 16∶9, gutter 7,55vw, potret 41,93vw, ukuran nama 26,476vw |
 | Panel | Radius hingga 35 px dan bayangan 0 4px 35px #0000001a |
 | Layar hingga 760 px | Potret lebih tinggi, kartu satu kolom, kontak bertumpuk |
-| Gerak | Teks beralih dari blur ke fokus selama 850 ms. Preferensi reduced motion menonaktifkan efek |
+| Gerak | Teks beralih dari blur ke fokus selama 760 ms. Preferensi reduced motion menonaktifkan efek |
 
 Font, lisensi dan aset berada di [public/assets](public/assets/). [Token](replica/design/tokens.json) diubah menjadi CSS dengan `node replica/design/generate.mjs`. Lihat [spesifikasi komponen](replica/design/components.md) dan [hasil pengukuran kontras](replica/design/contrast.txt).
 
@@ -34,4 +34,4 @@ Build produksi menghasilkan HTML statis untuk beranda dan arsip. Pemeriksaan Typ
 
 [Preview offline](preview.html) memuat aset lokal dan menggunakan fragmen #myworks untuk arsip. Versi aplikasi memakai rute TanStack dan menyertakan dashboard admin.
 
-Pada lebar hingga 1024 px, foto memenuhi lebar dan tinggi layar di belakang navbar dengan object-fit cover. Crop mengikuti rasio layar. Efek blur-ke-fokus mengikuti masuknya judul ke viewport pada browser yang mendukung animasi berbasis scroll. Navigasi sosial berada rata kiri di baris terbawah panel Hire Me, bersebelahan dengan Download Resume. Hover tautan menggunakan perubahan opasitas.
+Pada lebar hingga 1024 px, foto memenuhi lebar dan tinggi layar di belakang navbar dengan object-fit cover. Crop mengikuti rasio layar. Judul dan pengantar muncul sekali saat memasuki viewport, dengan transisi blur, opasitas, dan posisi vertikal. Navigasi sosial berada rata kiri di baris terbawah panel Hire Me, bersebelahan dengan Download Resume. Tombol terangkat 2 px saat hover dan mengecil ke 98% saat ditekan. Roda mouse bertakik menggunakan interpolasi berbasis waktu lewat requestAnimationFrame agar durasinya konsisten pada 60 dan 120 Hz. Sentuhan dan trackpad memakai inersia browser. Preferensi reduced motion menonaktifkan efek tersebut.
