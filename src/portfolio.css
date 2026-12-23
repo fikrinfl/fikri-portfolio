@@ -108,10 +108,8 @@
   width: min(77%, 1100px);
   padding: 7px 9px 7px 22px;
   font-size: 17px;
-  background: color-mix(in srgb, var(--section-background) 84%, transparent);
+  background: color-mix(in srgb, var(--section-background) 94%, transparent);
   box-shadow: var(--shadow-float);
-  /* biome-ignore lint/suspicious/useBaseline: Translucent background also works without blur. */
-  backdrop-filter: blur(18px);
 }
 .compact .hire {
   padding: 0 1.35em;
@@ -257,20 +255,20 @@
 .project-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 3vw 1.4vw;
   grid-auto-rows: 1fr;
+  gap: 3vw 1.4vw;
 }
 .project-open {
   min-width: 0;
   text-align: left;
 }
 .project-grid .project-open {
+  position: relative;
   display: flex;
   flex-direction: column;
-  position: relative;
+  grid-column: span 5;
   overflow: hidden;
   border-radius: var(--round);
-  grid-column: span 5;
   box-shadow: 0 5px 22px #17112f20;
 }
 .project-grid .project-open:where(:nth-child(4n + 2), :nth-child(4n + 3)) {
@@ -353,10 +351,10 @@
   background: #4629b7;
 }
 .card-caption {
-  align-self: stretch;
   display: flex;
   gap: 1em;
   align-items: baseline;
+  align-self: stretch;
   justify-content: space-between;
   margin: 0 0 0.3em;
 }
@@ -403,12 +401,12 @@
   grid-template-columns: 60% 40%;
   row-gap: 2em;
   padding: 4vw 7.2vw 2.5vw;
+  margin-bottom: clamp(24px, 4vw, 70px);
   font-size: max(17px, 1.41vw);
+  border-radius: var(--round);
   box-shadow:
     0 8px 35px #00000030,
     var(--shadow-panel);
-  margin-bottom: clamp(24px, 4vw, 70px);
-  border-radius: var(--round);
 }
 .contact h2 {
   font-size: 6.22vw;
@@ -502,8 +500,6 @@ html:has(dialog[open]) {
 }
 .project-dialog::backdrop {
   background: #0f0e316b;
-  /* biome-ignore lint/suspicious/useBaseline: Translucent background also works without blur. */
-  backdrop-filter: blur(8px);
 }
 .dialog-inner {
   padding: 0 clamp(20px, 3vw, 42px) 2em;
@@ -602,9 +598,7 @@ html:has(dialog[open]) {
   .compact .hire {
     padding: 0 12px;
   }
-  .opening {
-    height: 125vw;
-  }
+
   .portrait {
     inset: 70px auto 0 0;
     width: 68%;
@@ -767,6 +761,23 @@ html:has(dialog[open]) {
     object-position: center 22%;
   }
 }
+@media (max-width: 760px) and (max-aspect-ratio: 1 / 1) {
+  .opening {
+    min-height: 110vw;
+  }
+}
+@media (max-width: 760px) and (orientation: landscape) {
+  .folio {
+    top: 20vw;
+    font-size: 6vw;
+  }
+  .description {
+    top: 14vw;
+    left: 60%;
+    width: 37%;
+    font-size: 2.35vw;
+  }
+}
 @media (max-width: 760px) {
   .contact {
     display: grid;
@@ -789,38 +800,44 @@ html:has(dialog[open]) {
 
 .portfolio .contact footer {
   grid-column: 1 / -1;
-  margin: 4vw 0 0;
   padding: 1.6em 0 0;
+  margin: 4vw 0 0;
   border-top: 1px solid #ffffff55;
 }
 .work-panel .more {
-  background: var(--color-accent);
-  color: white;
-  border-radius: 999px;
   padding: 0.78em 1.6em;
   font-size: clamp(20px, 2vw, 36px);
+  color: white;
+  background: var(--color-accent);
+  border-radius: 999px;
 }
+/* Draw soft glyphs in the section ink without filtering a composited layer. */
 .portfolio :is(.folio, .description, .intro p) {
-  filter: blur(var(--softness, 0.055em));
-  transition: filter 400ms ease;
+  --softness: 0.09em;
+  color: transparent;
+  text-shadow: 0 0 var(--softness) var(--section-text);
 }
 .portfolio .folio {
-  --softness: 0.085em;
+  --softness: 0.14em;
 }
 .portfolio .filters button[aria-pressed="false"]:not(:hover, :focus-visible) {
-  filter: blur(0.055em);
+  color: transparent;
+  text-shadow: 0 0 0.09em var(--section-muted);
 }
 @keyframes focus-copy {
   from {
-    filter: blur(9px);
+    color: transparent;
+    text-shadow: 0 0 14px var(--section-text);
     opacity: 0.35;
   }
   64% {
-    filter: blur(0);
+    color: transparent;
+    text-shadow: 0 0 0 var(--section-text);
     opacity: 1;
   }
   to {
-    filter: blur(var(--softness, 0px));
+    color: transparent;
+    text-shadow: 0 0 var(--softness, 0px) var(--section-text);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -828,8 +845,8 @@ html:has(dialog[open]) {
     :is(.opening h1, .archive h1, .folio, .description, .copy-visible) {
     animation: focus-copy 1.3s cubic-bezier(0.22, 0.7, 0.25, 1);
   }
-  .portfolio :is(.description, .intro p) {
-    --softness: 0.055em;
+  .portfolio :is(.folio, .description, .intro p) {
+    transition: text-shadow 400ms ease;
   }
   .portfolio
     .project-grid
@@ -839,7 +856,8 @@ html:has(dialog[open]) {
   .portfolio
     :is(.filters button, .project-open, .dialog-close, .resume, .more, .hire) {
     transition:
-      filter 300ms ease,
+      text-shadow 300ms ease,
+      color 300ms ease,
       transform 300ms var(--motion-ease),
       background-color 210ms ease,
       opacity 210ms ease;
@@ -872,7 +890,7 @@ html:has(dialog[open]) {
 
 .portfolio :is(.folio, .description, .intro p):hover {
   --softness: 0px;
-  filter: blur(0);
+  text-shadow: 0 0 0 var(--section-text);
 }
 
 .record > span {
@@ -882,24 +900,22 @@ html:has(dialog[open]) {
   position: absolute;
   inset: auto 12px 12px;
   padding: clamp(12px, 1.35vw, 24px);
-  border-radius: 18px;
+  color: var(--color-accent);
   background: linear-gradient(
     145deg,
-    rgb(255 255 255 / 82%),
-    rgb(255 255 255 / 50%)
+    rgb(255 255 255 / 94%),
+    rgb(255 255 255 / 79%)
   );
   border: 1px solid #ffffffb8;
+  border-radius: 18px;
   box-shadow:
     0 6px 22px #17204028,
     inset 0 1px 1px #ffffffdf;
-  /* biome-ignore lint/suspicious/useBaseline: The translucent surface works without backdrop blur. */
-  backdrop-filter: blur(18px) saturate(145%);
-  color: var(--color-accent);
 }
 @media (hover: hover) and (pointer: fine) {
   .project-grid .project-open:not(:hover, :focus-visible) .card-info {
+    text-shadow: 0 0 4px var(--color-accent);
     opacity: 0;
-    filter: blur(3px);
     transform: translateY(6px);
   }
 }
@@ -907,12 +923,36 @@ html:has(dialog[open]) {
   .card-info {
     transition:
       opacity 240ms ease,
-      filter 280ms ease,
+      text-shadow 280ms ease,
       transform 280ms var(--motion-ease);
   }
 }
 @media (hover: none), (pointer: coarse) {
   .project-grid .poster {
     padding-bottom: 140px;
+  }
+}
+@media (max-width: 380px) {
+  .contact {
+    grid-template-columns: max-content minmax(0, 1fr);
+    padding-inline: 5vw;
+  }
+  .contact .resume {
+    justify-self: end;
+    padding-inline: 0.7em;
+    font-size: 16px;
+    text-align: center;
+  }
+  .nav,
+  .nav.compact {
+    gap: 0.65em;
+    font-size: 14px;
+  }
+}
+@media (forced-colors: active) {
+  .portfolio :is(.folio, .description, .intro p, .filters button) {
+    color: CanvasText;
+    text-shadow: none;
+    animation: none;
   }
 }
