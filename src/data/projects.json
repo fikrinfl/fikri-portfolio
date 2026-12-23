@@ -8,9 +8,9 @@
       "motion",
       "design"
     ],
-    "category": "Studio · komunikasi publik",
-    "role": "Full-time Creative Designer · AJAG Studio / DLH DKI Jakarta",
-    "work": "Desain media sosial, motion design untuk Reels, dan editing video. Materi membahas polusi udara dan pengelolaan sampah.",
+    "category": "Studio · public communication",
+    "role": "Creative Designer · AJAG Studio / DLH DKI Jakarta",
+    "work": "Social media design, motion design untuk Reels, dan video editing. Materi membahas polusi udara dan pengelolaan sampah.",
     "featured": true,
     "image": "assets/dlh-workers.jpg",
     "links": []
@@ -26,9 +26,9 @@
       "design",
       "photo"
     ],
-    "category": "Studio · pendidikan",
+    "category": "Studio · education",
     "role": "Social Media Team Officer · AJAG Studio / Kemendiktisaintek",
-    "work": "Desain media sosial, dokumentasi acara sebagai fotografer/videografer, editing video, dan motion design untuk Reels."
+    "work": "Social media design, event photography and videography, video editing, dan motion design untuk Reels."
   },
   {
     "id": "erispro",
@@ -41,7 +41,7 @@
     ],
     "category": "Studio · explainer",
     "role": "Motion Graphic Explainer · AJAG Studio / LPDP",
-    "work": "Motion graphic design dan art direction."
+    "work": "Motion graphic design and art direction."
   },
   {
     "id": "ala",
@@ -115,7 +115,7 @@
     ],
     "category": "Dokumentasi acara",
     "role": "Videografer dan editor",
-    "work": "Shooting dan editing video dokumentasi talkshow/seminar.",
+    "work": "Shooting dan video editing dokumentasi talkshow/seminar.",
     "links": [
       {
         "label": "Lihat publikasi Instagram",
@@ -188,7 +188,7 @@
     ],
     "category": "Dokumentasi acara",
     "role": "Documentation Crew",
-    "work": "Fotografi/videografi, editing video, dan promosi media."
+    "work": "Fotografi/videografi, video editing, dan promosi media."
   },
   {
     "id": "photosjournalism",

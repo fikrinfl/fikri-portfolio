@@ -1,0 +1,25 @@
+  AAA   18.13:1  text                     on bg                   
+  AAA   10.15:1  body                     on bg                   
+  AA     5.74:1  text-muted               on bg                   
+  AAA    8.48:1  accent                   on bg                   
+  AAA    7.68:1  danger                   on bg                   
+  AA     6.50:1  warning                  on bg                   
+  AA     6.57:1  success                  on bg                   
+  AA     6.43:1  rose                     on bg                   
+  AA     6.34:1  sky                      on bg                   
+  AA     6.99:1  violet                   on bg                   
+  PASS   4.38:1  border-input             on bg                   ui
+  AAA   16.76:1  text                     on surface              
+  AAA    9.38:1  body                     on surface              
+  AA     5.31:1  text-muted               on surface              
+  AAA    7.84:1  accent                   on surface              
+  AAA    7.09:1  danger                   on surface              
+  AA     6.00:1  warning                  on surface              
+  AA     6.07:1  success                  on surface              
+  AA     5.94:1  rose                     on surface              
+  AA     5.86:1  sky                      on surface              
+  AA     6.46:1  violet                   on surface              
+  PASS   4.05:1  border-input             on surface              ui
+  AAA    8.48:1  on-accent                on accent               
+
+  23 pairs, 0 failing AA

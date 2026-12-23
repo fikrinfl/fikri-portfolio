@@ -1,0 +1,37 @@
+# Portofolio Fikri Naufal
+
+## Arah visual
+
+Potret monokrom mengisi bagian tengah layar. Nama Fikri Naufal melintasi foto dan menyatu dengan bidang biru di bawahnya. Garis orbit, logo, foto, hierarki teks dan isi kontak berasal dari [artboard NGIPRI IDEAS 2026](https://www.figma.com/design/U3Wt8i5aBvBDwUO9ASEU5n/NGIPRI-IDEAS-2026?node-id=3468-423).
+
+Navigasi mengecil menjadi kapsul setelah pengunjung menggulir 68 px. Showcase memakai dua kartu per baris dengan lebar bergantian dan keterangan di bawah gambar. Kedua pola mengadaptasi [mymind](https://mymind.com/). Arsip bernomor menyandingkan judul serif dan ringkasan pekerjaan mengikuti pola [AJAG Studio](https://ajagstudio.com/work/).
+
+## Sistem visual
+
+| Elemen | Spesifikasi |
+| --- | --- |
+| Warna | Biru #1500FF, putih #FFFFFF, label sekunder #666666 |
+| Overused Grotesk | Navigasi, pengantar, filter, metadata, kontak. Bobot 400–700 |
+| DM Serif Display | Nama, pengalaman, pendidikan dan judul arsip. Bobot 400 |
+| Hero desktop | Rasio 16∶9, gutter 7,55vw, potret 41,93vw, ukuran nama 26,476vw |
+| Panel | Radius hingga 35 px dan bayangan 0 4px 35px #0000001a |
+| Layar hingga 760 px | Potret lebih tinggi, kartu satu kolom, kontak bertumpuk |
+| Gerak | Teks beralih dari blur ke fokus selama 850 ms. Preferensi reduced motion menonaktifkan efek |
+
+Font, lisensi dan aset berada di [public/assets](public/assets/). [Token](replica/design/tokens.json) diubah menjadi CSS dengan `node replica/design/generate.mjs`. Lihat [spesifikasi komponen](replica/design/components.md) dan [hasil pengukuran kontras](replica/design/contrast.txt).
+
+## Karya dan navigasi
+
+- [Beranda](src/routes/index.tsx) menampilkan delapan proyek pertama yang sesuai dengan filter. Photo & Video menggabungkan tag photo dan video.
+- My Works dan More Projects membuka [Work Archive](src/routes/myworks.tsx) di `/fikri-portfolio/myworks/`. Semua 14 proyek mengikuti urutan [inventaris](src/data/projects.json).
+- Kartu dan baris membuka [dialog yang sama](src/components/projects.tsx). Detail mencakup kategori, periode, peran, pekerjaan dan tautan yang tersedia. Enam liputan Photo’s Speak berada di satu entri.
+- Bidang `image` menerima jalur seperti `assets/nama-file.jpg` untuk gambar di `public/assets/`. DLH memakai foto sampul dan potongan papan kampanye. Tiga belas entri lain memakai sampul tipografi sampai gambar karya tersedia.
+- Experiences mengambil empat proyek yang ditunjuk di artboard. Pendidikan dan teks utama berasal dari [konten situs](src/data/site-content.json). Nomor, surel dan alamat mengikuti artboard. [Resume satu halaman](public/assets/Fikri-Naufal.pdf) disusun dari Figma dan inventaris, lalu disimpan sebagai PDF statis.
+
+## Pemeriksaan
+
+Build produksi menghasilkan HTML statis untuk beranda dan arsip. Pemeriksaan TypeScript, Biome pada berkas yang diubah dan tes end-to-end lulus. Pemeriksaan Chrome mencakup desktop 1440 × 1000, ponsel 390 × 844, filter, navigasi, pembukaan dialog, Escape dan pengembalian fokus.
+
+[Preview offline](preview.html) memuat aset lokal dan menggunakan fragmen #myworks untuk arsip. Versi aplikasi memakai rute TanStack dan menyertakan dashboard admin.
+
+Pada lebar hingga 1024 px, foto memenuhi lebar dan tinggi layar di belakang navbar dengan object-fit cover. Crop mengikuti rasio layar. Efek blur-ke-fokus mengikuti masuknya judul ke viewport pada browser yang mendukung animasi berbasis scroll. Navigasi sosial berada rata kiri di baris terbawah panel Hire Me, bersebelahan dengan Download Resume. Hover tautan menggunakan perubahan opasitas.
