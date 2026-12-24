@@ -403,9 +403,22 @@
       "video"
     ],
     "category": "Company profile",
+    "projectType": "Company profile",
+    "workUnder": "",
+    "scope": [],
+    "media": [
+      {
+        "url": "https://www.youtube.com/watch?v=ZqkYGxsIOr0",
+        "image": "assets/uploads/12515e55-5c5e-4623-b254-52678e30ee5d.jpg",
+        "portrait": false
+      }
+    ],
+    "video": true,
     "role": "Video Director dan Assistant Editor",
     "work": "I directed a short film introducing Photo’s Speak and helped edit the final cut.",
-    "featured": false
+    "image": "assets/uploads/169a9a00-d35d-493e-ae03-50334c579c03.mp4",
+    "links": [],
+    "photos": []
   },
   {
     "id": "titiktemu",
@@ -434,7 +447,9 @@
     "scope": [],
     "media": [
       {
-        "url": "https://www.youtube.com/watch?v=El1JiUdm7vs"
+        "url": "https://www.youtube.com/watch?v=El1JiUdm7vs",
+        "image": "assets/uploads/a4b3ec97-3089-4089-980f-3d29a1c1e482.jpg",
+        "portrait": false
       }
     ],
     "role": "Documentation Crew",
