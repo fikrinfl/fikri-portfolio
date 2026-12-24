@@ -45,13 +45,77 @@ export function MediaPreviewButton({
   className?: string;
 }) {
   const link = socialPreview(item.url, true);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  if (
+    link?.name === "YouTube" &&
+    link.embed &&
+    !link.embed.endsWith("/dQbvhQWO-Rs")
+  ) {
+    const source = `${link.embed}?playsinline=1`;
+    const portrait = new URL(link.href).pathname.startsWith("/shorts/");
+    const label = item.alt || link.name;
+    return (
+      <>
+        <button
+          aria-haspopup="dialog"
+          aria-label={`Preview video · ${label}`}
+          className={className}
+          onClick={() => {
+            setOpen(true);
+            dialog.current?.setAttribute("closedby", "any");
+            dialog.current?.showModal();
+          }}
+          type="button"
+        >
+          {children}
+          {className === "media-tile" && (
+            <span aria-hidden="true" className="video-mark">
+              ▶
+            </span>
+          )}
+        </button>
+        <dialog
+          aria-label={label}
+          className="media-preview"
+          data-portrait={portrait}
+          onClose={() => setOpen(false)}
+          ref={dialog}
+        >
+          <div className="video-stage">
+            {open && (
+              <iframe
+                allow="fullscreen; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+                sandbox="allow-scripts allow-same-origin allow-presentation"
+                src={source}
+                title={label}
+              />
+            )}
+          </div>
+          <div className="preview-actions">
+            <button
+              aria-label="Close video"
+              onClick={() => dialog.current?.close()}
+              type="button"
+            >
+              ×
+            </button>
+            <a href={link.href} rel="noopener noreferrer" target="_blank">
+              Open on {link.name} ↗
+            </a>
+          </div>
+        </dialog>
+      </>
+    );
+  }
   return link ? (
     <a
+      aria-label={item.alt || link.name}
       className={className}
       href={link.href}
-      target="_blank"
       rel="noopener noreferrer"
-      aria-label={item.alt || link.name}
+      target="_blank"
     >
       {children}
     </a>

@@ -49,4 +49,4 @@ Warna blur mengikuti warna teks melalui text-shadow. Pada layar hingga 380 px, k
 
 ## Media in project details
 
-The project dialog displays local images directly in the gallery. Selecting linked media opens its source in a new tab. The gallery uses no additional preview dialog or embedded player.
+The project dialog displays local images directly in the gallery. YouTube videos with a play icon open in a preview dialog. Closing the dialog stops the player and returns to the project gallery. Instagram, TikTok, Vimeo and other external links open directly in a new tab.

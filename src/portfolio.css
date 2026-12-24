@@ -1126,45 +1126,79 @@ html:has(dialog[open]) {
 }
 
 .media-preview {
-  width: min(92vw, 960px);
+  margin: auto;
+  width: min(92vw, 980px, 142dvh);
   max-height: 94dvh;
-  padding: clamp(12px, 2vw, 24px);
-  font: 16px / 1.35 var(--font-sans);
-  color: var(--color-accent);
-  background: white;
+  padding: 0;
   border: 0;
   border-radius: 20px;
+  background: white;
+  box-shadow: 0 24px 90px #09063045;
+  font: 16px / 1.25 var(--font-sans);
+  color: var(--color-accent);
+  overscroll-behavior: contain;
 }
 .media-preview::backdrop {
-  background: #10101de0;
+  background: #17152f88;
+  backdrop-filter: blur(9px);
 }
-.media-preview-header {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  overflow-wrap: anywhere;
+.video-stage {
+  aspect-ratio: 16/9;
+  background: black;
 }
-.media-preview-header button {
-  flex: 0 0 44px;
-  height: 44px;
-  font-size: 28px;
-  background: var(--color-surface);
-  border: 0;
-  border-radius: 50%;
+.media-preview[data-portrait="true"] {
+  width: min(94vw, 440px, 56dvh);
 }
-.media-preview :is(iframe, video, img) {
+.media-preview[data-portrait="true"] .video-stage {
+  aspect-ratio: auto;
+  height: min(79dvh, 780px);
+}
+.video-stage iframe {
   display: block;
   width: 100%;
-  height: min(70dvh, 720px);
-  object-fit: contain;
+  height: 100%;
   border: 0;
 }
-.media-preview small {
-  display: block;
-  margin-top: 10px;
-  color: var(--color-body);
+.preview-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+}
+.preview-actions button, .video-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  color: var(--color-accent);
+}
+.preview-actions button {
+  background: #f1f0ff;
+  font-size: 26px;
+}
+.preview-actions a {
+  color: white;
+  background: var(--color-accent);
+  padding: 11px 16px;
+  border-radius: 28px;
+}
+.video-mark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  padding-left: 3px;
+  font-size: 16px;
+  box-shadow: 0 3px 18px #0002;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .media-preview[open] {
+    animation: video-enter 280ms cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes video-enter {
+    from { opacity: 0; transform: translateY(12px) scale(.95); }
+  }
 }
 .dialog-links a,
 .dialog-photo-list a {
