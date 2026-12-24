@@ -313,14 +313,25 @@
       "video"
     ],
     "category": "Freelance · dokumentasi",
+    "projectType": "Freelance · dokumentasi",
+    "workUnder": "",
+    "scope": [],
+    "media": [
+      {
+        "url": "https://www.instagram.com/p/Df6YYb5BprK/",
+        "alt": "Lihat publikasi Instagram"
+      }
+    ],
     "role": "Freelance Documentation Videographer · EudamoniaClo",
     "work": "I filmed the pop-up and edited a recap for Instagram Reels.",
+    "image": "assets/uploads/ac0207c5-dede-47fb-b22c-71efc7f2e8c6.png",
     "links": [
       {
         "label": "Lihat publikasi Instagram",
         "url": "https://www.instagram.com/p/Df6YYb5BprK/"
       }
-    ]
+    ],
+    "photos": []
   },
   {
     "id": "mahirtalk",
