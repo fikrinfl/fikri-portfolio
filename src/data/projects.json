@@ -429,9 +429,19 @@
       "photo"
     ],
     "category": "Dokumentasi acara",
+    "projectType": "Dokumentasi acara",
+    "workUnder": "",
+    "scope": [],
+    "media": [
+      {
+        "url": "https://www.youtube.com/watch?v=El1JiUdm7vs"
+      }
+    ],
     "role": "Documentation Crew",
     "work": "I photographed and filmed the event, edited footage, and helped promote it.",
-    "featured": false
+    "image": "assets/uploads/da277746-6131-4b6e-b063-143b28c52dcc.jpg",
+    "links": [],
+    "photos": []
   },
   {
     "id": "photosjournalism",
