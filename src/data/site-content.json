@@ -89,20 +89,20 @@
   "appearance": {
     "header": {
       "background": "#ffffff",
-      "heading": "#1500ff",
-      "text": "#1500ff",
+      "heading": "#000072",
+      "text": "#000072",
       "muted": "#666666",
-      "accent": "#1500ff"
+      "accent": "#000072"
     },
     "hero": {
       "background": "#ffffff",
-      "heading": "#1500ff",
-      "text": "#1500ff",
+      "heading": "#000072",
+      "text": "#000072",
       "muted": "#666666",
-      "accent": "#1500ff"
+      "accent": "#000072"
     },
     "intro": {
-      "background": "#1500ff",
+      "background": "#000072",
       "heading": "#ffffff",
       "text": "#ffffff",
       "muted": "#ffffff",
@@ -110,34 +110,34 @@
     },
     "featured": {
       "background": "#ffffff",
-      "heading": "#1500ff",
-      "text": "#1500ff",
+      "heading": "#000072",
+      "text": "#000072",
       "muted": "#666666",
-      "accent": "#1500ff"
+      "accent": "#000072"
     },
     "work": {
       "background": "#ffffff",
-      "heading": "#1500ff",
-      "text": "#1500ff",
+      "heading": "#000072",
+      "text": "#000072",
       "muted": "#666666",
-      "accent": "#1500ff"
+      "accent": "#000072"
     },
     "journal": {
       "background": "#ffffff",
-      "heading": "#1500ff",
-      "text": "#1500ff",
+      "heading": "#000072",
+      "text": "#000072",
       "muted": "#666666",
-      "accent": "#1500ff"
+      "accent": "#000072"
     },
     "about": {
       "background": "#ffffff",
-      "heading": "#1500ff",
-      "text": "#1500ff",
+      "heading": "#000072",
+      "text": "#000072",
       "muted": "#666666",
-      "accent": "#1500ff"
+      "accent": "#000072"
     },
     "contact": {
-      "background": "#1500ff",
+      "background": "#000072",
       "heading": "#ffffff",
       "text": "#ffffff",
       "muted": "#ffffff",
@@ -145,10 +145,10 @@
     },
     "footer": {
       "background": "#ffffff",
-      "heading": "#1500ff",
-      "text": "#1500ff",
+      "heading": "#000072",
+      "text": "#000072",
       "muted": "#666666",
-      "accent": "#1500ff"
+      "accent": "#000072"
     }
   }
 }

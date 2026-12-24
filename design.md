@@ -10,7 +10,7 @@ Navigasi mengecil menjadi kapsul setelah pengunjung menggulir 68 px. Showcase me
 
 | Elemen | Spesifikasi |
 | --- | --- |
-| Warna | Biru #1500FF, putih #FFFFFF, label sekunder #666666 |
+| Warna | Biru #000072, putih #FFFFFF, label sekunder #666666 |
 | Overused Grotesk | Navigasi, pengantar, filter, metadata, kontak. Bobot 400–700 |
 | DM Serif Display | Nama, pengalaman, pendidikan dan judul arsip. Bobot 400 |
 | Hero desktop | Rasio 16∶9, gutter 7,55vw, potret 41,93vw, ukuran nama 26,476vw |
