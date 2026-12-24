@@ -138,12 +138,19 @@ function RowActions<T>({
 function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
   const list = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
-  const [drag, setDrag] = useState<{ from: number; to: number }>();
-  const offset = useRef(0);
+  const [draggingIndex, setDraggingIndex] = useState(-1);
+  const centers = useRef<number[]>([]);
+  const start = useRef(0);
+  const distance = useRef(0);
+  const rows = useRef<HTMLDivElement[]>([]);
 
   function stop() {
     cancelAnimationFrame(frame.current);
-    setDrag(undefined);
+    for (const row of rows.current) {
+      row.style.removeProperty("translate");
+    }
+    rows.current = [];
+    setDraggingIndex(-1);
   }
 
   useEffect(() => {
@@ -160,27 +167,35 @@ function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
   }, []);
 
   function target(y: number, from: number) {
-    const rows = list.current?.querySelectorAll(".media-row") ?? [];
-    let index = 0;
-    for (const [i, row] of Array.from(rows).entries()) {
-      if (i === from) {
-        continue;
+    const center = centers.current[from] + y + window.scrollY - start.current;
+    let nearest = from;
+    for (const [index, position] of centers.current.entries()) {
+      if (
+        Math.abs(center - position) <
+        Math.abs(center - centers.current[nearest])
+      ) {
+        nearest = index;
       }
-      const bounds = row.getBoundingClientRect();
-      if (y + offset.current < bounds.top + bounds.height / 2) {
-        break;
-      }
-      index += 1;
     }
-    return Math.min(index, media.length - 1);
+    return nearest;
   }
 
   function track(y: number, from: number) {
     cancelAnimationFrame(frame.current);
     const to = target(y, from);
-    setDrag((current) =>
-      current && current.to !== to ? { ...current, to } : current
-    );
+    for (const [index, row] of rows.current.entries()) {
+      let shift = 0;
+      if (from < index && index <= to) {
+        shift = -distance.current;
+      }
+      if (to <= index && index < from) {
+        shift = distance.current;
+      }
+      if (index === from) {
+        shift = y + window.scrollY - start.current;
+      }
+      row.style.translate = `0 ${shift}px`;
+    }
     let step = 0;
     if (y < 64) {
       step = -12;
@@ -206,17 +221,36 @@ function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
           return;
         }
         event.currentTarget.setPointerCapture(event.pointerId);
-        const bounds = event.currentTarget.getBoundingClientRect();
-        offset.current = bounds.top + bounds.height / 2 - event.clientY;
-        setDrag({ from: index, to: index });
+        rows.current = Array.from(
+          list.current?.querySelectorAll<HTMLDivElement>(".media-row") ?? []
+        );
+        centers.current = rows.current.map((row) => {
+          const bounds = row.getBoundingClientRect();
+          return bounds.top + window.scrollY + bounds.height / 2;
+        });
+        distance.current =
+          rows.current[index].offsetHeight +
+          Number.parseFloat(
+            getComputedStyle(list.current as HTMLElement).rowGap
+          );
+        start.current = event.clientY + window.scrollY;
+        setDraggingIndex(index);
       },
       onPointerMove(event: React.PointerEvent<HTMLSpanElement>) {
-        if (drag && event.currentTarget.hasPointerCapture(event.pointerId)) {
+        if (
+          draggingIndex === index &&
+          event.currentTarget.hasPointerCapture(event.pointerId)
+        ) {
           track(event.clientY, index);
         }
       },
       onPointerUp(event: React.PointerEvent<HTMLSpanElement>) {
-        if (!(drag && event.currentTarget.hasPointerCapture(event.pointerId))) {
+        if (
+          !(
+            draggingIndex === index &&
+            event.currentTarget.hasPointerCapture(event.pointerId)
+          )
+        ) {
           return;
         }
         const to = target(event.clientY, index);
@@ -229,20 +263,11 @@ function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
       onPointerCancel: stop,
     };
   }
-  function dropEdge(index: number) {
-    if (!drag || drag.to !== index || drag.from === index) {
-      return;
-    }
-    return drag.from < index ? "after" : "before";
-  }
-  return { list, draggingIndex: drag ? drag.from : -1, handle, dropEdge };
+  return { list, draggingIndex, handle };
 }
 
 export function DetailEditor({ form, patch }: Props) {
-  const { list, draggingIndex, handle, dropEdge } = useMediaDrag(
-    form.media,
-    patch
-  );
+  const { list, draggingIndex, handle } = useMediaDrag(form.media, patch);
   const [link, setLink] = useState("");
   const [error, setError] = useState("");
   const addLink = () => {
@@ -371,7 +396,6 @@ export function DetailEditor({ form, patch }: Props) {
           <div
             className="media-row"
             data-dragging={draggingIndex === index}
-            data-drop={dropEdge(index)}
             key={index}
           >
             <span

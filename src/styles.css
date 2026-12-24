@@ -355,10 +355,22 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
   color: var(--blue);
   background: #eeedff;
 }
-.media-row[data-dragging="true"] { background: var(--color-surface); }
+.insert-media { position: relative; }
+.media-row[data-dragging="true"] {
+  position: relative;
+  z-index: 1;
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+  outline: 2px solid var(--blue);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .insert-media:has([data-dragging="true"]) .media-row[data-dragging="false"] {
+    transition: translate 200ms var(--motion-ease);
+  }
+}
 .media-row[data-dragging="true"] .media-grip { cursor: grabbing; }
-.media-row[data-drop="before"] { box-shadow: 0 -3px var(--blue); }
-.media-row[data-drop="after"] { box-shadow: 0 3px var(--blue); }
+
 .media-row .media-tile { aspect-ratio: 4/5; border-radius: var(--radius-sm); align-self: center; }
 .media-row .media-tile img { height: 100%; object-fit: contain; }
 .media-row .media-platform { font-size: 11px; left: 2px; bottom: 2px; padding: 4px; }
