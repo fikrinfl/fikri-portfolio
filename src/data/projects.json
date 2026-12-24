@@ -182,9 +182,12 @@
       },
       {
         "url": "https://www.instagram.com/reel/ClDo9G6jzm0/"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=PpoQe5ivusk"
       }
     ],
-    "role": "Social Media Team Officer · AJAG Studio / Kemendiktisaintek",
+    "role": "Social Media Officer · AJAG Studio / Kemendiktisaintek",
     "work": "I designed social posts, photographed and filmed events, and edited footage into short videos for prospective graduate students.",
     "links": [],
     "photos": []
@@ -199,8 +202,17 @@
       "design"
     ],
     "category": "Studio · explainer",
-    "role": "Explainer Motion Graphics Designer · AJAG Studio / LPDP",
-    "work": "I set the visual direction and animated an explainer for LPDP’s eRISPRO program."
+    "projectType": "Motion Graphic Explainer",
+    "workUnder": "LPDP / AJAG Studio",
+    "scope": [
+      "Creative Director",
+      "Motion Graphic Designer"
+    ],
+    "media": [],
+    "role": "Motion Graphic Explainer",
+    "work": "I set the visual direction and animated an explainer for LPDP’s eRISPRO program.",
+    "links": [],
+    "photos": []
   },
   {
     "id": "ala",
