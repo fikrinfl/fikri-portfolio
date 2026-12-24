@@ -113,7 +113,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .form-check input { width: 17px; height: 17px; accent-color: var(--admin-blue); }
 .form-footer { justify-content: end; margin-top: 22px; }
 .admin-project-list { border-top: 1px solid var(--color-border); }
-.admin-project { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 18px; min-height: 100px; padding: 17px 0; border-bottom: 1px solid var(--color-border); }
+.admin-project { display: grid; grid-template-columns: 30px 32px minmax(0, 1fr) auto; align-items: center; gap: 18px; min-height: 100px; padding: 17px 0; border-bottom: 1px solid var(--color-border); }
 .admin-project-index { align-self: start; padding-top: 4px; color: var(--admin-blue); font-size: 14px; font-weight: 700; }
 .admin-project-copy p { margin: 0 0 5px; color: var(--color-text-muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
 .admin-project-copy h3 { margin: 0; font-size: clamp(1.05rem, 2vw, 1.45rem); font-weight: 600; letter-spacing: -0.035em; }
@@ -130,8 +130,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
   .admin-heading h1 { margin-top: 14px; }
   .admin-toolbar { align-items: start; flex-direction: column; }
   .admin-actions { width: 100%; }
-  .admin-project { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
-  .admin-project-actions { grid-column: 2; }
+  .admin-project { grid-template-columns: 30px 24px minmax(0, 1fr); gap: 10px; }
+  .admin-project-actions { grid-column: 3; }
   .admin-publish-bottom { align-items: start; flex-direction: column; }
   .admin-footer { align-items: start; flex-direction: column; }
 }
@@ -351,12 +351,12 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
   height: 24px;
   background: radial-gradient(circle, currentColor 1.5px, transparent 2px) 0 0 / 6px 8px;
 }
-.media-grip:hover, .media-row[data-dragging="true"] .media-grip {
+.media-grip:hover, :is(.media-row,.admin-project)[data-dragging="true"] .media-grip {
   color: var(--blue);
   background: #eeedff;
 }
 .insert-media { position: relative; }
-.media-row[data-dragging="true"] {
+:is(.media-row,.admin-project)[data-dragging="true"] {
   position: relative;
   z-index: 1;
   background: white;
@@ -365,18 +365,18 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
   outline: 2px solid var(--blue);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .insert-media:has([data-dragging="true"]) .media-row[data-dragging="false"] {
+  :is(.insert-media,.admin-project-list):has([data-dragging="true"]) [data-dragging="false"] {
     transition: translate 200ms var(--motion-ease);
   }
 }
-.media-row[data-dragging="true"] .media-grip { cursor: grabbing; }
+:is(.media-row,.admin-project)[data-dragging="true"] .media-grip { cursor: grabbing; }
 
 .media-row .media-tile { aspect-ratio: 4/5; border-radius: var(--radius-sm); align-self: center; }
 .media-row .media-tile img { height: 100%; object-fit: contain; }
 .media-row .media-platform { font-size: 11px; left: 2px; bottom: 2px; padding: 4px; }
 .media-row .media-unavailable { font-size: 13px; text-align: center; }
 .media-fields { display: grid; gap: 8px; overflow-wrap: anywhere; }
-.media-fields a { color: var(--blue); }
+.media-fields > button { color: var(--blue); background: none; border: 0; text-align: left; overflow-wrap:anywhere; padding:0; }
 .media-fields .upload-control label { font-size: 13px; min-height: 32px; padding: 5px 10px; }
 .project-form [role=alert] { color: var(--color-danger); }
 .form-footer { position: sticky; bottom: 0; padding-block: 12px; border-top: 1px solid var(--studio-line); background: white; }

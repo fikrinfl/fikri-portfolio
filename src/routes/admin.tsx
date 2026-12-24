@@ -4,6 +4,7 @@ import {
   PageContentDashboardPanel,
   ProjectDashboardPanel,
 } from "../components/dashboard-panels";
+import { reorder } from "../components/showcase-editor";
 import type { AdminUser, ContentKind } from "../data/admin-api";
 import {
   authenticateAdmin,
@@ -112,16 +113,13 @@ function useProjectDraft(
     setDeleteCandidate(null);
   };
 
-  const moveProject = (id: string, direction: -1 | 1) => {
+  const moveProject = (id: string, target: number) => {
     setProjects((current) => {
       const index = current.findIndex((item) => item.id === id);
-      const target = index + direction;
       if (index < 0 || target < 0 || target >= current.length) {
         return current;
       }
-      const list = [...current];
-      [list[index], list[target]] = [list[target], list[index]];
-      return list;
+      return reorder(current, index, target);
     });
     setNotice("Urutan proyek diperbarui di draf.");
   };

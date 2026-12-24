@@ -5,7 +5,7 @@ import type { Project } from "../data/projects";
 import type { SectionId, SiteContent } from "../data/site-content";
 import { sectionLabels } from "../data/site-content";
 import { ProjectDialog } from "./projects";
-import { CoverEditor, DetailEditor } from "./showcase-editor";
+import { CoverEditor, DetailEditor, useRowDrag } from "./showcase-editor";
 import type { PatchSiteContent } from "./site-content-editor";
 import { SiteContentEditor } from "./site-content-editor";
 
@@ -43,7 +43,7 @@ export function ProjectDashboardPanel({
   busy: boolean;
   preview: boolean;
   content: SiteContent;
-  onMove: (id: string, direction: -1 | 1) => void;
+  onMove: (id: string, target: number) => void;
   deleteCandidate: Project | null;
   editingId: string | null;
   form: ProjectForm | null;
@@ -58,6 +58,11 @@ export function ProjectDashboardPanel({
   onSetForm: React.Dispatch<React.SetStateAction<ProjectForm | null>>;
   projects: Project[];
 }) {
+  const { list, draggingIndex, handle } = useRowDrag(
+    projects.length,
+    (from, to) => onMove(projects[from].id, to),
+    busy
+  );
   const [showModal, setShowModal] = useState(false);
   const patch = (values: Partial<ProjectForm>) =>
     onSetForm((current) => current && { ...current, ...values });
@@ -66,15 +71,18 @@ export function ProjectDashboardPanel({
     tags: form.tags.split(",").map((t) => t.trim()),
     title: form.title || "Judul proyek",
   };
-  const visibleProjects = draft
-    ? [draft, ...projects.filter((p) => p.id !== editingId)]
-    : projects;
+  let visibleProjects = projects;
+  if (draft) {
+    visibleProjects = editingId
+      ? projects.map((p) => (p.id === editingId ? draft : p))
+      : [draft, ...projects];
+  }
   return (
     <section aria-labelledby="projects-title" className="admin-editor">
       <div className="studio-editor-toolbar">
         <div>
           <h2 id="projects-title">Showcase Karya</h2>
-          <p>Delapan karya pertama tampil di beranda.</p>
+          <p>Seret pegangan untuk mengatur urutan semua karya di beranda.</p>
         </div>
         {!form && (
           <div className="admin-actions">
@@ -411,9 +419,19 @@ export function ProjectDashboardPanel({
 
           {!form && (
             <>
-              <div className="admin-project-list">
+              <div className="admin-project-list" ref={list}>
                 {projects.map((project, index) => (
-                  <article className="admin-project" key={project.id}>
+                  <article
+                    className="admin-project"
+                    data-dragging={draggingIndex === index}
+                    key={project.id}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="media-grip"
+                      title="Seret untuk mengatur urutan"
+                      {...handle(index)}
+                    />
                     <span className="admin-project-index">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -434,7 +452,7 @@ export function ProjectDashboardPanel({
                         aria-label={`Naikkan urutan ${project.title}`}
                         className="admin-secondary"
                         disabled={busy || index === 0}
-                        onClick={() => onMove(project.id, -1)}
+                        onClick={() => onMove(project.id, index - 1)}
                         type="button"
                       >
                         ↑
@@ -443,7 +461,7 @@ export function ProjectDashboardPanel({
                         aria-label={`Turunkan urutan ${project.title}`}
                         className="admin-secondary"
                         disabled={busy || index === projects.length - 1}
-                        onClick={() => onMove(project.id, 1)}
+                        onClick={() => onMove(project.id, index + 1)}
                         type="button"
                       >
                         ↓

@@ -219,6 +219,7 @@
 .work-panel {
   padding: 3.75vw 1.56vw 3.3vw;
   text-align: center;
+  scroll-margin-top: 110px;
   box-shadow: var(--shadow-panel);
 }
 .work-panel h2,
@@ -245,7 +246,7 @@
   font-weight: 500;
   letter-spacing: -0.04em;
 }
-.filters button:is(:hover, [aria-pressed="true"]) {
+.filters button:where(:hover, [aria-pressed="true"]) {
   color: var(--section-heading);
 }
 .filters button[aria-pressed="true"] {
@@ -369,7 +370,7 @@
 .card-role {
   display: block;
   margin: 0;
-  color: var(--section-muted);
+  color: inherit;
 }
 .portfolio .more {
   display: inline-block;
@@ -696,11 +697,13 @@ html:has(dialog[open]) {
 .dialog-photo-list li {
   width: 100%;
 }
-.dialog-photo-list a {
+.dialog-photo-list button {
   display: flex;
   gap: 1em;
   justify-content: space-between;
+  width: 100%;
   padding: 0.65em 0;
+  text-align: left;
   border-top: 1px solid var(--color-border);
 }
 .dialog-photo-list span {
@@ -866,7 +869,7 @@ html:has(dialog[open]) {
   .dialog-photo-list span {
     max-width: none;
   }
-  .dialog-photo-list a {
+  .dialog-photo-list button {
     display: grid;
     gap: 0.25em;
   }
@@ -1063,38 +1066,46 @@ html:has(dialog[open]) {
 .record > span {
   white-space: nowrap;
 }
+.project-grid .project-open::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: rgb(12 14 36 / 52%);
+}
 .card-info {
   position: absolute;
-  inset: auto 12px 12px;
-  padding: clamp(12px, 1.35vw, 24px);
-  color: var(--color-accent);
-  background: linear-gradient(
-    145deg,
-    rgb(255 255 255 / 94%),
-    rgb(255 255 255 / 79%)
-  );
-  border: 1px solid #ffffffb8;
-  border-radius: 18px;
-  box-shadow:
-    0 6px 22px #17204028,
-    inset 0 1px 1px #ffffffdf;
+  inset: auto 0 0;
+  z-index: 1;
+  padding: clamp(18px, 2vw, 36px);
+  color: #ffffff;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 18%);
+}
+@media (min-width: 761px) and (hover: hover) and (pointer: fine) {
+  .project-grid .project-open:is(:hover, :focus-visible) .artwork {
+    filter: blur(1.25px);
+  }
 }
 @media (hover: hover) and (pointer: fine) {
+  .project-grid .project-open:not(:hover, :focus-visible)::after,
   .project-grid .project-open:not(:hover, :focus-visible) .card-info {
-    text-shadow: 0 0 4px var(--color-accent);
     opacity: 0;
-    transform: translateY(6px);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .project-grid .artwork {
+    transition: filter 260ms ease;
+  }
+  .project-grid .project-open::after,
   .card-info {
-    transition:
-      opacity 240ms ease,
-      text-shadow 280ms ease,
-      transform 280ms var(--motion-ease);
+    transition: opacity 220ms ease;
   }
 }
 @media (hover: none), (pointer: coarse) {
+  .project-grid .project-open::after {
+    background: linear-gradient(transparent 15%, rgb(12 14 36 / 80%));
+  }
   .project-grid .poster {
     padding-bottom: 140px;
   }
@@ -1112,4 +1123,58 @@ html:has(dialog[open]) {
     text-shadow: none;
     animation: none;
   }
+}
+
+.media-preview {
+  width: min(92vw, 960px);
+  max-height: 94dvh;
+  padding: clamp(12px, 2vw, 24px);
+  font: 16px / 1.35 var(--font-sans);
+  color: var(--color-accent);
+  background: white;
+  border: 0;
+  border-radius: 20px;
+}
+.media-preview::backdrop {
+  background: #10101de0;
+}
+.media-preview-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+.media-preview-header button {
+  flex: 0 0 44px;
+  height: 44px;
+  font-size: 28px;
+  background: var(--color-surface);
+  border: 0;
+  border-radius: 50%;
+}
+.media-preview :is(iframe, video, img) {
+  display: block;
+  width: 100%;
+  height: min(70dvh, 720px);
+  object-fit: contain;
+  border: 0;
+}
+.media-preview small {
+  display: block;
+  margin-top: 10px;
+  color: var(--color-body);
+}
+.dialog-links button,
+.dialog-photo-list button {
+  color: var(--color-accent);
+}
+button.media-tile {
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+.portfolio button.media-tile {
+  background: var(--color-surface);
 }

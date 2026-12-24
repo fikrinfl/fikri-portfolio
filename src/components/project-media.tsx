@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ProjectMedia } from "../data/projects";
+import type { MediaPreview } from "../data/social-media";
 import { socialPreview } from "../data/social-media";
 import { asset } from "./portfolio-controls";
 
@@ -27,11 +28,129 @@ function useThumbnail(endpoint?: string) {
         }
       })
       .catch(() => {
-        // The provider may block cross-origin requests. The source link stays available.
+        // A blocked thumbnail can still be opened in the embedded player.
       });
     return () => controller.abort();
   }, [endpoint]);
   return preview.endpoint === endpoint ? preview.url : undefined;
+}
+
+export function MediaPreviewButton({
+  item,
+  children,
+  className,
+  thumbnail,
+}: {
+  item: ProjectMedia;
+  children: React.ReactNode;
+  className?: string;
+  thumbnail?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const link = socialPreview(item.url, true);
+  const label = item.alt || link?.name || "Media";
+  return (
+    <>
+      <button
+        aria-haspopup="dialog"
+        aria-label={`Pratinjau ${label}`}
+        className={className}
+        onClick={() => setOpen(true)}
+        type="button"
+      >
+        {children}
+      </button>
+      {open && (
+        <MediaDialog
+          label={label}
+          link={link}
+          onClose={() => setOpen(false)}
+          thumbnail={
+            thumbnail || (item.image ? asset(item.image) : link?.image)
+          }
+        />
+      )}
+    </>
+  );
+}
+
+function MediaDialog({
+  label,
+  link,
+  thumbnail,
+  onClose,
+}: {
+  label: string;
+  link?: MediaPreview;
+  thumbnail?: string;
+  onClose: () => void;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [failed, setFailed] = useState(false);
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    dialog?.showModal();
+  }, []);
+  const frame =
+    link?.embed ||
+    (link?.image || link?.video || thumbnail ? undefined : link?.href);
+  let media = <p>Pratinjau media tidak tersedia.</p>;
+  if (link?.video) {
+    media = (
+      /* biome-ignore lint/a11y/useMediaCaption: The remote video has no separate caption track. */
+      <video aria-label={label} controls playsInline src={link.video} />
+    );
+  } else if (frame) {
+    media = (
+      <iframe
+        allow="fullscreen; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin"
+        sandbox={
+          link?.embed
+            ? "allow-scripts allow-same-origin allow-presentation"
+            : "allow-scripts"
+        }
+        src={frame}
+        title={label}
+      />
+    );
+  } else if (thumbnail && !failed) {
+    media = (
+      /* biome-ignore lint/a11y/noNoninteractiveElementInteractions: Image errors show an inline fallback. */
+      <img
+        alt={label}
+        height="720"
+        onError={() => setFailed(true)}
+        src={thumbnail}
+        width="960"
+      />
+    );
+  }
+  return (
+    <dialog
+      aria-label={label}
+      className="media-preview"
+      onClose={onClose}
+      ref={ref}
+    >
+      <div className="media-preview-header">
+        <strong>{label}</strong>
+        <button
+          aria-label="Tutup pratinjau media"
+          onClick={() => ref.current?.close()}
+          type="button"
+        >
+          ×
+        </button>
+      </div>
+      {media}
+      {frame && (
+        <small>
+          Jika media tidak tampil, penyedia mungkin membatasi pratinjau.
+        </small>
+      )}
+    </dialog>
+  );
 }
 
 export function MediaTile({
@@ -46,29 +165,9 @@ export function MediaTile({
   const src = item.image ? asset(item.image) : (link?.image ?? thumbnail);
   const [failed, setFailed] = useState("");
   const label = item.alt || link?.name || "Gambar proyek";
-  if (link?.video && !item.image && failed !== link.video) {
-    return (
-      <div className="media-tile">
-        {/* biome-ignore lint/a11y/useMediaCaption: External video URLs do not include a separate caption file. */}
-        <video
-          aria-label={label}
-          controls
-          onError={() => setFailed(link.video ?? "")}
-          onLoadedMetadata={({ currentTarget }) => {
-            if (currentTarget.videoHeight) {
-              onRatio?.(currentTarget.videoWidth / currentTarget.videoHeight);
-            }
-          }}
-          playsInline
-          preload="metadata"
-          src={link.video}
-        />
-      </div>
-    );
-  }
   const picture =
     src && failed !== src ? (
-      /* biome-ignore lint/a11y/noNoninteractiveElementInteractions: onError keeps the external link usable if the provider blocks its thumbnail. */
+      /* biome-ignore lint/a11y/noNoninteractiveElementInteractions: onError keeps the preview button usable if the provider blocks its thumbnail. */
       <img
         alt={label}
         decoding="async"
@@ -86,19 +185,17 @@ export function MediaTile({
       />
     ) : (
       <span className="media-unavailable">
-        {link ? `Buka di ${link.name} ↗` : "Gambar tidak tersedia"}
+        {link ? `Pratinjau ${link.name}` : "Gambar tidak tersedia"}
       </span>
     );
-  if (!link) {
-    return <div className="media-tile">{picture}</div>;
-  }
+
   return (
-    <a className="media-tile" href={link.href} rel="noreferrer" target="_blank">
+    <MediaPreviewButton className="media-tile" item={item} thumbnail={src}>
       {picture}
-      {src && src !== failed && (
-        <span className="media-platform">{link.name} ↗</span>
+      {link && src && src !== failed && (
+        <span className="media-platform">{link.name}</span>
       )}
-    </a>
+    </MediaPreviewButton>
   );
 }
 

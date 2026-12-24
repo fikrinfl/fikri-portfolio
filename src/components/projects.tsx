@@ -10,7 +10,7 @@ import type { SiteContent } from "../data/site-content";
 import { galleryItems } from "../data/social-media";
 import { asset } from "./portfolio-controls";
 
-import { Gallery } from "./project-media";
+import { Gallery, MediaPreviewButton } from "./project-media";
 
 export function Artwork({ project }: { project: Project }) {
   const [playVideo, setPlayVideo] = useState(false);
@@ -73,13 +73,12 @@ export function Projects({
   const [selectedId, setSelected] = useState<string | null>(null);
   const selected = projects.find((project) => project.id === selectedId);
   const close = useCallback(() => setSelected(null), []);
-  const matches = projects.filter(
+  const shown = projects.filter(
     (p) =>
       filter === "all" ||
       p.tags.includes(filter) ||
       (filter === "video" && p.tags.includes("photo"))
   );
-  const shown = archive ? matches : matches.slice(0, 8);
   return (
     <>
       <fieldset aria-label="Filter projects" className="filters">
@@ -231,23 +230,21 @@ export function ProjectDialog({
           {project.links
             ?.filter((link) => !media.some((m) => m.url === link.url))
             .map((link) => (
-              <a
-                href={link.url}
+              <MediaPreviewButton
+                item={{ url: link.url, alt: link.label }}
                 key={link.url}
-                rel="noreferrer"
-                target="_blank"
               >
-                {link.label} ↗
-              </a>
+                {link.label}
+              </MediaPreviewButton>
             ))}
         </div>
         <ul className="dialog-photo-list">
           {project.photos?.map((photo) => (
             <li key={photo.url}>
-              <a href={photo.url} rel="noreferrer" target="_blank">
+              <MediaPreviewButton item={{ url: photo.url, alt: photo.title }}>
                 <strong>{photo.title}</strong>
-                <span>{photo.date} ↗</span>
-              </a>
+                <span>{photo.date}</span>
+              </MediaPreviewButton>
             </li>
           ))}
         </ul>

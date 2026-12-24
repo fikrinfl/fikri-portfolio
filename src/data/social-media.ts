@@ -1,6 +1,7 @@
 import type { Project } from "./projects";
 
 export interface MediaPreview {
+  embed?: string;
   endpoint?: string;
   href: string;
   image?: string;
@@ -35,6 +36,7 @@ function youtube(url: URL, host: string): MediaPreview | undefined {
     return {
       href: url.href,
       name: "YouTube",
+      embed: `https://www.youtube-nocookie.com/embed/${id}`,
       image: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
     };
   }
@@ -56,7 +58,16 @@ function drive(url: URL): MediaPreview | undefined {
   if (key) {
     thumbnail.searchParams.set("resourcekey", key);
   }
-  return { href: url.href, name: "Google Drive", image: thumbnail.href };
+  const embed = new URL(`https://drive.google.com/file/d/${id}/preview`);
+  if (key) {
+    embed.searchParams.set("resourcekey", key);
+  }
+  return {
+    href: url.href,
+    name: "Google Drive",
+    image: thumbnail.href,
+    embed: embed.href,
+  };
 }
 
 function instagram(url: URL): MediaPreview | undefined {
@@ -68,6 +79,7 @@ function instagram(url: URL): MediaPreview | undefined {
   return {
     href: `https://www.instagram.com/${kind}/${post.code}/`,
     name: "Instagram",
+    embed: `https://www.instagram.com/${kind}/${post.code}/embed/`,
     image: `https://www.instagram.com/p/${post.code}/media/?size=l`,
   };
 }
@@ -90,6 +102,7 @@ function platformPreview(url: URL, host: string): MediaPreview | undefined {
     return {
       href,
       name: "Vimeo",
+      embed: `https://player.vimeo.com/video/${url.pathname.split("/").filter(Boolean).pop()}`,
       endpoint: `https://vimeo.com/api/oembed.json?url=${encodeURIComponent(href)}`,
     };
   }
@@ -97,6 +110,7 @@ function platformPreview(url: URL, host: string): MediaPreview | undefined {
     return {
       href,
       name: "TikTok",
+      embed: `https://www.tiktok.com/player/v1/${url.pathname.split("/").filter(Boolean).pop()}`,
       endpoint: `https://www.tiktok.com/oembed?url=${encodeURIComponent(href)}`,
     };
   }
@@ -108,7 +122,12 @@ function platformPreview(url: URL, host: string): MediaPreview | undefined {
   }
   if (host === "x.com" || host === "twitter.com") {
     if (xPost.test(url.pathname)) {
-      return { href, name: "X" };
+      const [, , , id] = url.pathname.split("/");
+      return {
+        href,
+        name: "X",
+        embed: `https://platform.twitter.com/embed/Tweet.html?id=${id}`,
+      };
     }
     return;
   }

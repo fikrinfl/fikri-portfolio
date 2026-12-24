@@ -3,7 +3,7 @@ import type { ProjectForm } from "../data/project-form";
 import type { ProjectMedia } from "../data/projects";
 import { socialPreview } from "../data/social-media";
 import { coverFormats, imageFormats, stageFiles } from "../data/uploads";
-import { MediaTile } from "./project-media";
+import { MediaPreviewButton, MediaTile } from "./project-media";
 import { Artwork } from "./projects";
 
 const extension = /\.[^.]+$/u;
@@ -85,7 +85,7 @@ export function CoverEditor({ form, patch }: Props) {
   );
 }
 
-function reorder<T>(items: T[], from: number, to: number) {
+export function reorder<T>(items: T[], from: number, to: number) {
   const copy = items.slice();
   const [item] = copy.splice(from, 1);
   copy.splice(to, 0, item);
@@ -135,14 +135,18 @@ function RowActions<T>({
   );
 }
 
-function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
+export function useRowDrag(
+  count: number,
+  move: (from: number, to: number) => void,
+  disabled = false
+) {
   const list = useRef<HTMLDivElement>(null);
   const frame = useRef(0);
   const [draggingIndex, setDraggingIndex] = useState(-1);
   const centers = useRef<number[]>([]);
   const start = useRef(0);
   const distance = useRef(0);
-  const rows = useRef<HTMLDivElement[]>([]);
+  const rows = useRef<HTMLElement[]>([]);
 
   function stop() {
     cancelAnimationFrame(frame.current);
@@ -217,12 +221,12 @@ function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
   function handle(index: number) {
     return {
       onPointerDown(event: React.PointerEvent<HTMLSpanElement>) {
-        if (!event.isPrimary || event.button !== 0 || media.length < 2) {
+        if (!event.isPrimary || event.button !== 0 || disabled || count < 2) {
           return;
         }
         event.currentTarget.setPointerCapture(event.pointerId);
         rows.current = Array.from(
-          list.current?.querySelectorAll<HTMLDivElement>(".media-row") ?? []
+          list.current?.querySelectorAll<HTMLElement>("[data-dragging]") ?? []
         );
         centers.current = rows.current.map((row) => {
           const bounds = row.getBoundingClientRect();
@@ -230,9 +234,9 @@ function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
         });
         distance.current =
           rows.current[index].offsetHeight +
-          Number.parseFloat(
+          (Number.parseFloat(
             getComputedStyle(list.current as HTMLElement).rowGap
-          );
+          ) || 0);
         start.current = event.clientY + window.scrollY;
         setDraggingIndex(index);
       },
@@ -256,7 +260,7 @@ function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
         const to = target(event.clientY, index);
         stop();
         if (to !== index) {
-          patch({ media: reorder(media, index, to) });
+          move(index, to);
         }
       },
       onLostPointerCapture: stop,
@@ -267,7 +271,10 @@ function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
 }
 
 export function DetailEditor({ form, patch }: Props) {
-  const { list, draggingIndex, handle } = useMediaDrag(form.media, patch);
+  const { list, draggingIndex, handle } = useRowDrag(
+    form.media.length,
+    (from, to) => patch({ media: reorder(form.media, from, to) })
+  );
   const [link, setLink] = useState("");
   const [error, setError] = useState("");
   const addLink = () => {
@@ -407,9 +414,7 @@ export function DetailEditor({ form, patch }: Props) {
             <MediaTile item={item} />
             <div className="media-fields">
               {item.url && (
-                <a href={item.url} rel="noreferrer" target="_blank">
-                  {item.url} ↗
-                </a>
+                <MediaPreviewButton item={item}>{item.url}</MediaPreviewButton>
               )}
               <input
                 aria-label={`Deskripsi gambar ${index + 1}`}
