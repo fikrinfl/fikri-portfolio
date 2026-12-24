@@ -84,7 +84,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .admin-delete,
 .admin-disconnect { min-height: 42px; padding: 10px 14px; border: 1px solid transparent; border-radius: 2px; font: inherit; font-size: 0.74rem; font-weight: 650; cursor: pointer; }
 .admin-primary { background: var(--admin-blue); color: white; }
-.admin-primary:hover { background: #1000cc; }
+.admin-primary:hover { background: #000072; transform: translateY(-2px); }
 .admin-primary:disabled,
 .admin-secondary:disabled { cursor: wait; opacity: 0.55; }
 .admin-secondary { border-color: var(--color-border); background: transparent; color: var(--color-text); }
@@ -183,7 +183,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .studio-heading h1 { color: var(--color-accent); font-size: clamp(36px,4.5vw,72px); letter-spacing: -.05em; line-height: .98; margin: 0 0 10px; font-weight: 650; }
 .studio-heading p:last-child { margin: 0; color: var(--studio-muted); line-height: 1.6; font-size: 13px; }
 .admin-studio .admin-primary { background: var(--color-accent); color: #fff; border-radius: var(--radius-pill); font-size: 15px; font-weight: 650; padding: 10px 18px; }
-.admin-studio .admin-primary:hover { background: #1000cc; }
+.admin-studio .admin-primary:hover { background: #000072; transform: translateY(-2px); }
 .admin-studio .admin-secondary, .admin-studio .admin-disconnect, .admin-studio .admin-delete { border-radius: var(--radius-pill); background: #fff; min-height: 38px; font-size: 14px; border-color: var(--studio-line); }
 .studio-save { min-height: 44px; white-space: nowrap; }
 .studio-tabs { padding: 0; border: 0; margin: 0; min-width: 0; display: flex; gap: 22px; align-items: center; border-bottom: 1px solid var(--color-border); margin-bottom: 24px; }
@@ -197,9 +197,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .admin-studio .site-content-editor { background: var(--studio-surface); display: grid; grid-template-columns: minmax(145px,.38fr) minmax(0,1fr); min-width: 0; border: 1px solid var(--studio-line); border-radius: 22px; overflow: hidden; }
 .editor-section-nav { display: flex; flex-direction: column; gap: 3px; padding: 10px; border-right: 1px solid var(--studio-line); background: var(--color-bg); }
 .editor-section-button { display: flex; justify-content: space-between; align-items: center; gap: 5px; min-height: 42px; padding: 9px 10px; border: 0; border-radius: var(--radius-sm); color: var(--color-body); background: transparent; text-align: left; font-size: 14px; font-weight: 550; }
-.editor-section-button.active { background: #eeedff; color: var(--color-accent); font-weight: 700; }
+.editor-section-button.active { background: #f5f5f7; color: var(--color-accent); font-weight: 700; }
 .editor-section-button:hover { background: var(--color-surface); }
-.editor-section-button.active:hover { background: #eeedff; }
+.editor-section-button.active:hover { background: #f5f5f7; }
 .editor-section-button > span:last-child { font-size: 19px; line-height: 1; }
 .editor-section-content { min-width: 0; padding: 18px; }
 .editor-section-title { margin-bottom: 22px; }
@@ -328,7 +328,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .project-link-editor { border-top: 1px solid var(--studio-line); padding-top: 18px; }
 .upload-control { position: relative; }
 .form-grid .upload-control label { display: inline-flex; align-items: center; cursor: pointer; color: var(--blue); border-color: currentColor; }
-.form-grid .upload-control label:hover { background: #eeedff; }
+.form-grid .upload-control label:hover { background: #f5f5f7; }
 .project-form .upload-control input.sr-only { width: 1px; height: 1px; min-height: 1px; padding: 0; border: 0; }
 .scope-row, .link-row, .row-actions { display: flex; align-items: center; gap: 6px; }
 .scope-row > span { color: var(--blue); width: 40px; }
@@ -353,7 +353,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 }
 .media-grip:hover, :is(.media-row,.admin-project)[data-dragging="true"] .media-grip {
   color: var(--blue);
-  background: #eeedff;
+  background: #f5f5f7;
 }
 .insert-media { position: relative; }
 :is(.media-row,.admin-project)[data-dragging="true"] {
