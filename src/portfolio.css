@@ -579,22 +579,20 @@ html:has(dialog[open]) {
   color: var(--color-accent);
   content: "(" counter(scope, decimal-leading-zero) ")";
 }
-.project-gallery,
 .dialog-inner > .artwork {
-  margin-top: max(32px, 6.68cqw);
-}
-.dialog-inner > .artwork {
-  height: min(50vh, 460px);
+  height: auto;
+  margin-top: clamp(32px, 5cqw, 80px);
   border-radius: var(--radius-md);
 }
-.project-gallery {
-  display: grid;
-  gap: 1.73cqw;
+.dialog-inner > .artwork :is(img, video) {
+  position: static;
+  height: auto;
 }
-.gallery-grid {
+.project-gallery {
+  --gap: clamp(14px, 2.15cqw, 36px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.65cqw;
+  gap: var(--gap);
+  margin-top: clamp(32px, 5cqw, 80px);
 }
 .media-tile {
   position: relative;
@@ -606,27 +604,33 @@ html:has(dialog[open]) {
   background: var(--color-surface);
   border-radius: max(8px, 1.1cqw);
 }
-.gallery-grid .media-tile {
-  box-shadow: 0 0.44cqw 3.85cqw #0004;
-}
 .media-tile img {
   display: block;
   width: 100%;
   height: auto;
 }
-.portrait-grid {
-  gap: 1.02cqw;
+.media-line {
+  display: flex;
+  gap: var(--gap);
 }
-.portrait-grid .media-tile {
-  aspect-ratio: 9 / 16;
-  border-radius: max(8px, 1.02cqw);
-  box-shadow: none;
+.media-line > div {
+  position: relative;
+  flex-basis: 0;
+  min-width: 0;
 }
-.portrait-grid img {
+.media-line .media-tile {
   position: absolute;
   inset: 0;
+  align-self: stretch;
+  border-radius: clamp(10px, 1.5cqw, 24px);
+  box-shadow: 0 5px 24px #15123817;
+}
+.media-line .media-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 .media-platform {
   position: absolute;
@@ -642,6 +646,10 @@ html:has(dialog[open]) {
   place-items: center;
   aspect-ratio: 4 / 5;
   font-size: 16px;
+}
+.project-gallery .media-unavailable {
+  width: 100%;
+  aspect-ratio: auto;
 }
 .dialog-links,
 .dialog-photo-list {
@@ -679,13 +687,6 @@ html:has(dialog[open]) {
   }
   .dialog-desc {
     grid-column: 1 / -1;
-  }
-  .gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .project-gallery {
-    gap: 12px;
   }
   .project-dialog .dialog-inner h2 {
     width: calc(100% - 44px);
