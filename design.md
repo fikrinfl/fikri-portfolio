@@ -46,3 +46,7 @@ The portfolio retains the original copy with grammar corrections and English pro
 Inactive filters soften until hovered or focused. The showcase heading, blue More Projects button and Hire me panel stay sharp. The hero and introduction retain a soft blur that clears on hover. The Hire Me panel has a visible drop shadow, rounded corners, space below the panel and the footer below the social links. Experience and education dates stay on one line with a 20 px mobile column gap.
 
 Warna blur mengikuti warna teks melalui text-shadow. Pada layar hingga 380 px, kolom sosial mengikuti lebar tautan terpanjang dan tombol unduh memakai kolom fleksibel.
+
+## Media in project details
+
+The project dialog displays local images directly in the gallery. Selecting linked media opens its source in a new tab. The gallery uses no additional preview dialog or embedded player.

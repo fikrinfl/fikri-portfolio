@@ -697,7 +697,7 @@ html:has(dialog[open]) {
 .dialog-photo-list li {
   width: 100%;
 }
-.dialog-photo-list button {
+.dialog-photo-list a {
   display: flex;
   gap: 1em;
   justify-content: space-between;
@@ -869,7 +869,7 @@ html:has(dialog[open]) {
   .dialog-photo-list span {
     max-width: none;
   }
-  .dialog-photo-list button {
+  .dialog-photo-list a {
     display: grid;
     gap: 0.25em;
   }
@@ -1166,8 +1166,8 @@ html:has(dialog[open]) {
   margin-top: 10px;
   color: var(--color-body);
 }
-.dialog-links button,
-.dialog-photo-list button {
+.dialog-links a,
+.dialog-photo-list a {
   color: var(--color-accent);
 }
 button.media-tile {
