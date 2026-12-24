@@ -208,7 +208,11 @@
       "Creative Director",
       "Motion Graphic Designer"
     ],
-    "media": [],
+    "media": [
+      {
+        "url": "https://www.youtube.com/watch?v=dQbvhQWO-Rs"
+      }
+    ],
     "role": "Motion Graphic Explainer",
     "work": "I set the visual direction and animated an explainer for LPDP’s eRISPRO program.",
     "links": [],
