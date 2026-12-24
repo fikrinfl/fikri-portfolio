@@ -2,6 +2,7 @@
   {
     "id": "dlh",
     "title": "Dinas Lingkungan Hidup DKI Jakarta",
+    "short": "DLH Jakarta",
     "year": "2024—2026",
     "tags": [
       "video",
@@ -9,11 +10,6 @@
       "design"
     ],
     "category": "Studio · public communication",
-    "role": "Creative Designer · AJAG Studio / DLH DKI Jakarta",
-    "work": "I designed social posts, animated Reels, and edited videos about air pollution and waste management in Jakarta.",
-    "featured": true,
-    "links": [],
-    "short": "DLH Jakarta",
     "projectType": "Social Media Team Officer",
     "workUnder": "AJAG Studio / DLH DKI Jakarta",
     "scope": [
@@ -125,7 +121,14 @@
         "alt": "Barang yang bisa dipakai kembali",
         "portrait": true
       }
-    ]
+    ],
+    "video": true,
+    "role": "Creative Designer · AJAG Studio / DLH DKI Jakarta",
+    "work": "I designed social posts, animated Reels, and edited videos about air pollution and waste management in Jakarta.",
+    "image": "assets/uploads/04cf0d07-6ccd-4724-9b22-0f12bc17c755.mp4",
+    "featured": true,
+    "links": [],
+    "photos": []
   },
   {
     "id": "pmdsu",
@@ -229,7 +232,8 @@
     "role": "Social Media Officer · AJAG Studio / Kemendiktisaintek",
     "work": "I designed social posts, photographed and filmed events, and edited footage into short videos for prospective graduate students.",
     "links": [],
-    "photos": []
+    "photos": [],
+    "featured": false
   },
   {
     "id": "erispro",
@@ -258,7 +262,8 @@
     "role": "Motion Graphic Explainer",
     "work": "I set the visual direction and animated an explainer for LPDP’s eRISPRO program.",
     "links": [],
-    "photos": []
+    "photos": [],
+    "featured": false
   },
   {
     "id": "ala",
@@ -271,7 +276,8 @@
     ],
     "category": "Studio · acara nasional",
     "role": "AJAG Studio / Kemdiktisaintek",
-    "work": "I created the motion identity, opening sequences and nominee videos for the awards ceremony."
+    "work": "I created the motion identity, opening sequences and nominee videos for the awards ceremony.",
+    "featured": false
   },
   {
     "id": "pindad",
@@ -284,7 +290,8 @@
     ],
     "category": "Studio · explainer",
     "role": "Video Editor · AJAG Studio",
-    "work": "I edited a video introducing viewers to PT Pindad’s safety procedures."
+    "work": "I edited a video introducing viewers to PT Pindad’s safety procedures.",
+    "featured": false
   },
   {
     "id": "drone",
@@ -302,7 +309,8 @@
         "label": "Lihat publikasi Instagram",
         "url": "https://www.instagram.com/p/C8hOYViPp_g/"
       }
-    ]
+    ],
+    "featured": false
   },
   {
     "id": "morelove",
@@ -331,7 +339,8 @@
         "url": "https://www.instagram.com/p/Df6YYb5BprK/"
       }
     ],
-    "photos": []
+    "photos": [],
+    "featured": false
   },
   {
     "id": "mahirtalk",
@@ -349,7 +358,8 @@
         "label": "Lihat publikasi Instagram",
         "url": "https://www.instagram.com/p/DCTGjpqP8b0/"
       }
-    ]
+    ],
+    "featured": false
   },
   {
     "id": "podcast",
@@ -367,7 +377,8 @@
         "label": "Lihat publikasi Instagram",
         "url": "https://www.instagram.com/p/DBYsceNS9PO/"
       }
-    ]
+    ],
+    "featured": false
   },
   {
     "id": "sarvara",
@@ -380,7 +391,8 @@
     ],
     "category": "Brand · konten",
     "role": "Content Creator & Social Media Officer",
-    "work": "I photographed products and events and created posts for the coffee shop’s social channels."
+    "work": "I photographed products and events and created posts for the coffee shop’s social channels.",
+    "featured": false
   },
   {
     "id": "photoscompany",
@@ -392,7 +404,8 @@
     ],
     "category": "Company profile",
     "role": "Video Director dan Assistant Editor",
-    "work": "I directed a short film introducing Photo’s Speak and helped edit the final cut."
+    "work": "I directed a short film introducing Photo’s Speak and helped edit the final cut.",
+    "featured": false
   },
   {
     "id": "titiktemu",
@@ -403,7 +416,8 @@
     ],
     "category": "Short movie · internal",
     "role": "Director, Editor, dan Director of Photography (DOP)",
-    "work": "I directed, shot and edited this short film for the journalism program at UIN Bandung."
+    "work": "I directed, shot and edited this short film for the journalism program at UIN Bandung.",
+    "featured": false
   },
   {
     "id": "nyore",
@@ -416,7 +430,8 @@
     ],
     "category": "Dokumentasi acara",
     "role": "Documentation Crew",
-    "work": "I photographed and filmed the event, edited footage, and helped promote it."
+    "work": "I photographed and filmed the event, edited footage, and helped promote it.",
+    "featured": false
   },
   {
     "id": "photosjournalism",
@@ -460,6 +475,7 @@
         "date": "23 Nov 2022",
         "url": "https://photosspeak.net/photo_single/longsor-di-kawasan-cugenang/"
       }
-    ]
+    ],
+    "featured": false
   }
 ]
