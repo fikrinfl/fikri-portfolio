@@ -9,12 +9,12 @@ const paths = {
 };
 export type ContentKind = keyof typeof paths;
 export interface AdminUser {
-  login: string;
   avatar: string;
+  login: string;
 }
 export interface DashboardData {
-  projects: Project[];
   content: SiteContent;
+  projects: Project[];
   revisions: Record<ContentKind, string>;
 }
 
@@ -34,16 +34,19 @@ async function request<T>(
   });
   const result = (await response.json()) as T & { message?: string };
   if (!response.ok) {
-    if (response.status === 401)
+    if (response.status === 401) {
       throw new Error("Token tidak valid atau sudah kedaluwarsa.");
-    if (response.status === 403 || response.status === 404)
+    }
+    if (response.status === 403 || response.status === 404) {
       throw new Error(
         "Akses ditolak. Pastikan token memiliki akses repository fikrinfl/fikri-portfolio dan Contents: Read and write."
       );
-    if (response.status === 409 || response.status === 422)
+    }
+    if (response.status === 409 || response.status === 422) {
       throw new Error(
         "Konten berubah di GitHub. Muat ulang sebelum menerbitkan."
       );
+    }
     throw new Error(result.message || `GitHub merespons ${response.status}.`);
   }
   return result;
@@ -72,8 +75,9 @@ export async function authenticateAdmin(token: string): Promise<AdminUser> {
     token,
     "user"
   );
-  if (user.login.toLowerCase() !== "fikrinfl")
+  if (user.login.toLowerCase() !== "fikrinfl") {
     throw new Error("Akun GitHub ini tidak memiliki akses dashboard.");
+  }
   return { login: user.login, avatar: user.avatar_url };
 }
 export async function loadAdminContent(token: string): Promise<DashboardData> {
@@ -107,4 +111,76 @@ export async function publishAdminContent(
     }),
   });
   return { url: result.commit.html_url, sha: result.content.sha };
+}
+
+// Keep uploaded media and the JSON that references it in one fast-forward commit.
+export async function publishProjects(
+  token: string,
+  projects: Project[],
+  revision: string,
+  files: Map<string, Blob>
+) {
+  if (!files.size) {
+    return publishAdminContent(token, "projects", projects, revision);
+  }
+  const git = `${repo}/git`;
+  const head = await request<{
+    sha: string;
+    commit: { tree: { sha: string } };
+  }>(token, `${repo}/commits/main`);
+  const current = await request<GithubFile>(
+    token,
+    `${repo}/contents/${paths.projects}?ref=${head.sha}`
+  );
+  if (current.sha !== revision) {
+    throw new Error(
+      "Proyek berubah di GitHub. Muat ulang sebelum menerbitkan."
+    );
+  }
+  function post(path: string, body: unknown) {
+    return request<{ sha: string; html_url: string }>(token, `${git}/${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  }
+  const tree: { path: string; mode: string; type: string; sha: string }[] = [];
+  for (const [path, file] of files) {
+    // biome-ignore lint/performance/noAwaitInLoops: Encode one file at a time to bound memory for video uploads.
+    const content = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(reader.error);
+      reader.onload = () => resolve(String(reader.result).split(",")[1]);
+      reader.readAsDataURL(file);
+    });
+    const blob = await post("blobs", { encoding: "base64", content });
+    tree.push({
+      path: `public/${path}`,
+      mode: "100644",
+      type: "blob",
+      sha: blob.sha,
+    });
+  }
+  const data = await post("blobs", {
+    encoding: "base64",
+    content: encode(projects),
+  });
+  tree.push({
+    path: paths.projects,
+    mode: "100644",
+    type: "blob",
+    sha: data.sha,
+  });
+  const next = await post("trees", { base_tree: head.commit.tree.sha, tree });
+  const commit = await post("commits", {
+    message: "Update showcase projects and media",
+    parents: [head.sha],
+    tree: next.sha,
+  });
+  await request(token, `${git}/refs/heads/main`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sha: commit.sha, force: false }),
+  });
+  return { url: commit.html_url, sha: data.sha };
 }

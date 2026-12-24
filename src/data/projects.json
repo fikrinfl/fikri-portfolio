@@ -12,8 +12,120 @@
     "role": "Creative Designer · AJAG Studio / DLH DKI Jakarta",
     "work": "I designed social posts, animated Reels, and edited videos about air pollution and waste management in Jakarta.",
     "featured": true,
-    "image": "assets/dlh-workers.jpg",
-    "links": []
+    "links": [],
+    "short": "DLH Jakarta",
+    "projectType": "Social Media Team Officer",
+    "workUnder": "AJAG Studio / DLH DKI Jakarta",
+    "scope": [
+      "Social Media Design",
+      "Video Editor & Motion Design for Reels"
+    ],
+    "media": [
+      {
+        "image": "assets/dlh/01.png",
+        "alt": "Jakarta vs Polusi"
+      },
+      {
+        "image": "assets/dlh/02.png",
+        "alt": "Strategi pengendalian pencemaran udara"
+      },
+      {
+        "image": "assets/dlh/03.png",
+        "alt": "Ekonomi Sirkular"
+      },
+      {
+        "image": "assets/dlh/04.png",
+        "alt": "Strategi Jakarta Menuju Ekonomi Karbon Berkelanjutan"
+      },
+      {
+        "image": "assets/dlh/05.png",
+        "alt": "Jumlah Sampah Jakarta"
+      },
+      {
+        "image": "assets/dlh/06.png",
+        "alt": "7.800 ton sampah per hari"
+      },
+      {
+        "image": "assets/dlh/07.png",
+        "alt": "Sarana dan Infrastruktur Penanganan Sampah Jakarta"
+      },
+      {
+        "image": "assets/dlh/08.png",
+        "alt": "Sampah yang diangkut ke Bantargebang"
+      },
+      {
+        "image": "assets/dlh/09.png",
+        "alt": "Pengendalian pencemaran udara"
+      },
+      {
+        "image": "assets/dlh/10.png",
+        "alt": "Strategi dan rencana aksi"
+      },
+      {
+        "image": "assets/dlh/11.png",
+        "alt": "Pengelolaan limbah"
+      },
+      {
+        "image": "assets/dlh/12.png",
+        "alt": "Penanganan sampah Jakarta"
+      },
+      {
+        "image": "assets/dlh/13.png",
+        "alt": "Target penurunan emisi"
+      },
+      {
+        "image": "assets/dlh/14.png",
+        "alt": "Pengolahan sampah"
+      },
+      {
+        "image": "assets/dlh/15.png",
+        "alt": "Pengelolaan sampah Jakarta"
+      },
+      {
+        "image": "assets/dlh/16.png",
+        "alt": "Pemanfaatan sampah"
+      },
+      {
+        "image": "assets/dlh/17.png",
+        "alt": "Ngurusin sampah di Jakarta",
+        "portrait": true
+      },
+      {
+        "image": "assets/dlh/18.png",
+        "alt": "Jakarta sudah cukup berat",
+        "portrait": true
+      },
+      {
+        "image": "assets/dlh/19.png",
+        "alt": "Pantau kualitas udara Jakarta",
+        "portrait": true
+      },
+      {
+        "image": "assets/dlh/20.png",
+        "alt": "Sampah organik di rumah",
+        "portrait": true
+      },
+      {
+        "image": "assets/dlh/21.png",
+        "alt": "Kelihatan bersih, tapi…",
+        "portrait": true
+      },
+      {
+        "image": "assets/dlh/22.png",
+        "alt": "Patroli Jakarta",
+        "portrait": true
+      },
+      {
+        "image": "assets/dlh/23.png",
+        "alt": "TPST Bantargebang",
+        "portrait": true
+      },
+      {
+        "image": "assets/dlh/24.png",
+        "alt": "Barang yang bisa dipakai kembali",
+        "portrait": true
+      }
+    ]
   },
   {
     "id": "pmdsu",

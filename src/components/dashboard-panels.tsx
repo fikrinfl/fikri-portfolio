@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import type { SectionId } from "../data/site-content";
-import { sectionLabels } from "../data/site-content";
 import { previewMessage, previewReady } from "../data/preview";
 import type { ProjectForm } from "../data/project-form";
 import type { Project } from "../data/projects";
-import type { SiteContent } from "../data/site-content";
+import type { SectionId, SiteContent } from "../data/site-content";
+import { sectionLabels } from "../data/site-content";
+import { ProjectDialog } from "./projects";
+import { CoverEditor, DetailEditor } from "./showcase-editor";
 import type { PatchSiteContent } from "./site-content-editor";
 import { SiteContentEditor } from "./site-content-editor";
 
@@ -37,7 +38,6 @@ export function ProjectDashboardPanel({
   onSave,
   onSetDeleteCandidate,
   onSetForm,
-  onDisconnect,
   projects,
 }: {
   busy: boolean;
@@ -56,51 +56,47 @@ export function ProjectDashboardPanel({
   onSave: (event: React.FormEvent<HTMLFormElement>) => void;
   onSetDeleteCandidate: (project: Project | null) => void;
   onSetForm: React.Dispatch<React.SetStateAction<ProjectForm | null>>;
-  onDisconnect: () => void;
   projects: Project[];
 }) {
+  const [showModal, setShowModal] = useState(false);
+  const patch = (values: Partial<ProjectForm>) =>
+    onSetForm((current) => current && { ...current, ...values });
+  const draft = form && {
+    ...form,
+    tags: form.tags.split(",").map((t) => t.trim()),
+    title: form.title || "Judul proyek",
+  };
+  const visibleProjects = draft
+    ? [draft, ...projects.filter((p) => p.id !== editingId)]
+    : projects;
   return (
     <section aria-labelledby="projects-title" className="admin-editor">
-      <div className="admin-toolbar">
+      <div className="studio-editor-toolbar">
         <div>
-          <p className="admin-step">02 / ISI PORTFOLIO</p>
-          <h2 id="projects-title">{projects.length} proyek</h2>
+          <h2 id="projects-title">Showcase Karya</h2>
+          <p>Delapan karya pertama tampil di beranda.</p>
         </div>
-        <div className="admin-actions">
-          <button
-            className="admin-secondary"
-            disabled={busy}
-            onClick={onReload}
-            type="button"
-          >
-            Muat ulang
-          </button>
-          <button className="admin-secondary" onClick={onCreate} type="button">
-            + Tambah proyek
-          </button>
-          <button
-            className="admin-primary"
-            disabled={busy}
-            onClick={onPublish}
-            type="button"
-          >
-            {busy
-              ? "Menyimpan…"
-              : preview
-                ? "Simpan draf"
-                : "Terbitkan perubahan"}
-          </button>
-          <button
-            aria-label="Putuskan koneksi GitHub"
-            className="admin-disconnect"
-            onClick={onDisconnect}
-            type="button"
-          >
-            Keluar
-          </button>
-        </div>
+        {!form && (
+          <div className="admin-actions">
+            <button
+              className="admin-secondary"
+              disabled={busy}
+              onClick={onReload}
+              type="button"
+            >
+              Muat ulang
+            </button>
+            <button
+              className="admin-primary"
+              disabled={busy}
+              onClick={onCreate}
+              type="button"
+            >
+              + Tambah proyek
+            </button>
+          </div>
+        )}
       </div>
-
       <div className="studio-project-workspace">
         <div className="studio-project-content">
           {form && (
@@ -122,6 +118,7 @@ export function ProjectDashboardPanel({
                 </button>
               </div>
               <div className="form-grid">
+                <CoverEditor form={form} patch={patch} />
                 <label>
                   Judul
                   <input
@@ -158,7 +155,6 @@ export function ProjectDashboardPanel({
                     onChange={(event) =>
                       onSetForm({ ...form, category: event.target.value })
                     }
-                    required
                     value={form.category}
                   />
                 </label>
@@ -168,12 +164,11 @@ export function ProjectDashboardPanel({
                     onChange={(event) =>
                       onSetForm({ ...form, role: event.target.value })
                     }
-                    required
                     value={form.role}
                   />
                 </label>
                 <label className="form-span">
-                  Cerita proyek
+                  Deskripsi
                   <textarea
                     onChange={(event) =>
                       onSetForm({ ...form, work: event.target.value })
@@ -183,7 +178,7 @@ export function ProjectDashboardPanel({
                     value={form.work}
                   />
                 </label>
-                <label>
+                <label className="form-span">
                   Tag — pisahkan dengan koma
                   <input
                     onChange={(event) =>
@@ -193,24 +188,14 @@ export function ProjectDashboardPanel({
                     value={form.tags}
                   />
                 </label>
-                <label>
-                  Path gambar
-                  <input
-                    onChange={(event) =>
-                      onSetForm({ ...form, image: event.target.value })
-                    }
-                    placeholder="assets/nama-file.jpg"
-                    value={form.image}
-                  />
-                </label>
+                <DetailEditor form={form} patch={patch} />
                 <div className="form-span project-link-editor">
                   <h4>Tautan publikasi</h4>
                   {form.links.map((link, index) => (
-                    <div key={index} className="editor-list-item">
+                    <div className="editor-list-item" key={index}>
                       <label>
                         Nama tautan
                         <input
-                          value={link.label}
                           onChange={(event) =>
                             onSetForm({
                               ...form,
@@ -221,13 +206,12 @@ export function ProjectDashboardPanel({
                               ),
                             })
                           }
+                          value={link.label}
                         />
                       </label>
                       <label>
                         URL
                         <input
-                          type="url"
-                          value={link.url}
                           onChange={(event) =>
                             onSetForm({
                               ...form,
@@ -238,10 +222,11 @@ export function ProjectDashboardPanel({
                               ),
                             })
                           }
+                          type="url"
+                          value={link.url}
                         />
                       </label>
                       <button
-                        type="button"
                         className="admin-delete"
                         onClick={() =>
                           onSetForm({
@@ -249,6 +234,7 @@ export function ProjectDashboardPanel({
                             links: form.links.filter((_, i) => i !== index),
                           })
                         }
+                        type="button"
                       >
                         Hapus tautan
                       </button>
@@ -256,13 +242,13 @@ export function ProjectDashboardPanel({
                   ))}
                   <button
                     className="admin-secondary"
-                    type="button"
                     onClick={() =>
                       onSetForm({
                         ...form,
                         links: [...form.links, { label: "", url: "" }],
                       })
                     }
+                    type="button"
                   >
                     + Tambah tautan
                   </button>
@@ -270,11 +256,10 @@ export function ProjectDashboardPanel({
                 <div className="form-span project-link-editor">
                   <h4>Liputan foto</h4>
                   {form.photos.map((photo, index) => (
-                    <div key={index} className="editor-list-item">
+                    <div className="editor-list-item" key={index}>
                       <label>
                         Judul liputan
                         <input
-                          value={photo.title}
                           onChange={(event) =>
                             onSetForm({
                               ...form,
@@ -285,12 +270,12 @@ export function ProjectDashboardPanel({
                               ),
                             })
                           }
+                          value={photo.title}
                         />
                       </label>
                       <label>
                         Tanggal
                         <input
-                          value={photo.date}
                           onChange={(event) =>
                             onSetForm({
                               ...form,
@@ -301,13 +286,12 @@ export function ProjectDashboardPanel({
                               ),
                             })
                           }
+                          value={photo.date}
                         />
                       </label>
                       <label>
                         URL
                         <input
-                          type="url"
-                          value={photo.url}
                           onChange={(event) =>
                             onSetForm({
                               ...form,
@@ -318,10 +302,11 @@ export function ProjectDashboardPanel({
                               ),
                             })
                           }
+                          type="url"
+                          value={photo.url}
                         />
                       </label>
                       <button
-                        type="button"
                         className="admin-delete"
                         onClick={() =>
                           onSetForm({
@@ -329,13 +314,13 @@ export function ProjectDashboardPanel({
                             photos: form.photos.filter((_, i) => i !== index),
                           })
                         }
+                        type="button"
                       >
                         Hapus liputan
                       </button>
                     </div>
                   ))}
                   <button
-                    type="button"
                     className="admin-secondary"
                     onClick={() =>
                       onSetForm({
@@ -346,6 +331,7 @@ export function ProjectDashboardPanel({
                         ],
                       })
                     }
+                    type="button"
                   >
                     + Tambah liputan
                   </button>
@@ -361,7 +347,20 @@ export function ProjectDashboardPanel({
                   Tandai sebagai pilihan
                 </label>
               </div>
+              {showModal && draft && (
+                <ProjectDialog
+                  onClose={() => setShowModal(false)}
+                  project={draft}
+                />
+              )}
               <div className="form-footer">
+                <button
+                  className="admin-secondary"
+                  onClick={() => setShowModal(true)}
+                  type="button"
+                >
+                  Pratinjau modal
+                </button>
                 <button
                   className="admin-secondary"
                   onClick={() => onSetForm(null)}
@@ -410,80 +409,86 @@ export function ProjectDashboardPanel({
             </div>
           )}
 
-          <div className="admin-project-list">
-            {projects.map((project, index) => (
-              <article className="admin-project" key={project.id}>
-                <span className="admin-project-index">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="admin-project-copy">
-                  <p>
-                    {project.category} · {project.year}
-                  </p>
-                  <h3>{project.title}</h3>
-                  <span>{project.role}</span>
-                  {project.featured && (
-                    <span className="project-featured-label">
-                      Proyek unggulan
+          {!form && (
+            <>
+              <div className="admin-project-list">
+                {projects.map((project, index) => (
+                  <article className="admin-project" key={project.id}>
+                    <span className="admin-project-index">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                  )}
-                </div>
-                <div className="admin-project-actions">
-                  <button
-                    aria-label={`Naikkan urutan ${project.title}`}
-                    disabled={index === 0}
-                    className="admin-secondary"
-                    type="button"
-                    onClick={() => onMove(project.id, -1)}
-                  >
-                    ↑
-                  </button>
-                  <button
-                    aria-label={`Turunkan urutan ${project.title}`}
-                    disabled={index === projects.length - 1}
-                    className="admin-secondary"
-                    type="button"
-                    onClick={() => onMove(project.id, 1)}
-                  >
-                    ↓
-                  </button>
-                  <button
-                    className="admin-secondary"
-                    onClick={() => onEdit(project)}
-                    type="button"
-                  >
-                    Edit
-                  </button>
-                  <button
-                    className="admin-delete"
-                    onClick={() => onSetDeleteCandidate(project)}
-                    type="button"
-                  >
-                    Hapus
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="admin-publish-bottom">
-            <p>
-              {preview
-                ? "Simpan draf untuk melihat perubahan di preview lokal."
-                : "Simpan ke draf terlebih dulu, lalu terbitkan untuk mengirim perubahan ke repo."}
-            </p>
-            <button
-              className="admin-primary"
-              disabled={busy}
-              onClick={onPublish}
-              type="button"
-            >
-              {preview ? "Simpan draf" : "Terbitkan perubahan"}
-            </button>
-          </div>
+                    <div className="admin-project-copy">
+                      <p>
+                        {project.category} · {project.year}
+                      </p>
+                      <h3>{project.title}</h3>
+                      <span>{project.role}</span>
+                      {project.featured && (
+                        <span className="project-featured-label">
+                          Proyek unggulan
+                        </span>
+                      )}
+                    </div>
+                    <div className="admin-project-actions">
+                      <button
+                        aria-label={`Naikkan urutan ${project.title}`}
+                        className="admin-secondary"
+                        disabled={busy || index === 0}
+                        onClick={() => onMove(project.id, -1)}
+                        type="button"
+                      >
+                        ↑
+                      </button>
+                      <button
+                        aria-label={`Turunkan urutan ${project.title}`}
+                        className="admin-secondary"
+                        disabled={busy || index === projects.length - 1}
+                        onClick={() => onMove(project.id, 1)}
+                        type="button"
+                      >
+                        ↓
+                      </button>
+                      <button
+                        className="admin-secondary"
+                        disabled={busy}
+                        onClick={() => onEdit(project)}
+                        type="button"
+                      >
+                        Edit
+                      </button>
+                      <button
+                        className="admin-delete"
+                        disabled={busy}
+                        onClick={() => onSetDeleteCandidate(project)}
+                        type="button"
+                      >
+                        Hapus
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div className="admin-publish-bottom">
+                <p>
+                  {preview
+                    ? "Simpan draf untuk melihat perubahan di preview lokal."
+                    : "Simpan ke draf terlebih dulu, lalu terbitkan untuk mengirim perubahan ke repo."}
+                </p>
+                <button
+                  className="admin-primary"
+                  disabled={busy}
+                  onClick={onPublish}
+                  type="button"
+                >
+                  {preview ? "Simpan draf" : "Terbitkan perubahan"}
+                </button>
+              </div>
+            </>
+          )}
         </div>
         <PortfolioPreview
           content={content}
-          projects={projects}
+          projects={visibleProjects}
           section="work"
         />
       </div>
@@ -513,7 +518,9 @@ function PortfolioPreview({
       window.location.origin
     );
   useEffect(() => {
-    if (!viewport.current) return;
+    if (!viewport.current) {
+      return;
+    }
     const observer = new ResizeObserver(([entry]) =>
       setAvailable(Math.max(1, entry.contentRect.width))
     );
@@ -527,62 +534,63 @@ function PortfolioPreview({
         event.origin === window.location.origin &&
         event.source === iframe.current?.contentWindow &&
         event.data?.type === previewReady
-      )
+      ) {
         send();
+      }
     };
     window.addEventListener("message", ready);
     return () => window.removeEventListener("message", ready);
   }, [content, projects, section]);
   return (
-    <aside className="dashboard-preview" aria-label="Preview website">
+    <aside aria-label="Preview website" className="dashboard-preview">
       <div className="preview-heading">
         <div>
           <span className="preview-dot" />
           <strong>Live preview</strong>
           <p>{sectionLabels[section]}</p>
         </div>
-        <div className="preview-device-group" aria-label="Ukuran preview">
+        <fieldset aria-label="Ukuran preview" className="preview-device-group">
           <button
-            type="button"
             aria-pressed={device === "desktop"}
             className={device === "desktop" ? "active" : ""}
             onClick={() => setDevice("desktop")}
+            type="button"
           >
             <svg
               aria-hidden="true"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
               fill="none"
+              height="18"
               stroke="currentColor"
               strokeWidth="1.5"
+              viewBox="0 0 24 24"
+              width="18"
             >
-              <rect x="3" y="4" width="18" height="13" rx="2" />
+              <rect height="13" rx="2" width="18" x="3" y="4" />
               <path d="M8 21h8m-4-4v4" />
             </svg>
             Desktop
           </button>
           <button
-            type="button"
             aria-pressed={device === "mobile"}
             className={device === "mobile" ? "active" : ""}
             onClick={() => setDevice("mobile")}
+            type="button"
           >
             <svg
               aria-hidden="true"
-              width="16"
-              height="18"
-              viewBox="0 0 24 24"
               fill="none"
+              height="18"
               stroke="currentColor"
               strokeWidth="1.5"
+              viewBox="0 0 24 24"
+              width="16"
             >
-              <rect x="6" y="2" width="12" height="20" rx="2" />
+              <rect height="20" rx="2" width="12" x="6" y="2" />
               <path d="M10 18h4" />
             </svg>
             Ponsel
           </button>
-        </div>
+        </fieldset>
       </div>
       <div className="preview-browser">
         <div className="preview-browser-bar">
@@ -598,19 +606,21 @@ function PortfolioPreview({
             className="preview-frame"
             style={{ width: width * scale, height: height * scale }}
           >
+            {/* biome-ignore lint/security/useIframeSandbox: The same-origin site preview needs scripts and access to local draft images. */}
             <iframe
               key={device}
-              title="Preview perubahan portfolio"
-              src={`${import.meta.env.BASE_URL}?editor-preview=1`}
               ref={iframe}
-              onLoad={send}
+              src={`${import.meta.env.BASE_URL}?editor-preview=1`}
               style={{ width, height, transform: `scale(${scale})` }}
+              title="Preview perubahan portfolio"
             />
           </div>
         </div>
       </div>
       <p className="preview-caption">
-        Perubahan teks dan warna muncul langsung di sini.
+        {section === "work"
+          ? "Klik kartu karya untuk membuka detail."
+          : "Perubahan teks dan warna muncul langsung di sini."}
       </p>
     </aside>
   );
@@ -635,8 +645,8 @@ export function PageContentDashboardPanel({
     >
       <div className="studio-editor-toolbar">
         <div>
-          <h2>Section halaman</h2>
-          <p>Pilih section yang ingin diubah.</p>
+          <h2>Bagian halaman</h2>
+          <p>Pilih bagian yang ingin diubah.</p>
         </div>
         <button className="admin-secondary" onClick={onReload} type="button">
           Muat ulang draf
@@ -646,8 +656,8 @@ export function PageContentDashboardPanel({
         <SiteContentEditor
           content={content}
           onChange={onChange}
-          section={section}
           onSelect={setSection}
+          section={section}
         />
         <PortfolioPreview
           content={content}
