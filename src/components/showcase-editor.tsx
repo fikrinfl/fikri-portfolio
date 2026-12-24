@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ProjectForm } from "../data/project-form";
 import type { ProjectMedia } from "../data/projects";
 import { socialPreview } from "../data/social-media";
@@ -85,6 +85,13 @@ export function CoverEditor({ form, patch }: Props) {
   );
 }
 
+function reorder<T>(items: T[], from: number, to: number) {
+  const copy = items.slice();
+  const [item] = copy.splice(from, 1);
+  copy.splice(to, 0, item);
+  return copy;
+}
+
 function RowActions<T>({
   items,
   index,
@@ -96,18 +103,13 @@ function RowActions<T>({
   update: (next: T[]) => void;
   name: string;
 }) {
-  function move(step: number) {
-    const copy = items.slice();
-    copy.splice(index + step, 0, ...copy.splice(index, 1));
-    update(copy);
-  }
   return (
     <div className="row-actions">
       <button
         aria-label={`Naikkan ${name} ${index + 1}`}
         className="admin-secondary"
         disabled={!index}
-        onClick={() => move(-1)}
+        onClick={() => update(reorder(items, index, index - 1))}
         type="button"
       >
         ↑
@@ -116,7 +118,7 @@ function RowActions<T>({
         aria-label={`Turunkan ${name} ${index + 1}`}
         className="admin-secondary"
         disabled={index === items.length - 1}
-        onClick={() => move(1)}
+        onClick={() => update(reorder(items, index, index + 1))}
         type="button"
       >
         ↓
@@ -133,18 +135,125 @@ function RowActions<T>({
   );
 }
 
+function useMediaDrag(media: ProjectMedia[], patch: Props["patch"]) {
+  const list = useRef<HTMLDivElement>(null);
+  const frame = useRef(0);
+  const [drag, setDrag] = useState<{ from: number; to: number }>();
+  const offset = useRef(0);
+
+  function stop() {
+    cancelAnimationFrame(frame.current);
+    setDrag(undefined);
+  }
+
+  useEffect(() => {
+    const cancel = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        stop();
+      }
+    };
+    window.addEventListener("keydown", cancel);
+    return () => {
+      window.removeEventListener("keydown", cancel);
+      cancelAnimationFrame(frame.current);
+    };
+  }, []);
+
+  function target(y: number, from: number) {
+    const rows = list.current?.querySelectorAll(".media-row") ?? [];
+    let index = 0;
+    for (const [i, row] of Array.from(rows).entries()) {
+      if (i === from) {
+        continue;
+      }
+      const bounds = row.getBoundingClientRect();
+      if (y + offset.current < bounds.top + bounds.height / 2) {
+        break;
+      }
+      index += 1;
+    }
+    return Math.min(index, media.length - 1);
+  }
+
+  function track(y: number, from: number) {
+    cancelAnimationFrame(frame.current);
+    const to = target(y, from);
+    setDrag((current) =>
+      current && current.to !== to ? { ...current, to } : current
+    );
+    let step = 0;
+    if (y < 64) {
+      step = -12;
+    }
+    if (y > window.innerHeight - 100) {
+      step = 12;
+    }
+    if (step) {
+      frame.current = requestAnimationFrame(() => {
+        const before = window.scrollY;
+        window.scrollBy({ top: step, behavior: "instant" });
+        if (window.scrollY !== before) {
+          track(y, from);
+        }
+      });
+    }
+  }
+
+  function handle(index: number) {
+    return {
+      onPointerDown(event: React.PointerEvent<HTMLSpanElement>) {
+        if (!event.isPrimary || event.button !== 0 || media.length < 2) {
+          return;
+        }
+        event.currentTarget.setPointerCapture(event.pointerId);
+        const bounds = event.currentTarget.getBoundingClientRect();
+        offset.current = bounds.top + bounds.height / 2 - event.clientY;
+        setDrag({ from: index, to: index });
+      },
+      onPointerMove(event: React.PointerEvent<HTMLSpanElement>) {
+        if (drag && event.currentTarget.hasPointerCapture(event.pointerId)) {
+          track(event.clientY, index);
+        }
+      },
+      onPointerUp(event: React.PointerEvent<HTMLSpanElement>) {
+        if (!(drag && event.currentTarget.hasPointerCapture(event.pointerId))) {
+          return;
+        }
+        const to = target(event.clientY, index);
+        stop();
+        if (to !== index) {
+          patch({ media: reorder(media, index, to) });
+        }
+      },
+      onLostPointerCapture: stop,
+      onPointerCancel: stop,
+    };
+  }
+  function dropEdge(index: number) {
+    if (!drag || drag.to !== index || drag.from === index) {
+      return;
+    }
+    return drag.from < index ? "after" : "before";
+  }
+  return { list, draggingIndex: drag ? drag.from : -1, handle, dropEdge };
+}
+
 export function DetailEditor({ form, patch }: Props) {
+  const { list, draggingIndex, handle, dropEdge } = useMediaDrag(
+    form.media,
+    patch
+  );
   const [link, setLink] = useState("");
   const [error, setError] = useState("");
   const addLink = () => {
-    const preview = socialPreview(link);
+    const preview = socialPreview(link, true);
     if (!preview) {
       setError(
-        "Masukkan URL video YouTube atau postingan Instagram yang valid."
+        "Masukkan tautan media yang valid, misalnya tautan Google Drive atau Vimeo."
       );
       return;
     }
-    patch({ media: [...form.media, { url: preview.href }] });
+    patch({ media: [{ url: preview.href }, ...form.media] });
     setLink("");
     setError("");
   };
@@ -204,8 +313,13 @@ export function DetailEditor({ form, patch }: Props) {
           + Tambah pekerjaan
         </button>
       </div>
-      <div className="form-span project-link-editor insert-media">
+      <div className="form-span project-link-editor insert-media" ref={list}>
         <h4>Galeri modal ({form.media.length})</h4>
+        {form.media.length > 1 && (
+          <span className="content-field-hint">
+            Seret pegangan di kiri media untuk mengatur urutan.
+          </span>
+        )}
         <div className="admin-actions">
           <Upload
             label="+ Unggah gambar"
@@ -213,20 +327,25 @@ export function DetailEditor({ form, patch }: Props) {
             onFiles={(urls, files) =>
               patch({
                 media: [
-                  ...form.media,
                   ...urls.map((image, i) => ({
                     image,
                     alt: files[i].name.replace(extension, ""),
                   })),
+                  ...form.media,
                 ],
               })
             }
           />
           <span>Maksimal 25 MB per gambar</span>
         </div>
+        <span className="content-field-hint">
+          YouTube, Instagram, Google Drive, TikTok, Vimeo, X, atau tautan media
+          lainnya. Gunakan tautan publik dan pilih Atur thumbnail jika gambar
+          tidak muncul.
+        </span>
         <div className="link-row">
           <input
-            aria-label="Tautan YouTube atau Instagram"
+            aria-label="Tautan media"
             onChange={(e) => setLink(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
@@ -234,7 +353,7 @@ export function DetailEditor({ form, patch }: Props) {
                 addLink();
               }
             }}
-            placeholder="Tautan YouTube atau Instagram"
+            placeholder="Tempel tautan media"
             type="url"
             value={link}
           />
@@ -249,7 +368,18 @@ export function DetailEditor({ form, patch }: Props) {
         </div>
         {error && <span role="alert">{error}</span>}
         {form.media.map((item, index) => (
-          <div className="media-row" key={index}>
+          <div
+            className="media-row"
+            data-dragging={draggingIndex === index}
+            data-drop={dropEdge(index)}
+            key={index}
+          >
+            <span
+              aria-hidden="true"
+              className="media-grip"
+              title="Seret untuk mengatur urutan"
+              {...handle(index)}
+            />
             <MediaTile item={item} />
             <div className="media-fields">
               {item.url && (

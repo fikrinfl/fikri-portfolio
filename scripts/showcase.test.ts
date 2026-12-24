@@ -35,6 +35,40 @@ test("supported social post formats resolve to thumbnails", () => {
   }
 });
 
+test("gallery accepts public media links and keeps unrelated publication links separate", () => {
+  const drive = socialPreview(
+    "https://drive.google.com/file/d/abc_123/view?resourcekey=abc"
+  );
+  assert.equal(
+    drive?.image,
+    "https://drive.google.com/thumbnail?id=abc_123&sz=w1600&resourcekey=abc"
+  );
+  assert.equal(
+    socialPreview("https://drive.google.com/open?id=xyz")?.name,
+    "Google Drive"
+  );
+  assert.equal(socialPreview("https://vimeo.com/3456")?.name, "Vimeo");
+  assert.equal(
+    socialPreview("https://www.tiktok.com/@sample/video/123")?.name,
+    "TikTok"
+  );
+  assert.equal(socialPreview("https://vm.tiktok.com/test/")?.name, "TikTok");
+  assert.equal(
+    socialPreview("https://x.com/sample/status/123/photo/1")?.name,
+    "X"
+  );
+  const video = "https://example.org/clip.mp4?size=large";
+  assert.equal(socialPreview(video)?.video, video);
+  const photo = "https://example.org/photo.webp";
+  assert.equal(socialPreview(photo)?.image, photo);
+  assert.equal(socialPreview("https://example.org/post"), undefined);
+  assert.equal(
+    socialPreview("https://example.org/post", true)?.href,
+    "https://example.org/post"
+  );
+  assert.equal(socialPreview("javascript:alert(1)", true), undefined);
+});
+
 test("project JSON points to distinct upload paths and never stores preview URLs", async () => {
   const video = new File(["video"], "cover.webm", { type: "video/webm" });
   const photo = new File(["photo"], "poster.png", { type: "image/png" });

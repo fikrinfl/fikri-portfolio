@@ -334,7 +334,31 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .scope-row > span { color: var(--blue); width: 40px; }
 .row-actions button { width: 38px; padding: 0; font-size: 18px; }
 .link-row button { white-space: nowrap; }
-.media-row { display: grid; grid-template-columns: 85px minmax(0,1fr) auto; align-items: center; gap: 14px; padding-block: 12px; border-top: 1px solid var(--studio-line); }
+.media-row { display: grid; grid-template-columns: 30px 85px minmax(0,1fr) auto; align-items: center; gap: 14px; padding-block: 12px; border-top: 1px solid var(--studio-line); }
+.media-grip {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  color: var(--studio-muted);
+}
+.media-grip::before {
+  content: "";
+  width: 12px;
+  height: 24px;
+  background: radial-gradient(circle, currentColor 1.5px, transparent 2px) 0 0 / 6px 8px;
+}
+.media-grip:hover, .media-row[data-dragging="true"] .media-grip {
+  color: var(--blue);
+  background: #eeedff;
+}
+.media-row[data-dragging="true"] { background: var(--color-surface); }
+.media-row[data-dragging="true"] .media-grip { cursor: grabbing; }
+.media-row[data-drop="before"] { box-shadow: 0 -3px var(--blue); }
+.media-row[data-drop="after"] { box-shadow: 0 3px var(--blue); }
 .media-row .media-tile { aspect-ratio: 4/5; border-radius: var(--radius-sm); align-self: center; }
 .media-row .media-tile img { height: 100%; object-fit: contain; }
 .media-row .media-platform { font-size: 11px; left: 2px; bottom: 2px; padding: 4px; }
@@ -348,8 +372,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
   .studio-heading, .studio-editor-toolbar { flex-wrap: wrap; }
   .form-grid, .cover-editor { grid-template-columns: minmax(0,1fr); }
   .cover-editor { gap: 12px; }
-  .media-row { grid-template-columns: 72px minmax(0,1fr); gap: 8px; }
-  .media-row .row-actions { grid-column: 2; }
+  .media-row { grid-template-columns: 32px 72px minmax(0,1fr); gap: 8px; }
+  .media-row .row-actions { grid-column: 3; }
   .form-footer { justify-content: start; gap: 4px; }
   .admin-studio .form-footer button { font-size: 13px; padding: 6px 9px; }
   .preview-heading { flex-wrap: wrap; gap: 8px; }

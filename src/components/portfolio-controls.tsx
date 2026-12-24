@@ -25,9 +25,7 @@ export function Header({
       },
       { threshold: 0.12 }
     );
-    for (const heading of document.querySelectorAll(
-      ".intro p,.history h2"
-    )) {
+    for (const heading of document.querySelectorAll(".intro p,.history h2")) {
       observer.observe(heading);
     }
 
@@ -49,8 +47,11 @@ export function Header({
           ? target
           : window.scrollY + remaining * (1 - Math.exp(-elapsed / 55));
       window.scrollTo({ top: next, behavior: "instant" });
-      if (Math.abs(target - window.scrollY) < 1 || motion.matches) stop();
-      else frame = requestAnimationFrame(advance);
+      if (Math.abs(target - window.scrollY) < 1 || motion.matches) {
+        stop();
+      } else {
+        frame = requestAnimationFrame(advance);
+      }
     };
     const wheel = (event: WheelEvent) => {
       const discrete =
@@ -100,7 +101,7 @@ export function Header({
   const home = archive ? import.meta.env.BASE_URL : "";
   return (
     <nav aria-label="Main" className={compact ? "nav compact" : "nav"}>
-      <a className="brand" href={`${home}#home`}>
+      <a aria-label={header.brand} className="brand" href={`${home}#home`}>
         <img alt="" height="46" src={asset("assets/mark.svg")} width="51" />
         {header.brand}
       </a>

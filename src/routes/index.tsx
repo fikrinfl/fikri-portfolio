@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { useEffect, useState } from "react";
+import { ContactIcon } from "../components/contact-icon";
 import { asset, Header } from "../components/portfolio-controls";
 import { Projects } from "../components/projects";
 import type { PreviewDraft } from "../data/preview";
@@ -158,23 +159,6 @@ export function Home() {
         </div>
         <section className="contact" id="contact" {...section("contact")}>
           <h2>{contact.title.join(" ")}</h2>
-          <div>
-            <h3>{contact.eyebrow}</h3>
-            <a href="tel:+6282217784846">+6282217784846</a>
-            <a href="mailto:fikrinaufal21@gmail.com">fikrinaufal21@gmail.com</a>
-            <h3>Address</h3>
-            <p>
-              Bumi Panyileukan blok R1 no.10, Panyileukan, Kota Bandung, Jawa
-              Barat, 40614
-            </p>
-          </div>
-          <nav className="contact-socials" aria-label="Social media">
-            {contact.socials.map((s) => (
-              <a href={s.url} key={s.label} rel="noreferrer" target="_blank">
-                {s.label}
-              </a>
-            ))}
-          </nav>
           <a
             className="resume"
             download
@@ -182,6 +166,32 @@ export function Home() {
           >
             Download Resume
           </a>
+          <div className="contact-info">
+            <h3>{contact.eyebrow}</h3>
+            <a href="tel:+6282217784846">
+              <ContactIcon name="phone" />
+              +6282217784846
+            </a>
+            <a href="mailto:fikrinaufal21@gmail.com">
+              <ContactIcon name="email" />
+              fikrinaufal21@gmail.com
+            </a>
+            <nav aria-label={contact.socialLabel} className="contact-socials">
+              {contact.socials.map((s) => (
+                <a href={s.url} key={s.label} rel="noreferrer" target="_blank">
+                  <ContactIcon name={s.label} />
+                  {s.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <div className="contact-address">
+            <h3>Address</h3>
+            <p>
+              Bumi Panyileukan blok R1 no.10, Panyileukan, Kota Bandung, Jawa
+              Barat, 40614
+            </p>
+          </div>
           <footer data-section="footer">
             <span>
               © {new Date().getFullYear()} {footer.copyrightName}

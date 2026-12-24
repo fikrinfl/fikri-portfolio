@@ -55,7 +55,7 @@ try {
   run("find", "role", "link", "click", "--name", "More Projects");
   run("wait", "--text", "Work Archive");
   run("wait", "--text", "Liputan Foto Jurnalistik");
-  run("find", "role", "link", "click", "--name", "Hire Me!");
+  run("find", "role", "link", "click", "--name", "Let’s Collaborate!");
   run("wait", "--url", "**/#contact");
   run("open", new URL("admin/", baseUrl).toString());
   run("wait", "--text", "Buat token GitHub");

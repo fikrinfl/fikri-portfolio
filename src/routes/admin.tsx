@@ -180,10 +180,10 @@ function projectFromForm(form: ProjectForm): Project {
   }
   if (
     form.media.some(
-      (item) => item.url !== undefined && !socialPreview(item.url)
+      (item) => item.url !== undefined && !socialPreview(item.url, true)
     )
   ) {
-    throw new Error("Periksa tautan YouTube atau Instagram di galeri.");
+    throw new Error("Periksa tautan media di galeri.");
   }
   const validUrl = (value: string) => {
     try {

@@ -4,7 +4,7 @@
     "nav": {
       "work": "My Work",
       "about": "About",
-      "contact": "Hire Me!"
+      "contact": "Let’s Collaborate!"
     },
     "availability": "Based in Bandung · Open to collaborations"
   },
@@ -56,20 +56,20 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": ["Hire Me!"],
+    "title": ["Let’s Collaborate!"],
     "socialLabel": "Find me online",
     "socials": [
       {
-        "label": "Instagram",
-        "url": "https://instagram.com/fikri_nfl"
+        "label": "LinkedIn",
+        "url": "https://linkedin.com/in/nurul-iman-fikri-naufal"
       },
       {
         "label": "Behance",
         "url": "https://behance.net/fikrinaufal"
       },
       {
-        "label": "LinkedIn",
-        "url": "https://linkedin.com/in/nurul-iman-fikri-naufal"
+        "label": "Instagram",
+        "url": "https://instagram.com/fikri_nfl"
       }
     ]
   },
