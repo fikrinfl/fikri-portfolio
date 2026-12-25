@@ -84,7 +84,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .admin-delete,
 .admin-disconnect { min-height: 42px; padding: 10px 14px; border: 1px solid transparent; border-radius: 2px; font: inherit; font-size: 0.74rem; font-weight: 650; cursor: pointer; }
 .admin-primary { background: var(--admin-blue); color: white; }
-.admin-primary:hover { background: #1000cc; }
+.admin-primary:hover { background: var(--admin-blue); filter: brightness(1.18); }
 .admin-primary:disabled,
 .admin-secondary:disabled { cursor: wait; opacity: 0.55; }
 .admin-secondary { border-color: var(--color-border); background: transparent; color: var(--color-text); }
@@ -183,7 +183,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-
 .studio-heading h1 { color: var(--color-accent); font-size: clamp(36px,4.5vw,72px); letter-spacing: -.05em; line-height: .98; margin: 0 0 10px; font-weight: 650; }
 .studio-heading p:last-child { margin: 0; color: var(--studio-muted); line-height: 1.6; font-size: 13px; }
 .admin-studio .admin-primary { background: var(--color-accent); color: #fff; border-radius: var(--radius-pill); font-size: 15px; font-weight: 650; padding: 10px 18px; }
-.admin-studio .admin-primary:hover { background: #1000cc; }
+.admin-studio .admin-primary:hover { background: var(--admin-blue); filter: brightness(1.18); }
 .admin-studio .admin-secondary, .admin-studio .admin-disconnect, .admin-studio .admin-delete { border-radius: var(--radius-pill); background: #fff; min-height: 38px; font-size: 14px; border-color: var(--studio-line); }
 .studio-save { min-height: 44px; white-space: nowrap; }
 .studio-tabs { padding: 0; border: 0; margin: 0; min-width: 0; display: flex; gap: 22px; align-items: center; border-bottom: 1px solid var(--color-border); margin-bottom: 24px; }

@@ -293,7 +293,7 @@
   object-fit: cover;
 }
 .poster {
-  color: #1e3180;
+  color: var(--color-accent);
   background: #e3eafa;
 }
 .poster span {
@@ -314,7 +314,7 @@
 .poster[data-project="pmdsu"] {
   color: white;
   background:
-    radial-gradient(ellipse at 50% 110%, #fcba52, transparent 58%), #172e6c;
+    radial-gradient(ellipse at 50% 110%, #fcba52, transparent 58%), var(--color-accent);
 }
 .poster:where([data-project="pmdsu"]) span,
 .poster:where([data-project="pindad"]) span {
@@ -340,8 +340,8 @@
 .poster[data-project="drone"] {
   color: white;
   background:
-    radial-gradient(circle, #6982d3 1px, transparent 1.6px) 0 0 / 22px 22px,
-    #101834;
+    radial-gradient(circle, #ffffff55 1px, transparent 1.6px) 0 0 / 22px 22px,
+    var(--color-accent);
 }
 .poster[data-project="morelove"] {
   color: #ae113a;
@@ -349,7 +349,7 @@
 }
 .poster[data-project="mahirtalk"] {
   color: #efe6fc;
-  background: #4629b7;
+  background: var(--color-accent);
 }
 .card-caption {
   display: flex;
@@ -486,7 +486,7 @@
   align-items: baseline;
   width: 100%;
   padding: 1.35em 0;
-  border-top: 1px solid #1500ff40;
+  border-top: 1px solid #00007240;
   transition: background 0.2s;
 }
 .project-list .project-open:hover {
