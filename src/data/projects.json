@@ -571,9 +571,56 @@
       "video"
     ],
     "category": "Short movie · internal",
+    "projectType": "Short movie · internal",
+    "workUnder": "",
+    "scope": [],
+    "media": [
+      {
+        "image": "assets/uploads/a0f84996-52b2-45b1-b152-e9345a85ad58.png",
+        "alt": "Screenshot 2026-12-26 at 17.01.14"
+      },
+      {
+        "image": "assets/uploads/b5b6813f-e332-49f1-8401-2f815153f659.png",
+        "alt": "Screenshot 2026-12-26 at 17.01.39"
+      },
+      {
+        "image": "assets/uploads/fe213fbb-ed8c-47c9-b4de-432e4bb48a0a.png",
+        "alt": "Screenshot 2026-12-26 at 17.01.50"
+      },
+      {
+        "image": "assets/uploads/9bb22690-245f-42f8-8a7f-1a4971898d85.png",
+        "alt": "Screenshot 2026-12-26 at 17.01.58"
+      },
+      {
+        "image": "assets/uploads/a41743f2-5676-42e6-9460-b3c2df7becc9.png",
+        "alt": "Screenshot 2026-12-26 at 17.02.09"
+      },
+      {
+        "image": "assets/uploads/bbaee72d-897b-45c0-a6dd-99fe53f189b9.png",
+        "alt": "Screenshot 2026-12-26 at 17.02.21"
+      },
+      {
+        "image": "assets/uploads/0a9c5e88-682f-4c32-9a24-0566771cf9e4.png",
+        "alt": "Screenshot 2026-12-26 at 17.02.43"
+      },
+      {
+        "image": "assets/uploads/8c7359a3-274f-4b73-b01f-92205c63894f.png",
+        "alt": "Screenshot 2026-12-26 at 17.03.35"
+      },
+      {
+        "image": "assets/uploads/8cc1c7f7-64e0-437e-9709-891d0dc6af6b.png",
+        "alt": "Screenshot 2026-12-26 at 17.04.52"
+      },
+      {
+        "image": "assets/uploads/1a33a65d-08a7-4c3c-b4ae-e61f032414ef.png",
+        "alt": "Screenshot 2026-12-26 at 17.05.20"
+      }
+    ],
     "role": "Director, Editor, dan Director of Photography (DOP)",
     "work": "I directed, shot and edited this short film for the journalism program at UIN Bandung.",
-    "featured": false
+    "image": "assets/uploads/e8fcd6bd-b1e2-42a2-936a-ec8f99ad8e37.png",
+    "links": [],
+    "photos": []
   },
   {
     "id": "nyore",
