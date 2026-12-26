@@ -376,15 +376,25 @@
       "video"
     ],
     "category": "Dokumentasi acara",
+    "projectType": "Dokumentasi acara",
+    "workUnder": "",
+    "scope": [],
+    "media": [
+      {
+        "url": "https://www.instagram.com/p/DCTGjpqP8b0/",
+        "alt": "Lihat publikasi Instagram"
+      }
+    ],
     "role": "Videografer dan editor",
     "work": "I filmed and edited highlights from the Mahir Banget talk show and seminar.",
+    "image": "assets/uploads/d2de7b14-71e0-4ee5-8f9a-38fc17122036.png",
     "links": [
       {
         "label": "Lihat publikasi Instagram",
         "url": "https://www.instagram.com/p/DCTGjpqP8b0/"
       }
     ],
-    "featured": false
+    "photos": []
   },
   {
     "id": "podcast",
