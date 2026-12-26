@@ -527,13 +527,32 @@
     "scope": [],
     "media": [
       {
-        "url": "https://www.youtube.com/watch?v=ZqkYGxsIOr0",
-        "image": "assets/uploads/12515e55-5c5e-4623-b254-52678e30ee5d.jpg",
-        "portrait": false
+        "image": "assets/uploads/793db1fb-8d97-4b43-bc14-0668e73b04e1.jpg",
+        "alt": "Screenshot 2026-12-26 at 16.47.53"
       },
       {
-        "image": "assets/uploads/7d5abb0c-6e99-410c-9701-543c81d2d1a4.jpg",
-        "alt": "Screenshot 2026-12-26 at 16.47.53FRYTmD",
+        "image": "assets/uploads/3ebb47e8-575b-4896-a259-dcd1df515164.jpg",
+        "alt": "Screenshot 2026-12-26 at 16.49.54"
+      },
+      {
+        "image": "assets/uploads/bc03758c-4a99-46c6-a073-538a6d7deb50.jpg",
+        "alt": "Screenshot 2026-12-26 at 16.49.47"
+      },
+      {
+        "image": "assets/uploads/af62f99a-566b-45bd-ba8e-b78deb36a7ef.jpg",
+        "alt": "Screenshot 2026-12-26 at 16.49.31"
+      },
+      {
+        "image": "assets/uploads/27dfe757-738b-4b33-a6b0-af2857ba23c8.jpg",
+        "alt": "Screenshot 2026-12-26 at 16.48.34"
+      },
+      {
+        "image": "assets/uploads/19b6c6e5-552e-4694-9ae8-a852fcd8695c.jpg",
+        "alt": "Screenshot 2026-12-26 at 16.48.19"
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=ZqkYGxsIOr0",
+        "image": "assets/uploads/12515e55-5c5e-4623-b254-52678e30ee5d.jpg",
         "portrait": false
       }
     ],
